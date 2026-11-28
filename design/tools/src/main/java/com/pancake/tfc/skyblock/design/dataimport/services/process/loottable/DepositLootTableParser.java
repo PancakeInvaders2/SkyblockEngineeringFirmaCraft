@@ -3,6 +3,7 @@ package com.pancake.tfc.skyblock.design.dataimport.services.process.loottable;
 import com.pancake.tfc.skyblock.design.dataimport.services.GameData;
 import com.pancake.tfc.skyblock.design.dataimport.services.process.ParsedProcess;
 import com.pancake.tfc.skyblock.design.dataimport.services.process.ProcessType;
+import com.pancake.tfc.skyblock.design.dataimport.services.process.recipe.TagUtils;
 import io.micrometer.common.util.StringUtils;
 import org.springframework.stereotype.Component;
 import tools.jackson.databind.JsonNode;
@@ -29,7 +30,7 @@ public class DepositLootTableParser {
 
         try{
 
-            processInConstruction = handleObject( gameData, processInConstruction, processType, "", lootTable.asObject());
+            parseLootItems(gameData, processInConstruction, lootTable);
 
 
             if(StringUtils.isBlank(processInConstruction.id()) ){
@@ -48,6 +49,38 @@ public class DepositLootTableParser {
         }
         return processInConstruction;
 
+    }
+
+    private void parseLootItems(
+            GameData gameData,
+            ParsedProcess process,
+            JsonNode node) {
+
+        // Flatten item/tag references as possible outputs; loot probabilities and conditions are not modeled.
+        if (node.isArray()) {
+            node.forEach(child -> parseLootItems(gameData, process, child));
+        }
+        else if (node.isObject()) {
+            node.properties().forEach(property -> {
+                String name = property.getKey();
+                JsonNode value = property.getValue();
+
+                if ("item".equals(name) && value.isString()) {
+                    process.outputs().add(value.asString());
+                }
+                else if ("tag".equals(name) && value.isString()) {
+                    process.outputs().addAll(
+                            TagUtils.getItemTagResourceIds(
+                                    value.asString(),
+                                    gameData
+                            )
+                    );
+                }
+                else {
+                    parseLootItems(gameData, process, value);
+                }
+            });
+        }
     }
 
     private ParsedProcess handleChild(GameData gameData, ParsedProcess processInConstruction, ProcessType processType, String childPath, JsonNode childNode) {

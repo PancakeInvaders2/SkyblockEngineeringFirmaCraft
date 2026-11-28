@@ -348,6 +348,7 @@ public class ReachabilityService {
             }
         }
 
+        // Zero-input processes represent sources such as rainwater collection.
         for (Process process : processes) {
 
             if (process.isTechnologyRequired()
@@ -357,14 +358,6 @@ public class ReachabilityService {
                         "process",
                         process.getId(),
                         "no technology unlock"
-                ));
-            }
-
-            if (process.getInputs().isEmpty()) {
-                issues.add(new ModelIssue(
-                        "process",
-                        process.getId(),
-                        "no inputs"
                 ));
             }
 

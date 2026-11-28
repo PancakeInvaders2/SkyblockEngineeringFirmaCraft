@@ -21,6 +21,7 @@ public class RcpParser {
 
 
 
+    /** Extracts the resource inputs and outputs used by reachability, not quantities or item-state data. */
     public ParsedProcess parse(String recipeId, JsonNode recipe, GameData gameData){
 
         String type = recipe.get("type").asString();
@@ -31,8 +32,47 @@ public class RcpParser {
                 .withName(recipeId);
 
         try{
+            if (processType.usesGenericRecipeParser()) {
+                parseGenericModRecipe(
+                        gameData,
+                        processInConstruction,
+                        "",
+                        recipe.asObject()
+                );
+                if (processType == ProcessType.IE_HAMMER_CRUSHING) {
+                    // IE recipes omit the hammer from ingredient data; the tool is still required.
+                    processInConstruction.inputGroups().add(
+                            Set.of("immersiveengineering:hammer")
+                    );
+                }
+                return processInConstruction;
+            }
 
-            processInConstruction = handleObject( gameData, processInConstruction, processType, "", recipe.asObject());
+            if (ProcessType.IE_NO_CONTAINER_ITEM.equals(processType)) {
+                // This wrapper changes recipe behavior, but its baseRecipe uses the regular crafting schema.
+                JsonNode baseRecipe = recipe.get("baseRecipe");
+                if (baseRecipe == null || !baseRecipe.isObject()) {
+                    throw new IllegalArgumentException(
+                            "Missing baseRecipe in Immersive Engineering no_container_item recipe"
+                    );
+                }
+                processInConstruction = handleObject(
+                        gameData,
+                        processInConstruction,
+                        ProcessType.CRAFTING_SHAPED,
+                        "",
+                        baseRecipe.asObject()
+                );
+            }
+            else {
+                processInConstruction = handleObject(
+                        gameData,
+                        processInConstruction,
+                        processType,
+                        "",
+                        recipe.asObject()
+                );
+            }
 
             if( ProcessType.KNAPPING.equals( processInConstruction.type() ) ){
                 if(ProcessSubtype.KNAPPING_TFC_CLAY.equals(processInConstruction.subtype().get())){
@@ -55,6 +95,15 @@ public class RcpParser {
                             TagUtils.getItemTagResourceIds(
                                     "c:leathers",
                                     gameData ) );
+                }
+                else if (ProcessSubtype.KNAPPING_FIRMALIFE_PUMPKIN.equals(
+                        processInConstruction.subtype().get())) {
+                    processInConstruction.inputGroups().add(
+                            TagUtils.getItemTagResourceIds(
+                                    "firmalife:pumpkin_knapping",
+                                    gameData
+                            )
+                    );
                 }
                 else {
                     throw new IllegalArgumentException("Unknown knapping subtype: " + processInConstruction.subtype());
@@ -99,11 +148,230 @@ public class RcpParser {
             }
 
         }
+        catch (TagUtils.MissingTagException e) {
+            throw e;
+        }
         catch (Exception e){
             throw new IllegalArgumentException("Could not parse recipe " + recipe, e);
         }
         return processInConstruction;
 
+    }
+
+    private void parseGenericModRecipe(
+            GameData gameData,
+            ParsedProcess process,
+            String path,
+            ObjectNode object) {
+
+        // Mod schemas vary, so recursively classify resource fields by their JSON path and process type.
+        for (String propertyName : object.propertyNames()) {
+            JsonNode child = object.get(propertyName);
+            String childPath = path + "/" + propertyName;
+            boolean sequenceStep =
+                    process.type() == ProcessType.CREATE_SEQUENCED_ASSEMBLY
+                            && childPath.startsWith("/sequence/");
+            // Sequence entries are intermediate operations, not overall recipe inputs or outputs.
+            // Some recipe types also put output fluids under otherwise generic fluid fields.
+            boolean outputContext = !sequenceStep && (isOutputContext(childPath)
+                    || process.type() == ProcessType.IP_RESERVOIRS
+                    && childPath.equals("/fluid")
+                    || (process.type() == ProcessType.IE_FERMENTER
+                    || process.type() == ProcessType.IE_SQUEEZER)
+                    && childPath.startsWith("/fluid/"));
+
+            if (child.isObject()) {
+                parseGenericModRecipe(
+                        gameData,
+                        process,
+                        childPath,
+                        child.asObject()
+                );
+            }
+            else if (child.isArray()) {
+                for (JsonNode element : child) {
+                    if (element.isObject()) {
+                        parseGenericModRecipe(
+                                gameData,
+                                process,
+                                childPath,
+                                element.asObject()
+                        );
+                    }
+                    else if (element.isArray()
+                            && (process.type() == ProcessType.IE_MIXER
+                            && childPath.equals("/inputs")
+                            || process.type() == ProcessType.CREATE_SEQUENCED_ASSEMBLY
+                            && childPath.endsWith("/ingredients"))) {
+                        // These nested arrays represent alternatives for a single ingredient slot.
+                        addGenericInputAlternatives(
+                                gameData,
+                                process,
+                                element.asArray()
+                        );
+                    }
+                    else if (element.isString()) {
+                        addGenericModValue(
+                                gameData,
+                                process,
+                                childPath,
+                                element.asString(),
+                                outputContext
+                        );
+                    }
+                }
+            }
+            else if (child.isString()) {
+                addGenericModValue(
+                        gameData,
+                        process,
+                        childPath,
+                        child.asString(),
+                        outputContext
+                );
+            }
+        }
+    }
+
+    private void addGenericInputAlternatives(
+            GameData gameData,
+            ParsedProcess process,
+            ArrayNode alternatives) {
+        // All entries describe alternatives for one ingredient slot, not separate required inputs.
+        Set<String> resourceIds = new HashSet<>();
+        for (JsonNode alternative : alternatives) {
+            if (!alternative.isObject()) {
+                throw new IllegalArgumentException(
+                        "Expected object in input alternatives"
+                );
+            }
+            ObjectNode ingredient = alternative.asObject();
+            if (ingredient.has("item")) {
+                resourceIds.add(ingredient.get("item").asString());
+            }
+            else if (ingredient.has("tag")) {
+                resourceIds.addAll(
+                        TagUtils.getItemTagResourceIds(
+                                ingredient.get("tag").asString(),
+                                gameData
+                        )
+                );
+            }
+            else {
+                throw new IllegalArgumentException(
+                        "Input alternative has no item or tag"
+                );
+            }
+        }
+        if (resourceIds.isEmpty()) {
+            throw new IllegalArgumentException("Input alternatives are empty");
+        }
+        process.inputGroups().add(resourceIds);
+    }
+
+    private boolean isOutputContext(String path) {
+        // Mod recipe schemas vary in their result/byproduct field names, so use path markers
+        // to distinguish outputs from inputs.
+        String lowerPath = path.toLowerCase(Locale.ROOT);
+        return lowerPath.contains("/result")
+                || lowerPath.contains("/output")
+                || lowerPath.contains("_output")
+                || lowerPath.contains("/jar_output")
+                || lowerPath.contains("outputs")
+                || lowerPath.contains("/byproduct")
+                || lowerPath.contains("/slag")
+                || lowerPath.contains("/secondary")
+                || lowerPath.contains("/stripped");
+    }
+
+    private void addGenericModValue(
+            GameData gameData,
+            ParsedProcess process,
+            String path,
+            String value,
+            boolean outputContext) {
+
+        // The same leaf key can mean an input or an output depending on its schema path.
+        String propertyName = path.substring(path.lastIndexOf('/') + 1);
+
+        if (("tag".equals(propertyName) || "item".equals(propertyName))
+                && outputContext) {
+            if ("tag".equals(propertyName)) {
+                process.outputs().addAll(isFluidContext(process.type(), path)
+                        ? TagUtils.getFluidTagResourceIds(value, gameData)
+                        : TagUtils.getItemTagResourceIds(value, gameData));
+            }
+            else {
+                process.outputs().add(value);
+            }
+        }
+        else if ("id".equals(propertyName) && outputContext) {
+            process.outputs().add(value);
+        }
+        else if ("result".equals(propertyName) && outputContext) {
+            process.outputs().add(value);
+        }
+        else if ("item".equals(propertyName)
+                && !outputContext
+                && !path.contains("/sequence/")) {
+            process.inputGroups().add(Set.of(value));
+        }
+        else if ("tag".equals(propertyName)
+                && !outputContext
+                && !path.contains("/sequence/")) {
+            process.inputGroups().add(isFluidContext(process.type(), path)
+                    ? TagUtils.getFluidTagResourceIds(value, gameData)
+                    : TagUtils.getItemTagResourceIds(value, gameData));
+        }
+        else if ("fluid".equals(propertyName) && outputContext) {
+            addGenericFluidResource(gameData, process.outputs(), value);
+        }
+        else if ("fluid".equals(propertyName)
+                && !outputContext
+                && path.contains("/fluid")) {
+            if (value.startsWith("#")) {
+                process.inputGroups().add(
+                        TagUtils.getFluidTagResourceIds(value.substring(1), gameData)
+                );
+            }
+            else {
+                process.inputGroups().add(Set.of(value));
+            }
+        }
+        else if ("mold".equals(propertyName)) {
+            process.inputGroups().add(Set.of(value));
+        }
+        else if ("id".equals(propertyName)
+                && path.endsWith("/transitional_item/id")) {
+            process.inputGroups().add(Set.of(value));
+        }
+    }
+
+    private void addGenericFluidResource(
+            GameData gameData,
+            Set<String> resources,
+            String value) {
+        // A leading '#' marks a fluid tag in these recipe schemas.
+        if (value.startsWith("#")) {
+            resources.addAll(
+                    TagUtils.getFluidTagResourceIds(value.substring(1), gameData)
+            );
+        }
+        else {
+            resources.add(value);
+        }
+    }
+
+    private boolean isFluidContext(ProcessType processType, String path) {
+        String lowerPath = path.toLowerCase(Locale.ROOT);
+        // Some IE/IP recipes use generic input/result field names for fluid slots.
+        return lowerPath.contains("/fluid")
+                || (processType == ProcessType.IE_REFINERY
+                && (lowerPath.startsWith("/input") || lowerPath.startsWith("/result")))
+                || (processType == ProcessType.IP_DISTILLATION
+                || processType == ProcessType.IP_HYDROTREATER)
+                && (lowerPath.startsWith("/input")
+                || lowerPath.startsWith("/secondary_input"));
     }
 
     private ParsedProcess handleChild(GameData gameData, ParsedProcess processInConstruction, ProcessType processType, String childPath, JsonNode childNode) {
@@ -124,7 +392,12 @@ public class RcpParser {
 
     private ParsedProcess handleObject(GameData gameData, ParsedProcess processInConstruction, ProcessType processType, String path, ObjectNode object){
 
-        if ("/ingredient".equals(path)) {
+        if ("/neoforge:conditions".equals(path)
+                || path.endsWith("/components")) {
+            // Item components affect stack state, not resource reachability.
+            return processInConstruction;
+        }
+        else if ("/ingredient".equals(path)) {
             // example: "ingredient":{"type":"tfc:and","children":[{"item":"tfc:food/red_piranha"},{"type":"tfc:not_rotten"}]}
             return handleIngredientObject(
                     gameData,
@@ -151,6 +424,10 @@ public class RcpParser {
                     path,
                     object
             );
+        }
+        else if ("/primary_ingredient".equals(path)) {
+            // This duplicates an ingredient already represented in /ingredients.
+            return processInConstruction;
         }
         else if ("/catalyst".equals(path)){
             return handleCatalystIngredient(
@@ -194,8 +471,9 @@ public class RcpParser {
 
 
     private ParsedProcess handleArray(GameData gameData, ParsedProcess processInConstruction, ProcessType processType, String path, ArrayNode array) {
-        if("/pattern".equals(path) && ( ProcessType.CRAFTING_SHAPED.equals(processType) || ProcessType.ADVANCED_SHAPED_CRAFTING.equals(processType) )){
+        if("/pattern".equals(path) && ( ProcessType.CRAFTING_SHAPED.equals(processType) || ProcessType.ADVANCED_SHAPED_CRAFTING.equals(processType) || ProcessType.IE_TURN_AND_COPY.equals(processType) )){
             // example: "pattern":["###","###"]
+            // Crafting tier is determined by the pattern dimensions, not by occupied slots.
             boolean needs3x3Crafting=false;
             if(array.size() > 2){
                 needs3x3Crafting = true;
@@ -218,6 +496,7 @@ public class RcpParser {
                 && (ProcessType.CRAFTING_SHAPELESS.equals(processType)
                 || ProcessType.ADVANCED_SHAPELESS_CRAFTING.equals(processType))) {
 
+            // A 2x2 grid holds at most four ingredients; larger shapeless recipes need a 3x3 table.
             boolean needs3x3Crafting = array.size() > 4;
 
             processInConstruction = processInConstruction.withSubtype(
@@ -256,11 +535,26 @@ public class RcpParser {
         if("/use_durability".equals(path)){
             // ignored, we'll asume durability is used for all inputs
         }
+        else if ("/uses_all_fluid".equals(path)) {
+            // Controls quantity consumption, which the reachability model does not track.
+        }
         else if("/default_on".equals(path)){
             // ignored
         }
         else if("/apply_bonus".equals(path)){
             // ignored
+        }
+        else if("/show_notification".equals(path)){
+            // presentation metadata only
+        }
+        else if("/mirrored".equals(path)){
+            // Mirroring a crafting pattern does not change resource reachability.
+        }
+        else if ("/quarter_turn".equals(path)) {
+            // Rotationally equivalent crafting patterns have the same resources.
+        }
+        else if ("/eight_turn".equals(path)) {
+            // Rotationally equivalent crafting patterns have the same resources.
         }
         else {
             throw new IllegalArgumentException("Unknown bool data at path " + path);
@@ -342,6 +636,11 @@ public class RcpParser {
             ProcessSubtype subtype = ProcessSubtype.valueOf(processType.name() + "_" + value);
             processInConstruction = processInConstruction.withSubtype(Optional.of(subtype));
         }
+        else if ("/tier".equals(path)
+                && processType != ProcessType.ANVIL
+                && processType != ProcessType.WELDING) {
+            // Only anvil and welding tiers currently have modeled subtypes.
+        }
         else if ("/tier".equals(path)) {
             ProcessSubtype subtype = ProcessSubtype.valueOf(processType.name() + "_" + ("" + value).replace("-", "MINUS"));
             processInConstruction = processInConstruction.withSubtype(Optional.of(subtype));
@@ -357,6 +656,15 @@ public class RcpParser {
         }
         else if ( "/result/modifiers/food/water".equals(path) ){
             // ignored
+        }
+        else if ( "/result/modifiers/food/fruit".equals(path) ){
+            // ignored
+        }
+        else if ( "/result/modifiers/food/grain".equals(path) ){
+            // ignored
+        }
+        else if ("/result/modifiers/food/dairy".equals(path)) {
+            // Nutrition metadata does not change resource reachability.
         }
         else if ( "/result/modifiers/portions/nutrient_modifier".equals(path) ){
             // ignored
@@ -385,6 +693,9 @@ public class RcpParser {
         else if ( "/steps".equals(path) ){
             // ignored
         }
+        else if ("/copyNBT".equals(path)) {
+            // Copies item data; the reachability model tracks resource IDs only.
+        }
         else if ( "/result_item/modifiers/chance".equals(path) ){
             // ignored
         }
@@ -400,6 +711,9 @@ public class RcpParser {
         }
         else if ("/category".equals(path)) {
             // Known but intentionally ignored
+        }
+        else if ("/__comment__".equals(path)) {
+            // Data-generation comment, not recipe behavior.
         }
         else if ("/input_fluid/fluid".equals(path)) {
             // not a tag, just an item id
@@ -468,6 +782,12 @@ public class RcpParser {
             processInConstruction.inputGroups().add(TagUtils.getItemTagResourceIds(value,gameData));
         }
         else if ("/input_fluid/tag".equals(path)){
+            processInConstruction.inputGroups().add(TagUtils.getFluidTagResourceIds(value,gameData));
+        }
+        else if ("/fluid_ingredient/tag".equals(path)){
+            processInConstruction.inputGroups().add(TagUtils.getFluidTagResourceIds(value,gameData));
+        }
+        else if ("/primary_fluid/tag".equals(path)){
             processInConstruction.inputGroups().add(TagUtils.getFluidTagResourceIds(value,gameData));
         }
         else if ("/ingredients/tag".equals(path)){
@@ -558,6 +878,9 @@ public class RcpParser {
         else if ("/result/modifiers/type".equals(path)) {
             // ignored
         }
+        else if ("/result/modifiers/trait".equals(path)) {
+            // Traits change item state without changing the resource ID.
+        }
         else if ("/result_item/modifiers/type".equals(path)) {
             // ignored
         }
@@ -578,6 +901,13 @@ public class RcpParser {
         }
         else if ("/output_item/modifiers/color".equals(path)) {
             // ignored
+        }
+        else if ("/output_item/modifiers/trait".equals(path)) {
+            // Traits change item state without changing the resource ID.
+        }
+        else if ("/item_output/modifiers/type".equals(path)
+                || "/item_output/modifiers/trait".equals(path)) {
+            // Traits change item state without changing the resource ID.
         }
         else if ("/texture".equals(path)) {
             // ignored
@@ -646,6 +976,7 @@ public class RcpParser {
             String path,
             ObjectNode object) {
 
+        // Ingredient wrappers encode alternatives and constraints differently across mods.
         String type = object.has("type")
                 ? object.get("type").asString()
                 : null;
@@ -667,8 +998,22 @@ public class RcpParser {
                     object
             );
         }
+        else if ("neoforge:intersection".equals(type)) {
+            return neoforgeIntersectionIngredient(
+                    gameData,
+                    processInConstruction,
+                    object
+            );
+        }
         else if ("neoforge:compound".equals(type)) {
             return neoforgeCompoundIngredient(
+                    gameData,
+                    processInConstruction,
+                    object
+            );
+        }
+        else if ("immersiveengineering:fluid_stack".equals(type)) {
+            return immersiveEngineeringFluidStackIngredient(
                     gameData,
                     processInConstruction,
                     object
@@ -684,7 +1029,37 @@ public class RcpParser {
             }
             return processInConstruction;
         }
+    }
 
+    private ParsedProcess immersiveEngineeringFluidStackIngredient(
+            GameData gameData,
+            ParsedProcess process,
+            ObjectNode ingredient) {
+        // The tag identifies the fluid resource; stack amount does not affect reachability.
+        boolean foundTag = false;
+        for (String propertyName : ingredient.propertyNames()) {
+            JsonNode child = ingredient.get(propertyName);
+            if ("type".equals(propertyName) || "amount".equals(propertyName)) {
+                continue;
+            }
+            if ("tag".equals(propertyName) && child.isString()) {
+                process.inputGroups().add(
+                        TagUtils.getFluidTagResourceIds(child.asString(), gameData)
+                );
+                foundTag = true;
+                continue;
+            }
+            throw new IllegalArgumentException(
+                    "Unknown property in Immersive Engineering fluid ingredient: "
+                            + propertyName
+            );
+        }
+        if (!foundTag) {
+            throw new IllegalArgumentException(
+                    "Immersive Engineering fluid ingredient has no tag"
+            );
+        }
+        return process;
     }
 
     private ParsedProcess tfcAndIngredient(GameData gameData, ParsedProcess processInConstruction, ObjectNode object) {
@@ -710,6 +1085,8 @@ public class RcpParser {
                         tag = child.get(propertyName).stringValue();
                     } else if ("type".equals(propertyName)) {
                         // ignored
+                    } else if ("trait".equals(propertyName)) {
+                        // Item traits are not modeled as separate reachability resources.
                     } else {
                         throw new IllegalArgumentException("Unknown property in a tfc:and ingredient: " + propertyName);
                     }
@@ -748,6 +1125,7 @@ public class RcpParser {
             GameData gameData,
             ArrayNode alternatives) {
 
+        // Normalize item and tag alternatives into one resource set for a single ingredient group.
         Set<String> result = new HashSet<>();
 
         for (JsonNode alternative : alternatives) {
@@ -787,6 +1165,7 @@ public class RcpParser {
             ParsedProcess processInConstruction,
             ObjectNode object) {
 
+        // Difference ingredients accept the base set minus the explicitly excluded set.
         Set<String> base = null;
         Set<String> subtracted = null;
 
@@ -933,6 +1312,7 @@ public class RcpParser {
                     Set<String> alternativeIds =
                             parseIngredientSet(gameData, alternative.asObject());
 
+                    // Compound children are interchangeable, so merge them into one input group.
                     ids.addAll(alternativeIds);
                 }
             }
@@ -958,11 +1338,79 @@ public class RcpParser {
         return processInConstruction;
     }
 
+    private ParsedProcess neoforgeIntersectionIngredient(
+            GameData gameData,
+            ParsedProcess processInConstruction,
+            ObjectNode object) {
+
+        Set<String> ids = null;
+
+        for (String propertyName : object.propertyNames()) {
+            JsonNode child = object.get(propertyName);
+
+            if ("type".equals(propertyName)) {
+                if (!"neoforge:intersection".equals(child.stringValue())) {
+                    throw new IllegalArgumentException(
+                            "Unexpected type in neoforge:intersection ingredient: "
+                                    + child.stringValue()
+                    );
+                }
+            }
+            else if ("children".equals(propertyName)) {
+                if (!child.isArray()) {
+                    throw new IllegalArgumentException(
+                            "children in neoforge:intersection ingredient must be an array"
+                    );
+                }
+
+                for (JsonNode constraint : child) {
+                    if (!constraint.isObject()) {
+                        throw new IllegalArgumentException(
+                                "Non-object child in neoforge:intersection ingredient: "
+                                        + constraint
+                        );
+                    }
+
+                    Set<String> constraintIds =
+                            parseIngredientSet(gameData, constraint.asObject());
+
+                    if (ids == null) {
+                        ids = constraintIds;
+                    }
+                    else {
+                        // An intersection must satisfy every child constraint.
+                        ids.retainAll(constraintIds);
+                    }
+                }
+            }
+            else if ("count".equals(propertyName)) {
+                // Quantity is intentionally ignored; reachability only.
+            }
+            else {
+                throw new IllegalArgumentException(
+                        "Unknown property in neoforge:intersection ingredient: "
+                                + propertyName
+                );
+            }
+        }
+
+        if (ids == null || ids.isEmpty()) {
+            throw new IllegalArgumentException(
+                    "neoforge:intersection ingredient produces an empty ingredient set"
+            );
+        }
+
+        processInConstruction.inputGroups().add(ids);
+
+        return processInConstruction;
+    }
+
     private ParsedProcess tfcFluidContentIngredient(
             GameData gameData,
             ParsedProcess processInConstruction,
             ObjectNode object) {
 
+        // Fluid amount is intentionally ignored; the ingredient only gates on fluid identity.
         String fluid = null;
 
         for (String propertyName : object.propertyNames()) {

@@ -43,6 +43,8 @@ public class TechnologyProcessLinker {
     private Technology bowlTechnology = null;
     private Technology chiselTechnology = null;
     private Technology potTechnology = null;
+    private final Map<String, Technology> itemTechnologies = new HashMap<>();
+    private final Map<String, Technology> multiblockTechnologies = new HashMap<>();
 
     public Map<String, Technology> linkProcessesToTechnology(
             Map<String, List<Process>> processesByType,
@@ -58,6 +60,7 @@ public class TechnologyProcessLinker {
 
                 Technology technology = getOrCreateTechnology(processType, process.getSubType(), gameData, resources);
                 if(technology == null) {
+                    // No technology mapping means this process is available without a separate technology gate.
                     process.setTechnologyRequired(false);
                 }
                 else {
@@ -76,6 +79,201 @@ public class TechnologyProcessLinker {
                                              Map<String, Resource> resources) {
         
         return switch (processType){
+            case IE_SHAPED_FLUID, IE_SHAPELESS_FLUID, IE_TURN_AND_COPY,
+                 IE_NO_CONTAINER_ITEM, IE_REVOLVER_ASSEMBLY ->
+                    getOrCreateCraftingTableTechnology(gameData, resources);
+            case IE_HAMMER_CRUSHING ->
+                    getOrCreateCraftingTableTechnology(gameData, resources);
+            case SOPHISTICATED_UPGRADE_NEXT_TIER ->
+                    getOrCreateCraftingTableTechnology(gameData, resources);
+            case SOPHISTICATED_BACKPACK_UPGRADE ->
+                    getOrCreateCraftingTableTechnology(gameData, resources);
+            case SOPHISTICATED_BACKPACK_BASIC ->
+                    getOrCreateCraftingTableTechnology(gameData, resources);
+            // Gate each machine process on its apparatus: a craftable item or multiblock structure parts.
+            case IE_MINERAL_MIX -> getOrCreateMultiblockTechnology(
+                    "immersiveengineering_excavator",
+                    "Immersive Engineering Excavator",
+                    resources,
+                    "immersiveengineering:heavy_engineering",
+                    "immersiveengineering:light_engineering",
+                    "immersiveengineering:radiator",
+                    "immersiveengineering:rs_engineering",
+                    "immersiveengineering:sheetmetal_steel",
+                    "immersiveengineering:steel_scaffolding_standard",
+                    "immersiveengineering:storage_steel"
+            );
+            case IE_ARC_FURNACE -> getOrCreateMultiblockTechnology(
+                    "immersiveengineering_arc_furnace",
+                    "Immersive Engineering Arc Furnace",
+                    resources,
+                    "immersiveengineering:blastbrick_reinforced",
+                    "immersiveengineering:heavy_engineering",
+                    "immersiveengineering:light_engineering",
+                    "immersiveengineering:rs_engineering",
+                    "immersiveengineering:sheetmetal_steel",
+                    "immersiveengineering:slab_sheetmetal_steel",
+                    "immersiveengineering:steel_scaffolding_standard",
+                    "immersiveengineering:storage_steel",
+                    "minecraft:cauldron"
+            );
+            case IE_SAWMILL -> getOrCreateMultiblockTechnology(
+                    "immersiveengineering_sawmill",
+                    "Immersive Engineering Sawmill",
+                    resources,
+                    "immersiveengineering:conveyor_basic",
+                    "immersiveengineering:heavy_engineering",
+                    "immersiveengineering:light_engineering",
+                    "immersiveengineering:rs_engineering",
+                    "immersiveengineering:sheetmetal_iron",
+                    "immersiveengineering:steel_scaffolding_standard"
+            );
+            case IE_CRUSHER -> getOrCreateMultiblockTechnology(
+                    "immersiveengineering_crusher",
+                    "Immersive Engineering Crusher",
+                    resources,
+                    "immersiveengineering:light_engineering",
+                    "immersiveengineering:rs_engineering",
+                    "immersiveengineering:steel_fence",
+                    "immersiveengineering:steel_scaffolding_standard",
+                    "minecraft:hopper"
+            );
+            case IE_METAL_PRESS -> getOrCreateMultiblockTechnology(
+                    "immersiveengineering_metal_press",
+                    "Immersive Engineering Metal Press",
+                    resources,
+                    "immersiveengineering:conveyor_basic",
+                    "immersiveengineering:heavy_engineering",
+                    "immersiveengineering:rs_engineering",
+                    "immersiveengineering:steel_scaffolding_standard",
+                    "minecraft:piston"
+            );
+            case IE_FERMENTER -> getOrCreateMultiblockTechnology(
+                    "immersiveengineering_fermenter",
+                    "Immersive Engineering Fermenter",
+                    resources,
+                    "immersiveengineering:fluid_pipe",
+                    "immersiveengineering:light_engineering",
+                    "immersiveengineering:rs_engineering",
+                    "immersiveengineering:sheetmetal_iron",
+                    "immersiveengineering:steel_scaffolding_standard",
+                    "minecraft:cauldron"
+            );
+            case IE_SQUEEZER -> getOrCreateMultiblockTechnology(
+                    "immersiveengineering_squeezer",
+                    "Immersive Engineering Squeezer",
+                    resources,
+                    "immersiveengineering:fluid_pipe",
+                    "immersiveengineering:light_engineering",
+                    "immersiveengineering:rs_engineering",
+                    "immersiveengineering:steel_fence",
+                    "immersiveengineering:steel_scaffolding_standard",
+                    "immersiveengineering:wooden_barrel",
+                    "minecraft:piston"
+            );
+            case IE_ALLOY -> getOrCreateMultiblockTechnology(
+                    "immersiveengineering_alloy_smelter",
+                    "Immersive Engineering Alloy Smelter",
+                    resources,
+                    "immersiveengineering:alloybrick"
+            );
+            case IE_REFINERY -> getOrCreateMultiblockTechnology(
+                    "immersiveengineering_refinery",
+                    "Immersive Engineering Refinery",
+                    resources,
+                    "immersiveengineering:fluid_pipe",
+                    "immersiveengineering:heavy_engineering",
+                    "immersiveengineering:light_engineering",
+                    "immersiveengineering:rs_engineering",
+                    "immersiveengineering:sheetmetal_iron",
+                    "immersiveengineering:steel_scaffolding_standard"
+            );
+            case IE_COKE_OVEN -> getOrCreateMultiblockTechnology(
+                    "immersiveengineering_coke_oven",
+                    "Immersive Engineering Coke Oven",
+                    resources,
+                    "immersiveengineering:cokebrick"
+            );
+            case IE_BOTTLING_MACHINE -> getOrCreateMultiblockTechnology(
+                    "immersiveengineering_bottling_machine",
+                    "Immersive Engineering Bottling Machine",
+                    resources,
+                    "immersiveengineering:conveyor_basic",
+                    "immersiveengineering:fluid_pump",
+                    "immersiveengineering:light_engineering",
+                    "immersiveengineering:rs_engineering",
+                    "immersiveengineering:sheetmetal_iron",
+                    "immersiveengineering:steel_scaffolding_standard"
+            );
+            case IE_MIXER -> getOrCreateMultiblockTechnology(
+                    "immersiveengineering_mixer",
+                    "Immersive Engineering Mixer",
+                    resources,
+                    "immersiveengineering:fluid_pipe",
+                    "immersiveengineering:light_engineering",
+                    "immersiveengineering:rs_engineering",
+                    "immersiveengineering:sheetmetal_iron",
+                    "immersiveengineering:steel_fence",
+                    "immersiveengineering:steel_scaffolding_standard"
+            );
+            case IP_COKER -> getOrCreateMultiblockTechnology(
+                    "immersivepetroleum_coker",
+                    "Immersive Petroleum Coker Unit",
+                    resources,
+                    "immersiveengineering:concrete",
+                    "immersiveengineering:concrete_tile",
+                    "immersiveengineering:fluid_pipe",
+                    "immersiveengineering:heavy_engineering",
+                    "immersiveengineering:light_engineering",
+                    "immersiveengineering:rs_engineering",
+                    "immersiveengineering:sheetmetal_iron",
+                    "immersiveengineering:slab_steel_scaffolding_grate_top",
+                    "immersiveengineering:slab_storage_steel",
+                    "immersiveengineering:steel_fence",
+                    "immersiveengineering:steel_scaffolding_standard",
+                    "immersiveengineering:storage_steel",
+                    "immersiveengineering:treated_wood_horizontal"
+            );
+            case IP_DISTILLATION -> getOrCreateMultiblockTechnology(
+                    "immersivepetroleum_distillation_tower",
+                    "Immersive Petroleum Distillation Tower",
+                    resources,
+                    "immersiveengineering:fluid_pipe",
+                    "immersiveengineering:heavy_engineering",
+                    "immersiveengineering:rs_engineering",
+                    "immersiveengineering:sheetmetal_iron",
+                    "immersiveengineering:slab_steel_scaffolding_grate_top",
+                    "immersiveengineering:steel_scaffolding_standard"
+            );
+            case IP_HYDROTREATER -> getOrCreateMultiblockTechnology(
+                    "immersivepetroleum_hydrotreater",
+                    "Immersive Petroleum Hydrotreater",
+                    resources,
+                    "immersiveengineering:heavy_engineering",
+                    "immersiveengineering:light_engineering",
+                    "immersiveengineering:rs_engineering",
+                    "immersiveengineering:sheetmetal_iron",
+                    "immersiveengineering:steel_scaffolding_standard"
+            );
+            case IP_RESERVOIRS -> getOrCreateMultiblockTechnology(
+                    "immersivepetroleum_pumpjack",
+                    "Immersive Petroleum Pumpjack",
+                    resources,
+                    "immersiveengineering:fluid_pipe",
+                    "immersiveengineering:heavy_engineering",
+                    "immersiveengineering:light_engineering",
+                    "immersiveengineering:rs_engineering",
+                    "immersiveengineering:sheetmetal_steel",
+                    "immersiveengineering:steel_scaffolding_standard",
+                    "immersiveengineering:storage_steel",
+                    "immersiveengineering:treated_fence"
+            );
+            case ORITECH_LASER -> getOrCreateItemTechnology(
+                    "oritech_enderic_laser",
+                    "Oritech Enderic Laser",
+                    "oritech:laser_arm_block",
+                    resources
+            );
             case CRAFTING_SHAPED, CRAFTING_SHAPELESS, ADVANCED_SHAPED_CRAFTING, ADVANCED_SHAPELESS_CRAFTING -> {
 
                 if(subType.isEmpty()){
@@ -107,8 +305,264 @@ public class TechnologyProcessLinker {
             case CHISEL -> getOrCreateChiselTechnology(gameData, resources);
             case ENTITY_LOOT_TABLE -> null;
             case DEPOSIT_PANNING -> getOrCreatePanningTechnology(gameData, resources);
+            case FIRMALIFE_BOWL_POT, FIRMALIFE_STINKY_SOUP ->
+                    getOrCreatePotTechnology(gameData, resources);
+            case IE_BLAST_FURNACE -> getOrCreateMultiblockTechnology(
+                    "immersiveengineering_blast_furnace",
+                    "Immersive Engineering Blast Furnace",
+                    resources,
+                    "immersiveengineering:blastbrick"
+            );
+            case IE_CLOCHE -> getOrCreateItemTechnology(
+                    "immersiveengineering_cloche",
+                    "Immersive Engineering Cloche",
+                    "immersiveengineering:cloche",
+                    resources
+            );
+            case IM_MECHANICAL_INDUSTRIAL_FURNACE -> getOrCreateMultiblockTechnology(
+                    "immersive_mechanical_industrial_furnace",
+                    "Immersive Mechanical Industrial Furnace",
+                    resources,
+                    "immersiveengineering:coil_lv",
+                    "immersiveengineering:light_engineering",
+                    "immersiveengineering:sheetmetal_steel",
+                    "immersiveengineering:steel_scaffolding_standard"
+            );
+            case IE_BLUEPRINT -> getOrCreateItemTechnology(
+                    "immersiveengineering_workbench",
+                    "Immersive Engineering Workbench",
+                    "immersiveengineering:workbench",
+                    resources
+            );
+            case SOPHISTICATED_BACKPACK_SMITHING_UPGRADE ->
+                    getOrCreateItemTechnology(
+                            "minecraft_smithing_table",
+                            "Smithing Table",
+                            "minecraft:smithing_table",
+                            resources
+                    );
+            case FIRMALIFE_VAT -> getOrCreateItemTechnology(
+                    "firmalife_vat",
+                    "Firmalife Vat",
+                    "firmalife:vat",
+                    resources
+            );
+            case FIRMALIFE_DRYING -> getOrCreateAlternativeItemTechnology(
+                    "firmalife_drying",
+                    "Firmalife Drying",
+                    Set.of("firmalife:drying_mat", "firmalife:solar_drier"),
+                    resources
+            );
+            case FIRMALIFE_MIXING_BOWL -> getOrCreateItemTechnology(
+                    "firmalife_mixing_bowl",
+                    "Firmalife Mixing Bowl",
+                    "firmalife:mixing_bowl",
+                    resources
+            );
+            case FIRMALIFE_OVEN -> getOrCreateMultiblockTechnology(
+                    "firmalife_clay_oven",
+                    "Firmalife Clay Oven",
+                    resources,
+                    "firmalife:clay_oven_bottom",
+                    "firmalife:clay_oven_top"
+            );
+            case FIRMALIFE_STOMPING ->
+                    getOrCreateAlternativeItemTechnology(
+                            "firmalife_stomping_barrel",
+                            "Firmalife Stomping Barrel",
+                            TagUtils.getItemTagResourceIds(
+                                    "firmalife:stomping_barrels",
+                                    gameData
+                            ),
+                            resources
+                    );
+            case FIRMALIFE_CENTRIFUGE -> getOrCreateItemTechnology(
+                    "firmalife_centrifuge",
+                    "Firmalife Centrifuge",
+                    "firmalife:centrifuge",
+                    resources
+            );
+            // These are crafted machine item IDs, not the corresponding recipe-type IDs.
+            case ORITECH_ATOMIC_FORGE -> getOrCreateItemTechnology(
+                    "oritech_atomic_forge",
+                    "Oritech Atomic Forge",
+                    "oritech:atomic_forge_block",
+                    resources
+            );
+            case ORITECH_FOUNDRY -> getOrCreateItemTechnology(
+                    "oritech_foundry",
+                    "Oritech Foundry",
+                    "oritech:foundry_block",
+                    resources
+            );
+            case ORITECH_ASSEMBLER -> getOrCreateItemTechnology(
+                    "oritech_assembler",
+                    "Oritech Assembler",
+                    "oritech:assembler_block",
+                    resources
+            );
+            case ORITECH_CENTRIFUGE_FLUID, ORITECH_CENTRIFUGE ->
+                    getOrCreateItemTechnology(
+                            "oritech_centrifuge",
+                            "Oritech Centrifuge",
+                            "oritech:centrifuge_block",
+                            resources
+                    );
+            case ORITECH_REFINERY -> getOrCreateItemTechnology(
+                    "oritech_refinery",
+                    "Oritech Refinery",
+                    "oritech:refinery_block",
+                    resources
+            );
+            case ORITECH_PARTICLE_COLLISION -> getOrCreateItemTechnology(
+                    "oritech_particle_accelerator",
+                    "Oritech Particle Accelerator",
+                    "oritech:accelerator_controller",
+                    resources
+            );
+            case ORITECH_COOLER -> getOrCreateItemTechnology(
+                    "oritech_cooler",
+                    "Oritech Cooler",
+                    "oritech:cooler_block",
+                    resources
+            );
+            case ORITECH_GRINDER -> getOrCreateItemTechnology(
+                    "oritech_fragment_forge",
+                    "Oritech Fragment Forge",
+                    "oritech:fragment_forge_block",
+                    resources
+            );
+            case ORITECH_DEEP_DRILL -> getOrCreateItemTechnology(
+                    "oritech_deep_drill",
+                    "Oritech Deep Drill",
+                    "oritech:deep_drill_block",
+                    resources
+            );
+            case ORITECH_PULVERIZER -> getOrCreateItemTechnology(
+                    "oritech_pulverizer",
+                    "Oritech Pulverizer",
+                    "oritech:pulverizer_block",
+                    resources
+            );
+            case TFC_TRIHYDRATE_BALL_MILL -> getOrCreateMultiblockTechnology(
+                    "tfc_trihydrate_ball_mill",
+                    "TFC Trihydrate Ball Mill",
+                    resources,
+                    "immersiveengineering:fluid_pipe",
+                    "immersiveengineering:heavy_engineering",
+                    "immersiveengineering:light_engineering",
+                    "immersiveengineering:rs_engineering",
+                    "immersiveengineering:sheetmetal_steel",
+                    "immersiveengineering:slab_steel_scaffolding_standard",
+                    "immersiveengineering:steel_fence",
+                    "immersiveengineering:steel_scaffolding_standard"
+            );
+            case TFC_TRIHYDRATE_FLOTATION_CELL -> getOrCreateMultiblockTechnology(
+                    "tfc_trihydrate_flotation_cell",
+                    "TFC Trihydrate Flotation Cell",
+                    resources,
+                    "immersiveengineering:heavy_engineering",
+                    "immersiveengineering:light_engineering",
+                    "immersiveengineering:rs_engineering",
+                    "immersiveengineering:sheetmetal_steel",
+                    "immersiveengineering:slab_sheetmetal_steel",
+                    "immersiveengineering:slab_steel_scaffolding_grate_top",
+                    "immersiveengineering:steel_fence",
+                    "immersiveengineering:steel_scaffolding_standard"
+            );
+            case TFC_TRIHYDRATE_HYDROCYCLONE -> getOrCreateMultiblockTechnology(
+                    "tfc_trihydrate_hydrocyclone",
+                    "TFC Trihydrate Hydrocyclone",
+                    resources,
+                    "immersiveengineering:fluid_pipe",
+                    "immersiveengineering:light_engineering",
+                    "immersiveengineering:rs_engineering",
+                    "immersiveengineering:sheetmetal_iron",
+                    "immersiveengineering:steel_scaffolding_standard"
+            );
+            case TFC_TRIHYDRATE_THICKENER -> getOrCreateMultiblockTechnology(
+                    "tfc_trihydrate_thickener",
+                    "TFC Trihydrate Thickener",
+                    resources,
+                    "immersiveengineering:concrete",
+                    "immersiveengineering:concrete_pillar",
+                    "immersiveengineering:fluid_pipe",
+                    "immersiveengineering:light_engineering",
+                    "immersiveengineering:rs_engineering",
+                    "immersiveengineering:sheetmetal_steel",
+                    "immersiveengineering:slab_concrete",
+                    "immersiveengineering:slab_steel_scaffolding_grate_top",
+                    "immersiveengineering:slab_steel_scaffolding_standard",
+                    "immersiveengineering:steel_scaffolding_standard"
+            );
+            // Excluded Create recipes have no apparatus mapping, so fail if one reaches this linker.
+            case CREATE_FILLING, CREATE_PRESSING, CREATE_HAUNTING, CREATE_SPLASHING,
+                 CREATE_COMPACTING, CREATE_ITEM_APPLICATION, CREATE_MECHANICAL_CRAFTING,
+                 CREATE_SANDPAPER_POLISHING, CREATE_SEQUENCED_ASSEMBLY, CREATE_DEPLOYING,
+                 CREATE_CRUSHING, CREATE_CUTTING, CREATE_EMPTYING, CREATE_MILLING,
+                 CREATE_MIXING ->
+                    throw new IllegalArgumentException(
+                            "No apparatus technology mapping exists for process type "
+                                    + processType.processType()
+                    );
+            case REFINED_STORAGE_RECOLORING, REFINED_STORAGE_UPGRADE_WITH_ENCHANTED_BOOK,
+                 WATERFLASK_HEAL_FLASK -> null;
+            default -> throw new IllegalArgumentException(
+                    "Unknown process type: " + processType.processType()
+            );
         };
         
+    }
+
+    private Technology getOrCreateMultiblockTechnology(
+            String id,
+            String name,
+            Map<String, Resource> resources,
+            String... componentResourceIds) {
+        // Keep each multiblock component in its own group so every listed component is required.
+        return multiblockTechnologies.computeIfAbsent(id, ignored -> {
+            Set<Set<String>> requirements = Arrays.stream(componentResourceIds)
+                    .map(Set::of)
+                    .collect(Collectors.toCollection(LinkedHashSet::new));
+            return createTechnology(id, name, requirements, resources);
+        });
+    }
+
+    private Technology getOrCreateItemTechnology(
+            String id,
+            String name,
+            String itemResourceId,
+            Map<String, Resource> resources) {
+        // A single resource group represents the one required apparatus item.
+        return itemTechnologies.computeIfAbsent(id, ignored ->
+                createTechnology(
+                        id,
+                        name,
+                        Set.of(Set.of(itemResourceId)),
+                        resources
+                )
+        );
+    }
+
+    private Technology getOrCreateAlternativeItemTechnology(
+            String id,
+            String name,
+            Set<String> itemResourceIds,
+            Map<String, Resource> resources) {
+        // Items in one group are interchangeable ways to obtain the same apparatus capability.
+        if (itemResourceIds.isEmpty()) {
+            throw new IllegalArgumentException(
+                    "No apparatus item alternatives were provided for " + id
+            );
+        }
+        return itemTechnologies.computeIfAbsent(id, ignored ->
+                createTechnology(
+                        id,
+                        name,
+                        Set.of(Set.copyOf(itemResourceIds)),
+                        resources
+                )
+        );
     }
 
     private Technology getOrCreatePanningTechnology(GameData gameData, Map<String, Resource> resources){
@@ -583,6 +1037,7 @@ public class TechnologyProcessLinker {
             for (String resourceId : requirement) {
                 Resource resource = resources.get(resourceId);
                 if (resource == null) {
+                    // Missing mapped resources must fail instead of silently weakening the technology requirement.
                     throw new IllegalArgumentException(
                             "Unknown technology requirement resource: "
                                     + resourceId

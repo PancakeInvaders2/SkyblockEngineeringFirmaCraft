@@ -32,7 +32,7 @@ public class TagUtils {
             }
         }
 
-        throw new IllegalArgumentException(
+        throw new MissingTagException(
                 "Unknown or empty fluid tag: " + fluidTagId
         );
 
@@ -73,8 +73,15 @@ public class TagUtils {
             }
         }
 
-        throw new IllegalArgumentException(
+        throw new MissingTagException(
                 "Unknown or empty item tag: " + itemTagId
         );
+    }
+
+    public static class MissingTagException extends IllegalArgumentException {
+
+        public MissingTagException(String message) {
+            super(message);
+        }
     }
 }

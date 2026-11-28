@@ -49,8 +49,43 @@ public class RecipeImporter {
             "tfc:sewing", // armor trims, no inputs specified
             "tfc:pot_jam", // making jam isn't a necessary part of the tech tree, just noise
             "minecraft:stonecutting", // vanilla decoration
-            "minecraft:smithing_trim"
-
+            "minecraft:smithing_trim",
+            "almostunified:client_recipe_tracker",
+            "immersiveengineering:generator_fuel",
+            "immersiveengineering:generated_list", // recipe list references resolved by Immersive Engineering
+            "immersiveengineering:fertilizer",
+            "oritech:bio_generator",
+            "oritech:augment_data",
+            "immersiveengineering:crafting_special_speedloader_load",
+            "immersiveengineering:crafting_special_jerrycan_refill", // fluid is stored as item data
+            "immersiveengineering:ie_item_repair", // repair inputs are determined by item durability
+            "immersiveengineering:revolver_cycle", // revolver ammunition cycling interaction
+            "immersiveengineering:earmuffs", // attaches the earmuffs item to head armor
+            "immersiveengineering:rgb", // item color customization
+            "immersiveengineering:crafting_special_flare_bullet_color", // flare bullet color customization
+            "immersiveengineering:crafting_special_potion_bullet_fill", // modifies potion bullet item data
+            "immersiveengineering:shader_bag",
+            "refinedstorage:fluid_storage_block_upgrade",
+            "refinedstorage:storage_block_upgrade",
+            "refinedstorage:fluid_storage_disk_upgrade",
+            "refinedstorage:storage_disk_upgrade",
+            "oritech:steam_engine",
+            "oritech:fuel_generator",
+            "oritech:lava_generator", // fluid-to-energy fuel definitions, with no resource output
+            "immersiveengineering:powerpack", // powerpack attachment metadata
+            "firmalife:smoking", // adds item traits without changing resource IDs
+            "sophisticatedcore:ender_linker_endpoint", // endpoint registration metadata
+            "sophisticatedcore:ender_linker_clear", // endpoint clearing interaction
+            "sophisticatedcore:upgrade_clear", // removes upgrade state from an item
+            "sophisticatedbackpacks:backpack_dye", // backpack color/state modification
+            "create:toolbox_dyeing", // toolbox color/state modification
+            "create:item_copying", // item-copy interaction without resource ingredients or results
+            "oritech:reactor", // uranium fuel to energy, with no resource output
+            "immersiveengineering:thermoelectric_source", // thermoelectric generator temperature metadata
+            "immersiveengineering:blast_furnace_fuel",
+            "immersiveengineering:windmill_biome", // windmill biome efficiency configuration
+            "dynamictrees:seed_conversion", // conversions are defined by Dynamic Trees species data
+            "dynamictrees:mega_seed" // special recipe without explicit resource inputs or outputs
     );
 
     public static final List<String> IGNORED_RECIPE_IDS = List.of(
@@ -154,8 +189,7 @@ public class RecipeImporter {
 
                     if (parsedProcess != null && !parsedProcess.outputs().isEmpty()) {
 
-                        if (parsedProcess.inputGroups().isEmpty()
-                                || parsedProcess.inputGroups().stream().anyMatch(Set::isEmpty)
+                        if (parsedProcess.inputGroups().stream().anyMatch(Set::isEmpty)
                                 || parsedProcess.inputGroups().stream().anyMatch(set -> set.stream().anyMatch(String::isBlank))) {
                             throw new IllegalArgumentException(
                                     "Recipe has missing/bad inputs: " + recipeId
@@ -166,6 +200,12 @@ public class RecipeImporter {
                     }
 
 
+                } catch (TagUtils.MissingTagException e) {
+                    LOG.warn(
+                            "TODO: Skipping recipe {} until its referenced tag is exported: {}",
+                            recipeId,
+                            e.getMessage()
+                    );
                 } catch (Exception e) {
                     LOG.error("Failed to parse {}", recipeJson, e);
                     throw new IllegalArgumentException(e);
@@ -191,6 +231,18 @@ public class RecipeImporter {
                         "tfc:food/protein_soup"
                 )
         )));
+
+        // Rainwater is an environmental source process, so it intentionally has no resource inputs.
+        parsedProcessesPerType.computeIfAbsent(
+                ProcessType.BARREL_INSTANT.processType,
+                ignored -> new ArrayList<>()
+        ).add(new ParsedProcess(
+                "custom:rainwater_collection",
+                "custom:rainwater_collection",
+                ProcessType.BARREL_INSTANT,
+                List.of(),
+                Set.of("minecraft:water")
+        ));
 
         List<ParsedProcess> stoneAnvilCreationProcesses = new ArrayList<>();
         parsedProcessesPerType.put(ProcessType.CLICKING_RAW_ROCK_WITH_HAMMER.processType, stoneAnvilCreationProcesses);
@@ -234,7 +286,10 @@ public class RecipeImporter {
     }
 
     private static boolean isIgnoredRecipe(String recipeId, String recipeType) {
-        return IGNORED_RECIPE_IDS.contains(recipeId)
+        // Mirror pack curation: exclude Create recipes and cross-mod recipes using Create recipe types.
+        return recipeId.startsWith("create:")
+                || recipeType.startsWith("create:")
+                || IGNORED_RECIPE_IDS.contains(recipeId)
                 || IGNORED_RECIPE_REGEX.stream()
                 .anyMatch(pattern -> pattern.matcher(recipeId).matches())
                 || IGNORED_RECIPE_TYPES.contains(recipeType);
