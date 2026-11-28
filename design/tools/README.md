@@ -1,0 +1,111 @@
+# Java design tools
+
+The Java tools import the extracted mod data into the design database and calculate
+resource reachability for a scenario. The importer models whether resources and
+capabilities can be obtained; it is not a full simulation of recipe quantities,
+item state, loot probabilities, or runtime conditions.
+
+## Data flow
+
+`GameDataLoader` reads these classpath directories under
+`src/main/resources/extracted_json_data`:
+
+- `recipes/`
+- `loot_tables/`
+- `tags/item/`
+- `tags/fluid/`
+
+`DataImportApplication` parses recipes and loot tables into `ParsedProcess` values,
+collects their resources, creates persisted processes, links apparatus processes to
+technologies, then replaces the imported database data. `DataImporter` runs this
+replacement in a transaction: it deletes existing scenario-resource links,
+technologies, processes, and resources before saving the new data and assigning the
+`vanilla_tfc` scenario's starting resources. This clears scenario-resource links for
+all scenarios before reassigning `vanilla_tfc`.
+
+`ReachabilityTesterApplication` runs separately and currently evaluates the
+`vanilla_tfc` scenario.
+
+## Modeling conventions
+
+- `ProcessType` values correspond to exact recipe type IDs. Add types as the
+  extracted data requires them; do not introduce catch-all `MOD_RECIPE` or generic
+  apparatus types. `ProcessSubtype` distinguishes meaningful variants such as
+  crafting grid size, temperature, or tier.
+- `ParsedProcess.inputGroups` uses **AND between groups** and **OR within a group**.
+  Keep interchangeable ingredients in one group; separate simultaneously required
+  ingredients into separate groups.
+- Zero-input processes are valid sources, such as custom rainwater collection.
+- Model resource reachability, not item quantities or state. The parsers ignore
+  counts, item components/traits, and other metadata that do not change resource
+  identity. Loot-table parsers treat found item/tag references as possible outputs;
+  they do not evaluate conditions or probabilities.
+- Every apparatus process type needs its actual apparatus technology. For a simple
+  craftable machine, use its crafted item resource; for a multiblock, use the
+  structure's required component resources. Verify IDs against extracted recipes,
+  tags, and (where needed) the mod's registration or structure data. Several recipe
+  types for one physical apparatus may share that apparatus's technology.
+- Technology requirement groups follow the same alternative pattern: each separate
+  multiblock component is required, while alternatives for one apparatus belong in
+  one group. Missing requirement resources should fail explicitly rather than
+  silently weakening a technology.
+- Recipe type IDs are not necessarily apparatus item IDs. For example, Oritech
+  centrifuge recipes use type `oritech:centrifuge`, while the crafted machine
+  resource is `oritech:centrifuge_block`.
+- Create is curated out of gameplay by
+  `modpack/kubejs/server_scripts/create_mod_curation.js`. The importer skips
+  Create-owned recipes and recipes whose type is `create:*`, including cross-mod
+  compatibility recipes using Create process types. Do not reintroduce those
+  processes unless the pack's curation changes.
+- `TagUtils` resolves the requested tag first, then checks the other `tfc`/`c`
+  namespace for a tag with the same name. An unresolved tag is not an empty
+  ingredient: `RecipeImporter` logs and skips that recipe, so check warnings when
+  reviewing import counts.
+
+## Supporting new extracted data
+
+1. Inspect the extracted JSON and tags to confirm the recipe shape, item IDs, and
+   ingredient semantics. Do not infer machine item IDs from recipe type IDs.
+2. Add the exact recipe type to `ProcessType`. Route it through the generic parser
+   only when its JSON fields fit that parser's path-based rules; otherwise add
+   explicit parsing logic.
+3. Add focused parser/importer tests for the newly supported shape. Keep unsupported
+   data and missing tags visible through explicit errors or warnings; do not
+   silently fabricate inputs or outputs.
+4. If the process uses an apparatus, add its specific technology mapping using
+   source-backed obtainable item or structure-component IDs.
+5. Run the focused tests, then run the importer and inspect its resource/process
+   counts, warnings, and first failing type or resource.
+
+## Running and validating
+
+Apply the database schema first, following the commands in
+[`design/README.md`](../README.md). Run commands from the indicated directory:
+
+```bash
+# From design/tools: run the importer.
+mvn spring-boot:run \
+  -Dspring-boot.run.main-class=com.pancake.tfc.skyblock.design.dataimport.DataImportApplication
+
+# From design/tools: focused parser/importer tests.
+mvn -Dtest=RcpParserTest,RecipeImporterTest test
+
+# From design/tools: calculate reachability after importing.
+mvn spring-boot:run \
+  -Dspring-boot.run.main-class=com.pancake.tfc.skyblock.design.reachability.ReachabilityTesterApplication
+```
+
+The explicit main-class option is required because the Maven module contains both
+applications. Check the `java.version` in `pom.xml` rather than assuming the
+Minecraft mod-development Java version also applies to these tools.
+
+**Database caution:** importing replaces resource/process/technology data and clears
+all scenario-resource links in the configured database, then reassigns only
+`vanilla_tfc`. Verify the connection target before running it.
+
+**Current reachability caveat:** `ReachabilityService.inputsReachable` currently
+compares a set of `Resource` values with `Process.getInputs()`, which returns
+`ProcessInput` entities. These are different entity types, so processes with inputs
+will not pass that check. The evaluator must compare `ProcessInput.getResource()`
+values and honor `inputGroup` semantics before computed reachability results can be
+trusted.

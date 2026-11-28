@@ -30,3 +30,6 @@ The database separates:
 - **processes** — transformations of resources
 - **technologies** — capabilities available to the player
 - **progression goals** — intended player-facing milestones
+
+For the Java data importer, its modeling conventions, and validation commands, see
+[`tools/README.md`](tools/README.md).

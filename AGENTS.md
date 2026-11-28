@@ -59,6 +59,23 @@ and present the alternatives before proceeding.
 
 When a design decision is ambiguous, explain the alternatives and ask before making a potentially consequential change.
 
+### Java design importer
+
+- Keep recipe process types specific to their actual recipe IDs; add support
+  incrementally as extracted data exposes new types. Do not introduce generic
+  `MOD_RECIPE`, generic apparatus types, or a redundant `Kind` enum.
+- Give each apparatus its own technology and process type. Use the crafted item
+  for simple machines and verified structure components for multiblocks; do not
+  guess item IDs or silently omit missing requirements.
+- Zero-input source processes are valid. Keep recipe-resource reachability distinct
+  from quantities, item state, loot probabilities, and other mechanics the model
+  does not represent.
+- Create recipes are curated out by
+  `modpack/kubejs/server_scripts/create_mod_curation.js`; keep the importer aligned
+  with that curation.
+- See `design/tools/README.md` for importer flow, database precautions, and
+  validation commands.
+
 ## Implementation preferences
 
 - Prefer KubeJS for recipes, loot tables and gameplay integration when the required functionality is supported, respecting the kubejs syntax defined by probejs
