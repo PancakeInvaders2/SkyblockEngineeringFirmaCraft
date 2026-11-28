@@ -1,0 +1,23 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"key": {
+		"f": {
+			"item": "immersiveengineering:treated_fence"
+		},
+		"p": {
+			"tag": "c:plates/steel"
+		},
+		"s": {
+			"tag": "c:wires/steel"
+		}
+	},
+	"pattern": [
+		"sps",
+		"fsf"
+	],
+	"result": {
+		"count": 3,
+		"id": "immersiveengineering:razor_wire"
+	}
+}

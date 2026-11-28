@@ -1,0 +1,17 @@
+{
+	"lootType": "BLOCK",
+	"pools": [
+		{
+			"name": "main",
+			"entries": [
+				{
+					"type": "minecraft:item",
+					"kind": "item",
+					"item": "oritech:arcane_augment_station",
+					"weight": 1,
+					"quality": 0
+				}
+			]
+		}
+	]
+}

@@ -1,11 +1,11 @@
 [
-	"tfc:mud/oxisol",
+	"tfc:mud/aridisol",
 	"tfc:mud/entisol",
+	"tfc:mud/oxisol",
+	"tfc:mud/mollisol",
+	"tfc:mud/fluvisol",
+	"minecraft:mud",
 	"tfc:mud/andisol",
 	"tfc:mud/podzol",
-	"tfc:mud/aridisol",
-	"tfc:mud/alfisol",
-	"minecraft:mud",
-	"tfc:mud/mollisol",
-	"tfc:mud/fluvisol"
+	"tfc:mud/alfisol"
 ]

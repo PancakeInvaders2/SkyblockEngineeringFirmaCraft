@@ -1,0 +1,17 @@
+{
+	"lootType": "BLOCK",
+	"pools": [
+		{
+			"name": "main",
+			"entries": [
+				{
+					"type": "minecraft:item",
+					"kind": "item",
+					"item": "create:creative_fluid_tank",
+					"weight": 1,
+					"quality": 0
+				}
+			]
+		}
+	]
+}

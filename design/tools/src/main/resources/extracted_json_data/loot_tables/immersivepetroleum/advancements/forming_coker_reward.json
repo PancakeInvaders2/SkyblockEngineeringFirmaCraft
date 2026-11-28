@@ -1,0 +1,17 @@
+{
+	"lootType": "UNKNOWN",
+	"pools": [
+		{
+			"name": "cookie_for_your_trouble",
+			"entries": [
+				{
+					"type": "minecraft:item",
+					"kind": "item",
+					"item": "minecraft:cookie",
+					"weight": 1,
+					"quality": 0
+				}
+			]
+		}
+	]
+}

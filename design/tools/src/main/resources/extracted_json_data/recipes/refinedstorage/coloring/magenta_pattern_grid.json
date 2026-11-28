@@ -1,0 +1,10 @@
+{
+	"type": "refinedstorage:recoloring",
+	"dye": {
+		"tag": "c:dyes/magenta"
+	},
+	"ingredient": {
+		"tag": "refinedstorage:pattern_grids"
+	},
+	"result": "refinedstorage:magenta_pattern_grid"
+}

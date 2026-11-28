@@ -1,0 +1,28 @@
+{
+	"type": "tfc:barrel_sealed",
+	"duration": 72000,
+	"input_fluid": {
+		"amount": 100,
+		"fluid": "minecraft:water"
+	},
+	"input_item": {
+		"type": "tfc:and",
+		"children": [
+			{
+				"tag": "c:foods/fruit"
+			},
+			{
+				"type": "tfc:not_rotten"
+			},
+			{
+				"type": "tfc:has_trait",
+				"trait": "firmalife:dried"
+			}
+		],
+		"count": 1
+	},
+	"output_fluid": {
+		"amount": 100,
+		"id": "firmalife:yeast_starter"
+	}
+}

@@ -1,0 +1,10 @@
+{
+	"type": "refinedstorage:recoloring",
+	"dye": {
+		"tag": "c:dyes/magenta"
+	},
+	"ingredient": {
+		"tag": "refinedstorage:security_managers"
+	},
+	"result": "refinedstorage:magenta_security_manager"
+}

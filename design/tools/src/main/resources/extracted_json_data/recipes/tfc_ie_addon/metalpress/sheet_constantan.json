@@ -1,0 +1,14 @@
+{
+	"type": "immersiveengineering:metal_press",
+	"energy": 2400,
+	"input": {
+		"basePredicate": {
+			"tag": "c:ingots/constantan"
+		},
+		"count": 2
+	},
+	"mold": "tfc_ie_addon:mold_sheet",
+	"result": {
+		"id": "tfc_ie_addon:metal/sheet/constantan"
+	}
+}

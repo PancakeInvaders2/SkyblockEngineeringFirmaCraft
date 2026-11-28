@@ -1,0 +1,25 @@
+{
+	"neoforge:conditions": [
+		{
+			"type": "almostunified:conditional",
+			"conditions_met": true,
+			"original_conditions": [
+				{
+					"type": "neoforge:mod_loaded",
+					"modid": "firmalife"
+				}
+			]
+		}
+	],
+	"type": "firmalife:vat",
+	"input_fluid": {
+		"amount": 125,
+		"fluid": "tfcnitrary:potassium_nitrate_solution"
+	},
+	"length": 600,
+	"output_item": {
+		"count": 1,
+		"id": "tfc:powder/saltpeter"
+	},
+	"temperature": 300
+}

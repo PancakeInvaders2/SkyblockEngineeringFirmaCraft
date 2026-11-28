@@ -1,0 +1,24 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		{
+			"item": "firmalife:beehive_frame"
+		},
+		{
+			"type": "tfc:and",
+			"children": [
+				{
+					"item": "firmalife:food/raw_honey"
+				},
+				{
+					"type": "tfc:not_rotten"
+				}
+			]
+		}
+	],
+	"result": {
+		"count": 1,
+		"id": "firmalife:honeyed_beehive_frame"
+	}
+}

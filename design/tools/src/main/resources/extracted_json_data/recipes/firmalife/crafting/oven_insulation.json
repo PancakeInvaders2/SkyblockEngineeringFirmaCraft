@@ -1,0 +1,24 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"key": {
+		"B": {
+			"item": "firmalife:beeswax"
+		},
+		"F": {
+			"tag": "tfc:welding_flux"
+		},
+		"S": {
+			"tag": "c:sheets/wrought_iron"
+		}
+	},
+	"pattern": [
+		"BFB",
+		"FSF",
+		"BFB"
+	],
+	"result": {
+		"count": 1,
+		"id": "firmalife:oven_insulation"
+	}
+}

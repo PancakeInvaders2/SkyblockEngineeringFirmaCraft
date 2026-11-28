@@ -1,0 +1,10 @@
+{
+	"type": "refinedstorage:recoloring",
+	"dye": {
+		"tag": "c:dyes/lime"
+	},
+	"ingredient": {
+		"tag": "refinedstorage:network_receivers"
+	},
+	"result": "refinedstorage:lime_network_receiver"
+}

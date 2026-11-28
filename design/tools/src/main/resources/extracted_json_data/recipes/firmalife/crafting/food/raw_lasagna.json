@@ -1,0 +1,51 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"key": {
+		"Q": {
+			"item": "firmalife:plant/oregano"
+		},
+		"X": {
+			"type": "tfc:and",
+			"children": [
+				{
+					"item": "firmalife:food/raw_egg_noodles"
+				},
+				{
+					"type": "tfc:not_rotten"
+				}
+			]
+		},
+		"Y": {
+			"type": "tfc:and",
+			"children": [
+				{
+					"item": "firmalife:food/tomato_sauce"
+				},
+				{
+					"type": "tfc:not_rotten"
+				}
+			]
+		},
+		"Z": {
+			"type": "tfc:and",
+			"children": [
+				{
+					"tag": "firmalife:foods/cooked_meats_and_substitutes"
+				},
+				{
+					"type": "tfc:not_rotten"
+				}
+			]
+		}
+	},
+	"pattern": [
+		"XQ",
+		"YZ",
+		"XQ"
+	],
+	"result": {
+		"count": 1,
+		"id": "firmalife:food/raw_lasagna"
+	}
+}

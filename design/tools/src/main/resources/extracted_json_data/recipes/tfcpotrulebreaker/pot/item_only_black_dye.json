@@ -1,0 +1,15 @@
+{
+	"type": "tfc:pot",
+	"duration": 2400,
+	"ingredients": [
+		{
+			"item": "minecraft:black_dye"
+		}
+	],
+	"item_output": [],
+	"fluid_output": {
+		"amount": 1000,
+		"id": "tfc:black_dye"
+	},
+	"temperature": 600
+}

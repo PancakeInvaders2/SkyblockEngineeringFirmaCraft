@@ -1,0 +1,17 @@
+{
+	"lootType": "BLOCK",
+	"pools": [
+		{
+			"name": "main",
+			"entries": [
+				{
+					"type": "minecraft:item",
+					"kind": "item",
+					"item": "firmalife:trellis_planter",
+					"weight": 1,
+					"quality": 0
+				}
+			]
+		}
+	]
+}

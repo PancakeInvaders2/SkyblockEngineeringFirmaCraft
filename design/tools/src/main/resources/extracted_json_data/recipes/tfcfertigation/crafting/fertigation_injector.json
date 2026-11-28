@@ -1,0 +1,30 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"key": {
+		"B": {
+			"tag": "tfc:barrels"
+		},
+		"C": {
+			"tag": "c:sheets/copper"
+		},
+		"M": {
+			"item": "tfc:brass_mechanisms"
+		},
+		"P": {
+			"item": "tfc:metal/trapdoor/copper"
+		},
+		"T": {
+			"item": "minecraft:glass_pane"
+		}
+	},
+	"pattern": [
+		"CPC",
+		"TBT",
+		"CMC"
+	],
+	"result": {
+		"count": 1,
+		"id": "tfcfertigation:fertigation_injector"
+	}
+}

@@ -1,0 +1,17 @@
+{
+	"lootType": "BLOCK",
+	"pools": [
+		{
+			"name": "main",
+			"entries": [
+				{
+					"type": "minecraft:item",
+					"kind": "item",
+					"item": "tfc:ceramic/unfired_pottery_feeding_trough",
+					"weight": 1,
+					"quality": 0
+				}
+			]
+		}
+	]
+}

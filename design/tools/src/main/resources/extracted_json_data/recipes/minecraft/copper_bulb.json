@@ -6,7 +6,7 @@
 			"item": "minecraft:blaze_rod"
 		},
 		"C": {
-			"item": "minecraft:copper_block"
+			"tag": "c:storage_blocks/copper"
 		},
 		"R": {
 			"item": "minecraft:redstone"

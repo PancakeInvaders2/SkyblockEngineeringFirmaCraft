@@ -1,0 +1,34 @@
+{
+	"lootType": "BLOCK",
+	"pools": [
+		{
+			"name": "loot_pool",
+			"entries": [
+				{
+					"type": "minecraft:alternatives",
+					"kind": "composite",
+					"entries": [
+						{
+							"type": "minecraft:item",
+							"kind": "item",
+							"item": "tfc:wood/leaves/spruce",
+							"weight": 1,
+							"quality": 0
+						},
+						{
+							"type": "dynamictrees:seed_item",
+							"kind": "other"
+						},
+						{
+							"type": "minecraft:item",
+							"kind": "item",
+							"item": "minecraft:stick",
+							"weight": 1,
+							"quality": 0
+						}
+					]
+				}
+			]
+		}
+	]
+}

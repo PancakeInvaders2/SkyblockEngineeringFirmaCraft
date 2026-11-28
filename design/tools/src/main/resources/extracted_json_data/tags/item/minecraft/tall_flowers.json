@@ -1,12 +1,12 @@
 [
-	"minecraft:rose_bush",
-	"minecraft:sunflower",
-	"tfc:plant/rose",
-	"tfc:plant/foxglove",
 	"minecraft:pitcher_plant",
+	"minecraft:rose_bush",
+	"minecraft:lilac",
 	"tfc:plant/sunflower",
-	"tfc:plant/sapphire_tower",
-	"tfc:plant/lilac",
+	"tfc:plant/foxglove",
 	"minecraft:peony",
-	"minecraft:lilac"
+	"tfc:plant/lilac",
+	"tfc:plant/sapphire_tower",
+	"tfc:plant/rose",
+	"minecraft:sunflower"
 ]

@@ -1,0 +1,16 @@
+{
+	"type": "immersiveengineering:refinery",
+	"energy": 80,
+	"input0": {
+		"amount": 15,
+		"tag": "c:naphtha"
+	},
+	"input1": {
+		"amount": 10,
+		"tag": "c:benzol"
+	},
+	"result": {
+		"amount": 25,
+		"id": "immersivepetroleum:gasoline"
+	}
+}

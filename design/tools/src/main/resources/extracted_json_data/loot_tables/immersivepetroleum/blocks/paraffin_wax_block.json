@@ -1,0 +1,17 @@
+{
+	"lootType": "BLOCK",
+	"pools": [
+		{
+			"name": "main",
+			"entries": [
+				{
+					"type": "minecraft:item",
+					"kind": "item",
+					"item": "immersivepetroleum:paraffin_wax_block",
+					"weight": 1,
+					"quality": 0
+				}
+			]
+		}
+	]
+}

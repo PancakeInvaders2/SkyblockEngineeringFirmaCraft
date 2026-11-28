@@ -1,0 +1,6 @@
+[
+	"minecraft:repeater",
+	"minecraft:target",
+	"minecraft:comparator",
+	"minecraft:redstone_torch"
+]

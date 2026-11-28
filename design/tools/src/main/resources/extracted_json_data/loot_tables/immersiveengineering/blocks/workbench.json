@@ -1,0 +1,26 @@
+{
+	"lootType": "BLOCK",
+	"pools": [
+		{
+			"name": "pool0",
+			"entries": [
+				{
+					"type": "immersiveengineering:drop_inv",
+					"kind": "other"
+				}
+			]
+		},
+		{
+			"name": "pool1",
+			"entries": [
+				{
+					"type": "minecraft:item",
+					"kind": "item",
+					"item": "immersiveengineering:workbench",
+					"weight": 1,
+					"quality": 0
+				}
+			]
+		}
+	]
+}

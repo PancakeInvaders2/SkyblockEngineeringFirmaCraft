@@ -1,16 +1,15 @@
 {
 	"type": "minecraft:crafting_shaped",
 	"category": "misc",
-	"group": "gold_ingot",
 	"key": {
-		"#": {
+		"S": {
 			"tag": "c:nuggets/gold"
 		}
 	},
 	"pattern": [
-		"###",
-		"###",
-		"###"
+		"SSS",
+		"SSS",
+		"SSS"
 	],
 	"result": {
 		"count": 1,

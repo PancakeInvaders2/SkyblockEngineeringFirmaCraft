@@ -1,0 +1,10 @@
+{
+	"type": "refinedstorage:recoloring",
+	"dye": {
+		"tag": "c:dyes/red"
+	},
+	"ingredient": {
+		"tag": "refinedstorage:autocrafter_managers"
+	},
+	"result": "refinedstorage:red_autocrafter_manager"
+}

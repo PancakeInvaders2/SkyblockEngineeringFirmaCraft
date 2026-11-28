@@ -1,0 +1,66 @@
+{
+	"type": "firmalife:stinky_soup",
+	"duration": 1150,
+	"fluid_ingredient": {
+		"amount": 100,
+		"fluid": "minecraft:water"
+	},
+	"ingredients": [
+		{
+			"type": "tfc:and",
+			"children": [
+				{
+					"tag": "tfc:usable_in_soup"
+				},
+				{
+					"type": "tfc:not_rotten"
+				}
+			]
+		},
+		{
+			"type": "tfc:and",
+			"children": [
+				{
+					"tag": "tfc:usable_in_soup"
+				},
+				{
+					"type": "tfc:not_rotten"
+				}
+			]
+		},
+		{
+			"type": "tfc:and",
+			"children": [
+				{
+					"tag": "tfc:usable_in_soup"
+				},
+				{
+					"type": "tfc:not_rotten"
+				}
+			]
+		},
+		{
+			"type": "tfc:and",
+			"children": [
+				{
+					"tag": "tfc:usable_in_soup"
+				},
+				{
+					"type": "tfc:not_rotten"
+				}
+			]
+		},
+		{
+			"type": "tfc:and",
+			"children": [
+				{
+					"item": "firmalife:food/nightshade_berry"
+				},
+				{
+					"type": "tfc:not_rotten"
+				}
+			]
+		}
+	],
+	"temperature": 300
+}

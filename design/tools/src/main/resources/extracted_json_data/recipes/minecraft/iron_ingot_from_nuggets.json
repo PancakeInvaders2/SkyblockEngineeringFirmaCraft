@@ -1,19 +1,18 @@
 {
 	"type": "minecraft:crafting_shaped",
 	"category": "misc",
-	"group": "iron_ingot",
 	"key": {
-		"#": {
+		"S": {
 			"tag": "c:nuggets/iron"
 		}
 	},
 	"pattern": [
-		"###",
-		"###",
-		"###"
+		"SSS",
+		"SSS",
+		"SSS"
 	],
 	"result": {
 		"count": 1,
-		"id": "minecraft:iron_ingot"
+		"id": "tfc:metal/ingot/wrought_iron"
 	}
 }

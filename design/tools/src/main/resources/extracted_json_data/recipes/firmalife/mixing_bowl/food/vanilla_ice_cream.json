@@ -1,0 +1,30 @@
+{
+	"type": "firmalife:mixing_bowl",
+	"fluid_ingredients": {
+		"amount": 1000,
+		"fluid": "firmalife:cream"
+	},
+	"item_ingredients": [
+		{
+			"type": "tfc:and",
+			"children": [
+				{
+					"tag": "tfc:foods/sweeteners"
+				},
+				{
+					"type": "tfc:not_rotten"
+				}
+			]
+		},
+		{
+			"item": "firmalife:spice/vanilla"
+		},
+		{
+			"item": "firmalife:ice_shavings"
+		}
+	],
+	"result_item": {
+		"count": 2,
+		"id": "firmalife:food/vanilla_ice_cream"
+	}
+}

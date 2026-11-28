@@ -1,0 +1,10 @@
+{
+	"type": "refinedstorage:recoloring",
+	"dye": {
+		"tag": "c:dyes/purple"
+	},
+	"ingredient": {
+		"tag": "refinedstorage:disk_interfaces"
+	},
+	"result": "refinedstorage:purple_disk_interface"
+}

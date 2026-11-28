@@ -1,0 +1,29 @@
+{
+	"neoforge:conditions": [
+		{
+			"type": "almostunified:conditional",
+			"conditions_met": true,
+			"original_conditions": [
+				{
+					"type": "neoforge:not",
+					"value": {
+						"type": "neoforge:tag_empty",
+						"tag": "c:rods/nickel"
+					}
+				}
+			]
+		}
+	],
+	"type": "immersiveengineering:metal_press",
+	"energy": 2400,
+	"input": {
+		"tag": "c:ingots/nickel"
+	},
+	"mold": "immersiveengineering:mold_rod",
+	"result": {
+		"basePredicate": {
+			"tag": "c:rods/nickel"
+		},
+		"count": 2
+	}
+}

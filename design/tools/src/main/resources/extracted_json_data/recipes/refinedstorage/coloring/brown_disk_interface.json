@@ -1,0 +1,10 @@
+{
+	"type": "refinedstorage:recoloring",
+	"dye": {
+		"tag": "c:dyes/brown"
+	},
+	"ingredient": {
+		"tag": "refinedstorage:disk_interfaces"
+	},
+	"result": "refinedstorage:brown_disk_interface"
+}

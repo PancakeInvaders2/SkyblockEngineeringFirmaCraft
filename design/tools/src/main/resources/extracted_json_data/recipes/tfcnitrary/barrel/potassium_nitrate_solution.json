@@ -1,0 +1,16 @@
+{
+	"type": "tfc:barrel_sealed",
+	"duration": 4000,
+	"input_item": {
+		"count": 1,
+		"item": "tfcnitrary:nitrate_soil"
+	},
+	"input_fluid": {
+		"amount": 125,
+		"fluid": "minecraft:water"
+	},
+	"output_fluid": {
+		"amount": 125,
+		"id": "tfcnitrary:potassium_nitrate_solution"
+	}
+}

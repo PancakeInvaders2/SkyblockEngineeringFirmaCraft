@@ -1,0 +1,10 @@
+{
+	"type": "refinedstorage:recoloring",
+	"dye": {
+		"tag": "c:dyes/cyan"
+	},
+	"ingredient": {
+		"tag": "refinedstorage:destructors"
+	},
+	"result": "refinedstorage:cyan_destructor"
+}

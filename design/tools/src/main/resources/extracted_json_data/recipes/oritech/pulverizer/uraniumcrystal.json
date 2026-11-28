@@ -1,0 +1,15 @@
+{
+	"type": "oritech:pulverizer",
+	"ingredients": [
+		{
+			"item": "oritech:uranium_crystal"
+		}
+	],
+	"results": [
+		{
+			"count": 4,
+			"id": "immersiveengineering:raw_uranium"
+		}
+	],
+	"time": 100
+}

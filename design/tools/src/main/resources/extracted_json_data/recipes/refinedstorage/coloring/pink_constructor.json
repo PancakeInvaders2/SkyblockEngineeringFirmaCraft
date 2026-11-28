@@ -1,0 +1,10 @@
+{
+	"type": "refinedstorage:recoloring",
+	"dye": {
+		"tag": "c:dyes/pink"
+	},
+	"ingredient": {
+		"tag": "refinedstorage:constructors"
+	},
+	"result": "refinedstorage:pink_constructor"
+}

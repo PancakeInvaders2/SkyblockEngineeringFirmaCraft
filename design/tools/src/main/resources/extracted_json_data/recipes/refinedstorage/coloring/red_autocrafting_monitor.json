@@ -1,0 +1,10 @@
+{
+	"type": "refinedstorage:recoloring",
+	"dye": {
+		"tag": "c:dyes/red"
+	},
+	"ingredient": {
+		"tag": "refinedstorage:autocrafting_monitors"
+	},
+	"result": "refinedstorage:red_autocrafting_monitor"
+}

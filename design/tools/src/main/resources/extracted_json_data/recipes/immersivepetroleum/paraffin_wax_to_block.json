@@ -1,0 +1,18 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"key": {
+		"c": {
+			"tag": "c:wax/paraffin"
+		}
+	},
+	"pattern": [
+		"ccc",
+		"ccc",
+		"ccc"
+	],
+	"result": {
+		"count": 1,
+		"id": "immersivepetroleum:paraffin_wax_block"
+	}
+}

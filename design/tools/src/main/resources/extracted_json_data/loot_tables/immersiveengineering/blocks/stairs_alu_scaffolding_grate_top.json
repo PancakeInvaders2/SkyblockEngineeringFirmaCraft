@@ -1,0 +1,17 @@
+{
+	"lootType": "BLOCK",
+	"pools": [
+		{
+			"name": "main",
+			"entries": [
+				{
+					"type": "minecraft:item",
+					"kind": "item",
+					"item": "immersiveengineering:stairs_alu_scaffolding_grate_top",
+					"weight": 1,
+					"quality": 0
+				}
+			]
+		}
+	]
+}

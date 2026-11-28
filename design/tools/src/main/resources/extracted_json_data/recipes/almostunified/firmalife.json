@@ -1,0 +1,13 @@
+{
+	"type": "almostunified:client_recipe_tracker",
+	"namespace": "firmalife",
+	"recipes": [
+		"1$crafting/copper_greenhouse_door",
+		"1$crafting/copper_greenhouse_panel_roof",
+		"1$crafting/copper_greenhouse_panel_wall",
+		"1$crafting/copper_greenhouse_roof",
+		"1$crafting/copper_greenhouse_roof_top",
+		"1$crafting/copper_greenhouse_trapdoor",
+		"1$crafting/copper_greenhouse_wall"
+	]
+}

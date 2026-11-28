@@ -1,0 +1,16 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"key": {
+		"s": {
+			"tag": "c:storage_blocks/lead"
+		}
+	},
+	"pattern": [
+		"sss"
+	],
+	"result": {
+		"count": 6,
+		"id": "immersiveengineering:slab_storage_lead"
+	}
+}

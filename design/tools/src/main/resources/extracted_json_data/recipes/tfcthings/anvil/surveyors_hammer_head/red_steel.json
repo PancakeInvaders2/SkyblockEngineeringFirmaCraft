@@ -1,0 +1,28 @@
+{
+	"neoforge:conditions": [
+		{
+			"type": "almostunified:conditional",
+			"conditions_met": true,
+			"original_conditions": [
+				{
+					"type": "tfcthings:config_enabled",
+					"flag": "enableProspectorsHammers"
+				}
+			]
+		}
+	],
+	"type": "tfc:anvil",
+	"ingredient": {
+		"tag": "c:ingots/red_steel"
+	},
+	"result": {
+		"count": 1,
+		"id": "tfcthings:surveyors_hammer_head/red_steel"
+	},
+	"rules": [
+		"punch_last",
+		"draw_not_last",
+		"shrink_not_last"
+	],
+	"tier": 6
+}

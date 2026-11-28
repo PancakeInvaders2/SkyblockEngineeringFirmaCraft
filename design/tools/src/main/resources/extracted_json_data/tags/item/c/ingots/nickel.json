@@ -1,3 +1,5 @@
 [
-	"tfc:metal/ingot/nickel"
+	"tfc:metal/ingot/nickel",
+	"immersiveengineering:ingot_nickel",
+	"oritech:nickel_ingot"
 ]

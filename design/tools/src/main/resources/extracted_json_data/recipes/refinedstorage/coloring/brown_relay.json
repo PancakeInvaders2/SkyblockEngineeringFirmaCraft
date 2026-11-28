@@ -1,0 +1,10 @@
+{
+	"type": "refinedstorage:recoloring",
+	"dye": {
+		"tag": "c:dyes/brown"
+	},
+	"ingredient": {
+		"tag": "refinedstorage:relays"
+	},
+	"result": "refinedstorage:brown_relay"
+}

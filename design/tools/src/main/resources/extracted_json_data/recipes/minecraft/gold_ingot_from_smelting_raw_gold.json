@@ -5,7 +5,7 @@
 	"experience": 1,
 	"group": "gold_ingot",
 	"ingredient": {
-		"item": "minecraft:raw_gold"
+		"tag": "c:raw_materials/gold"
 	},
 	"result": {
 		"id": "minecraft:gold_ingot"

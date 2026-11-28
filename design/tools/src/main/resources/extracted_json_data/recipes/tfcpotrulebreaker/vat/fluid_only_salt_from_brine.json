@@ -1,0 +1,13 @@
+{
+	"type": "firmalife:vat",
+	"input_fluid": {
+		"amount": 200,
+		"fluid": "tfc:salt_water"
+	},
+	"length": 600,
+	"output_item": {
+		"count": 4,
+		"id": "tfc:powder/salt"
+	},
+	"temperature": 300
+}

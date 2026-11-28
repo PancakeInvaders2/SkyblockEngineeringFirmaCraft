@@ -1,0 +1,33 @@
+{
+	"neoforge:conditions": [
+		{
+			"type": "almostunified:conditional",
+			"conditions_met": true,
+			"original_conditions": [
+				{
+					"type": "sophisticatedcore:item_enabled",
+					"itemRegistryName": "sophisticatedbackpacks:iron_backpack"
+				}
+			]
+		}
+	],
+	"type": "sophisticatedbackpacks:backpack_upgrade",
+	"category": "misc",
+	"key": {
+		"B": {
+			"item": "sophisticatedbackpacks:copper_backpack"
+		},
+		"I": {
+			"tag": "c:ingots/iron"
+		}
+	},
+	"pattern": [
+		" I ",
+		"IBI",
+		" I "
+	],
+	"result": {
+		"count": 1,
+		"id": "sophisticatedbackpacks:iron_backpack"
+	}
+}

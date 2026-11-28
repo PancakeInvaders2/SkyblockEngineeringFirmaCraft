@@ -1,0 +1,17 @@
+{
+	"lootType": "BLOCK",
+	"pools": [
+		{
+			"name": "main",
+			"entries": [
+				{
+					"type": "minecraft:item",
+					"kind": "item",
+					"item": "create:green_toolbox",
+					"weight": 1,
+					"quality": 0
+				}
+			]
+		}
+	]
+}

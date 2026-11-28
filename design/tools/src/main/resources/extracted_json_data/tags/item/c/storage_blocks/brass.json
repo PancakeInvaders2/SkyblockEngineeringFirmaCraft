@@ -1,3 +1,4 @@
 [
-	"tfc:metal/block/brass"
+	"tfc:metal/block/brass",
+	"create:brass_block"
 ]

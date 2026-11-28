@@ -3,7 +3,7 @@
 	"category": "misc",
 	"ingredients": [
 		{
-			"item": "minecraft:raw_copper_block"
+			"tag": "c:storage_blocks/raw_copper"
 		}
 	],
 	"result": {

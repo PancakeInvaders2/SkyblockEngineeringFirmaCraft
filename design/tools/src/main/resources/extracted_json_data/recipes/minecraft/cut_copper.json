@@ -3,7 +3,7 @@
 	"category": "building",
 	"key": {
 		"#": {
-			"item": "minecraft:copper_block"
+			"tag": "c:storage_blocks/copper"
 		}
 	},
 	"pattern": [

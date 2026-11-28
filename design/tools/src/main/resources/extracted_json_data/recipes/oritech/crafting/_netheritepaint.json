@@ -1,0 +1,24 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"key": {
+		"b": {
+			"item": "oritech:carbon_fibre_strands"
+		},
+		"p": {
+			"tag": "c:plates/plastic"
+		},
+		"s": {
+			"tag": "c:ingots/netherite"
+		}
+	},
+	"pattern": [
+		" s ",
+		"pbp",
+		" s "
+	],
+	"result": {
+		"count": 4,
+		"id": "oritech:netherite_paint"
+	}
+}

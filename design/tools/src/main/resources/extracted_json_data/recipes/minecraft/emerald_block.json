@@ -3,7 +3,7 @@
 	"category": "building",
 	"key": {
 		"#": {
-			"item": "minecraft:emerald"
+			"tag": "c:gems/emerald"
 		}
 	},
 	"pattern": [

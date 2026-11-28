@@ -1,0 +1,39 @@
+{
+	"neoforge:conditions": [
+		{
+			"type": "almostunified:conditional",
+			"conditions_met": true,
+			"original_conditions": [
+				{
+					"type": "sophisticatedcore:item_enabled",
+					"itemRegistryName": "sophisticatedbackpacks:void_upgrade"
+				}
+			]
+		}
+	],
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"key": {
+		"B": {
+			"item": "sophisticatedbackpacks:upgrade_base"
+		},
+		"E": {
+			"tag": "c:ender_pearls"
+		},
+		"O": {
+			"tag": "c:obsidians"
+		},
+		"R": {
+			"tag": "c:dusts/redstone"
+		}
+	},
+	"pattern": [
+		" E ",
+		"OBO",
+		"ROR"
+	],
+	"result": {
+		"count": 1,
+		"id": "sophisticatedbackpacks:void_upgrade"
+	}
+}

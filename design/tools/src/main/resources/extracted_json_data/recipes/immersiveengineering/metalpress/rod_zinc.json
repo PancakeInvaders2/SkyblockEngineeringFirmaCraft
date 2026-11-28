@@ -1,0 +1,36 @@
+{
+	"neoforge:conditions": [
+		{
+			"type": "almostunified:conditional",
+			"conditions_met": true,
+			"original_conditions": [
+				{
+					"type": "neoforge:not",
+					"value": {
+						"type": "neoforge:tag_empty",
+						"tag": "c:ingots/zinc"
+					}
+				},
+				{
+					"type": "neoforge:not",
+					"value": {
+						"type": "neoforge:tag_empty",
+						"tag": "c:rods/zinc"
+					}
+				}
+			]
+		}
+	],
+	"type": "immersiveengineering:metal_press",
+	"energy": 2400,
+	"input": {
+		"tag": "c:ingots/zinc"
+	},
+	"mold": "immersiveengineering:mold_rod",
+	"result": {
+		"basePredicate": {
+			"tag": "c:rods/zinc"
+		},
+		"count": 2
+	}
+}

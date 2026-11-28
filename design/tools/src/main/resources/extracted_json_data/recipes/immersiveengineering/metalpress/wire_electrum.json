@@ -1,0 +1,29 @@
+{
+	"neoforge:conditions": [
+		{
+			"type": "almostunified:conditional",
+			"conditions_met": true,
+			"original_conditions": [
+				{
+					"type": "neoforge:not",
+					"value": {
+						"type": "neoforge:tag_empty",
+						"tag": "c:wires/electrum"
+					}
+				}
+			]
+		}
+	],
+	"type": "immersiveengineering:metal_press",
+	"energy": 2400,
+	"input": {
+		"tag": "c:ingots/electrum"
+	},
+	"mold": "immersiveengineering:mold_wire",
+	"result": {
+		"basePredicate": {
+			"tag": "c:wires/electrum"
+		},
+		"count": 2
+	}
+}

@@ -1,0 +1,17 @@
+{
+	"lootType": "UNKNOWN",
+	"pools": [
+		{
+			"name": "loot_pool",
+			"entries": [
+				{
+					"type": "minecraft:item",
+					"kind": "item",
+					"item": "dttfc:sequoia_seed",
+					"weight": 1,
+					"quality": 0
+				}
+			]
+		}
+	]
+}

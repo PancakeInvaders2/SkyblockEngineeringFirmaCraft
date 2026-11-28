@@ -2,7 +2,7 @@
 	"type": "tfc:quern",
 	"ingredient": [
 		{
-			"item": "tfc:gem/emerald"
+			"tag": "c:gems/emerald"
 		},
 		{
 			"item": "tfc:ore/emerald"

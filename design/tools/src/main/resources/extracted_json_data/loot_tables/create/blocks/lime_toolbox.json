@@ -1,0 +1,17 @@
+{
+	"lootType": "BLOCK",
+	"pools": [
+		{
+			"name": "main",
+			"entries": [
+				{
+					"type": "minecraft:item",
+					"kind": "item",
+					"item": "create:lime_toolbox",
+					"weight": 1,
+					"quality": 0
+				}
+			]
+		}
+	]
+}

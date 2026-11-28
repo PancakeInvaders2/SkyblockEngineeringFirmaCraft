@@ -1,0 +1,21 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		{
+			"type": "tfc:and",
+			"children": [
+				{
+					"tag": "c:foods/meat"
+				},
+				{
+					"type": "tfc:rotten"
+				}
+			]
+		}
+	],
+	"result": {
+		"count": 1,
+		"id": "minecraft:rotten_flesh"
+	}
+}

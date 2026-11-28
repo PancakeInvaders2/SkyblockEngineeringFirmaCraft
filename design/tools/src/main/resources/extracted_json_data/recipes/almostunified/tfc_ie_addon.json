@@ -1,0 +1,28 @@
+{
+	"type": "almostunified:client_recipe_tracker",
+	"namespace": "tfc_ie_addon",
+	"recipes": [
+		"1$metalpress/plate_wrought_iron",
+		"1$crusher/diamond",
+		"1$crusher/emerald",
+		"1$crusher/lapis_lazuli",
+		"1$crusher/sulfur",
+		"1$crusher/wrought_iron_ingot",
+		"1$anvil/plate_copper",
+		"1$anvil/plate_gold",
+		"1$anvil/plate_iron",
+		"1$arcfurnace/garnierite",
+		"1$arcfurnace/malachite",
+		"1$arcfurnace/native_copper",
+		"1$arcfurnace/native_gold",
+		"1$arcfurnace/native_silver",
+		"1$arcfurnace/sphalerite",
+		"1$arcfurnace/steel",
+		"1$arcfurnace/tetrahedrite",
+		"1$crafting/metal/block/aluminum",
+		"1$crafting/metal/block/constantan",
+		"1$crafting/metal/block/electrum",
+		"1$crafting/metal/block/lead",
+		"1$crafting/metal/block/uranium"
+	]
+}

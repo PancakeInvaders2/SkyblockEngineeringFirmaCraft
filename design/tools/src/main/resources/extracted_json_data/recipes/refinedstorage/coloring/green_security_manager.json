@@ -1,0 +1,10 @@
+{
+	"type": "refinedstorage:recoloring",
+	"dye": {
+		"tag": "c:dyes/green"
+	},
+	"ingredient": {
+		"tag": "refinedstorage:security_managers"
+	},
+	"result": "refinedstorage:green_security_manager"
+}

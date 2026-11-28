@@ -1,0 +1,32 @@
+{
+	"neoforge:conditions": [
+		{
+			"type": "almostunified:conditional",
+			"conditions_met": true,
+			"original_conditions": [
+				{
+					"type": "tfcthings:config_enabled",
+					"flag": "enableRopeBridge"
+				}
+			]
+		}
+	],
+	"type": "minecraft:crafting_shaped",
+	"pattern": [
+		"RRR",
+		"LLL",
+		"RRR"
+	],
+	"key": {
+		"R": {
+			"item": "tfc:jute_fiber"
+		},
+		"L": {
+			"tag": "tfc:lumber"
+		}
+	},
+	"result": {
+		"id": "tfcthings:rope_bridge_bundle",
+		"count": 2
+	}
+}

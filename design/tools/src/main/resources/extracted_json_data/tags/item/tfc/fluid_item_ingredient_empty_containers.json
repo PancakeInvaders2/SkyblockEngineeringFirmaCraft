@@ -1,11 +1,13 @@
 [
+	"tfc:wooden_bucket",
 	"tfc:olivine_glass_bottle",
+	"tfc:silica_glass_bottle",
+	"firmalife:hollow_shell",
+	"tfc:metal/bucket/red_steel",
+	"tfc:ceramic/jug",
+	"tfc:volcanic_glass_bottle",
+	"minecraft:bucket",
 	"tfc:metal/bucket/blue_steel",
 	"tfc:hematitic_glass_bottle",
-	"minecraft:bucket",
-	"tfc:volcanic_glass_bottle",
-	"tfc:ceramic/jug",
-	"tfc:metal/bucket/red_steel",
-	"tfc:wooden_bucket",
-	"tfc:silica_glass_bottle"
+	"firmalife:wine_glass"
 ]

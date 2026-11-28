@@ -1,0 +1,14 @@
+{
+	"type": "minecraft:smelting",
+	"category": "misc",
+	"cookingtime": 200,
+	"experience": 1,
+	"group": "nickelsmelting",
+	"ingredient": {
+		"tag": "c:raw_materials/nickel"
+	},
+	"result": {
+		"count": 1,
+		"id": "immersiveengineering:ingot_nickel"
+	}
+}

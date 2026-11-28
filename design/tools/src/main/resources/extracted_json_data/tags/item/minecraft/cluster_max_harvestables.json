@@ -1,8 +1,11 @@
 [
-	"minecraft:iron_pickaxe",
 	"minecraft:golden_pickaxe",
-	"minecraft:wooden_pickaxe",
-	"minecraft:netherite_pickaxe",
+	"minecraft:stone_pickaxe",
+	"minecraft:iron_pickaxe",
 	"minecraft:diamond_pickaxe",
-	"minecraft:stone_pickaxe"
+	"minecraft:netherite_pickaxe",
+	"oritech:hand_drill",
+	"immersiveengineering:pickaxe_steel",
+	"oritech:promethium_pickaxe",
+	"minecraft:wooden_pickaxe"
 ]

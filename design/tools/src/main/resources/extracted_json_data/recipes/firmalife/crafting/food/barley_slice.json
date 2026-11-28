@@ -1,0 +1,33 @@
+{
+	"type": "tfc:advanced_shapeless_crafting",
+	"ingredients": [
+		{
+			"tag": "c:tools/knife"
+		},
+		{
+			"type": "tfc:and",
+			"children": [
+				{
+					"item": "tfc:food/barley_bread"
+				},
+				{
+					"type": "tfc:not_rotten"
+				}
+			]
+		}
+	],
+	"primary_ingredient": {
+		"tag": "c:tools/knife"
+	},
+	"remainder": {
+		"modifiers": [
+			{
+				"type": "tfc:damage_crafting_remainder"
+			}
+		]
+	},
+	"result": {
+		"count": 2,
+		"id": "firmalife:food/barley_slice"
+	}
+}

@@ -1,0 +1,24 @@
+{
+	"lootType": "UNKNOWN",
+	"pools": [
+		{
+			"name": "main",
+			"entries": [
+				{
+					"type": "minecraft:item",
+					"kind": "item",
+					"item": "immersiveengineering:component_iron",
+					"weight": 1,
+					"quality": 0
+				},
+				{
+					"type": "minecraft:item",
+					"kind": "item",
+					"item": "immersiveengineering:component_steel",
+					"weight": 1,
+					"quality": 0
+				}
+			]
+		}
+	]
+}

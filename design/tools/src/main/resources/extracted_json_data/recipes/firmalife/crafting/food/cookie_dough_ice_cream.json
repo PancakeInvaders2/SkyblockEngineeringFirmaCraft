@@ -1,0 +1,32 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		{
+			"type": "tfc:and",
+			"children": [
+				{
+					"item": "firmalife:food/vanilla_ice_cream"
+				},
+				{
+					"type": "tfc:not_rotten"
+				}
+			]
+		},
+		{
+			"type": "tfc:and",
+			"children": [
+				{
+					"item": "firmalife:food/chocolate_chip_cookie_dough"
+				},
+				{
+					"type": "tfc:not_rotten"
+				}
+			]
+		}
+	],
+	"result": {
+		"count": 1,
+		"id": "firmalife:food/cookie_dough_ice_cream"
+	}
+}

@@ -1,0 +1,29 @@
+{
+	"lootType": "BLOCK",
+	"pools": [
+		{
+			"name": "pool0",
+			"entries": [
+				{
+					"type": "minecraft:item",
+					"kind": "item",
+					"item": "firmalife:mixing_bowl",
+					"weight": 1,
+					"quality": 0
+				}
+			]
+		},
+		{
+			"name": "pool1",
+			"entries": [
+				{
+					"type": "minecraft:item",
+					"kind": "item",
+					"item": "firmalife:spoon",
+					"weight": 1,
+					"quality": 0
+				}
+			]
+		}
+	]
+}

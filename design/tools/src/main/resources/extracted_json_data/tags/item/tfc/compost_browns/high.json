@@ -1,7 +1,8 @@
 [
-	"tfc:groundcover/driftwood",
-	"tfc:groundcover/humus",
+	"minecraft:paper",
 	"tfc:groundcover/pinecone",
+	"tfc:groundcover/humus",
 	"tfc:jute_fiber",
-	"minecraft:paper"
+	"tfc:groundcover/driftwood",
+	"tfctrough:poop"
 ]

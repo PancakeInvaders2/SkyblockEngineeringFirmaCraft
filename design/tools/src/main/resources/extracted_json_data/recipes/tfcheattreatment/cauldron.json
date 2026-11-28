@@ -1,0 +1,18 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"key": {
+		"W": {
+			"item": "tfc:metal/sheet/wrought_iron"
+		}
+	},
+	"pattern": [
+		"W W",
+		"W W",
+		"WWW"
+	],
+	"result": {
+		"count": 1,
+		"id": "minecraft:cauldron"
+	}
+}

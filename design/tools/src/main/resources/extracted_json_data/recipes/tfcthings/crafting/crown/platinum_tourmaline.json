@@ -1,0 +1,40 @@
+{
+	"neoforge:conditions": [
+		{
+			"type": "almostunified:conditional",
+			"conditions_met": true,
+			"original_conditions": [
+				{
+					"type": "tfcthings:config_enabled",
+					"flag": "enableCrowns"
+				}
+			]
+		}
+	],
+	"type": "tfc:advanced_shapeless_crafting",
+	"ingredients": [
+		{
+			"item": "tfcthings:crown/platinum_empty"
+		},
+		{
+			"tag": "c:tools/hammer"
+		},
+		{
+			"tag": "c:gems/tourmaline"
+		}
+	],
+	"primary_ingredient": {
+		"tag": "c:tools/hammer"
+	},
+	"remainder": {
+		"modifiers": [
+			{
+				"type": "tfc:damage_crafting_remainder"
+			}
+		]
+	},
+	"result": {
+		"count": 1,
+		"id": "tfcthings:crown/platinum_tourmaline"
+	}
+}

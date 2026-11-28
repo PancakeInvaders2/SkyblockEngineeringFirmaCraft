@@ -1,0 +1,11 @@
+{
+	"type": "tfc:heating",
+	"ingredient": {
+		"item": "tfcnitrary:leaves_and_sticks"
+	},
+	"result_item": {
+		"count": 8,
+		"id": "tfc:powder/wood_ash"
+	},
+	"temperature": 100
+}

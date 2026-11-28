@@ -1,0 +1,35 @@
+{
+	"neoforge:conditions": [
+		{
+			"type": "almostunified:conditional",
+			"conditions_met": true,
+			"original_conditions": [
+				{
+					"type": "neoforge:not",
+					"value": {
+						"type": "neoforge:tag_empty",
+						"tag": "c:dusts/platinum"
+					}
+				},
+				{
+					"type": "neoforge:not",
+					"value": {
+						"type": "neoforge:tag_empty",
+						"tag": "c:storage_blocks/raw_platinum"
+					}
+				}
+			]
+		}
+	],
+	"type": "immersiveengineering:crusher",
+	"energy": 54000,
+	"input": {
+		"tag": "c:storage_blocks/raw_platinum"
+	},
+	"result": {
+		"basePredicate": {
+			"tag": "c:dusts/platinum"
+		},
+		"count": 12
+	}
+}

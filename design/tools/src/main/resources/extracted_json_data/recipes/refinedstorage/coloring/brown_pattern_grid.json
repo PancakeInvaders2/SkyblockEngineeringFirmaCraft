@@ -1,0 +1,10 @@
+{
+	"type": "refinedstorage:recoloring",
+	"dye": {
+		"tag": "c:dyes/brown"
+	},
+	"ingredient": {
+		"tag": "refinedstorage:pattern_grids"
+	},
+	"result": "refinedstorage:brown_pattern_grid"
+}

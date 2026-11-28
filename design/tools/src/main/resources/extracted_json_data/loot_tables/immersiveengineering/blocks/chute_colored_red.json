@@ -1,0 +1,17 @@
+{
+	"lootType": "BLOCK",
+	"pools": [
+		{
+			"name": "main",
+			"entries": [
+				{
+					"type": "minecraft:item",
+					"kind": "item",
+					"item": "immersiveengineering:chute_colored_red",
+					"weight": 1,
+					"quality": 0
+				}
+			]
+		}
+	]
+}

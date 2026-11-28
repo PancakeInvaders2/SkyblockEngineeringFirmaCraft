@@ -1,0 +1,17 @@
+{
+	"lootType": "BLOCK",
+	"pools": [
+		{
+			"name": "main",
+			"entries": [
+				{
+					"type": "minecraft:item",
+					"kind": "item",
+					"item": "create:small_rose_quartz_tiles",
+					"weight": 1,
+					"quality": 0
+				}
+			]
+		}
+	]
+}

@@ -1,0 +1,22 @@
+{
+	"type": "immersiveengineering:arc_furnace",
+	"additives": [],
+	"energy": 25600,
+	"input": {
+		"tag": "c:raw_materials/silver"
+	},
+	"results": [
+		{
+			"item": "immersiveengineering:ingot_silver"
+		}
+	],
+	"secondaries": [
+		{
+			"chance": 0.5,
+			"output": {
+				"tag": "c:ingots/silver"
+			}
+		}
+	],
+	"time": 100
+}

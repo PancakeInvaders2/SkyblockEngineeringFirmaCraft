@@ -15,10 +15,10 @@
 			"item": "tfc:powder/saltpeter"
 		},
 		{
-			"item": "tfc:powder/sulfur"
+			"tag": "c:dusts/sulfur"
 		},
 		{
-			"item": "tfc:powder/sulfur"
+			"tag": "c:dusts/sulfur"
 		},
 		{
 			"item": "tfc:powder/charcoal"

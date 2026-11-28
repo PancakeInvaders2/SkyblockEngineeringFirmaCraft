@@ -1,0 +1,15 @@
+{
+	"type": "oritech:pulverizer",
+	"ingredients": [
+		{
+			"tag": "oritech:recyclable/copper_dust"
+		}
+	],
+	"results": [
+		{
+			"count": 1,
+			"id": "immersiveengineering:dust_copper"
+		}
+	],
+	"time": 100
+}

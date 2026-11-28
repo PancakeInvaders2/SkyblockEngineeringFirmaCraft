@@ -1,0 +1,17 @@
+{
+	"lootType": "BLOCK",
+	"pools": [
+		{
+			"name": "gravestone",
+			"entries": [
+				{
+					"type": "minecraft:item",
+					"kind": "item",
+					"item": "gravestone:gravestone",
+					"weight": 1,
+					"quality": 0
+				}
+			]
+		}
+	]
+}

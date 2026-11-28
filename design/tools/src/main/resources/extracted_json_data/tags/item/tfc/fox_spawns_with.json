@@ -1,14 +1,14 @@
 [
-	"tfc:food/bluegill",
-	"tfc:food/rabbit",
-	"minecraft:egg",
-	"minecraft:bone",
 	"tfc:food/strawberry",
-	"tfc:food/salmon",
-	"minecraft:flint",
-	"minecraft:feather",
-	"tfc:small_raw_hide",
-	"tfc:food/gooseberry",
+	"minecraft:egg",
 	"minecraft:rabbit_foot",
+	"minecraft:flint",
+	"tfc:small_raw_hide",
+	"tfc:food/bluegill",
+	"minecraft:bone",
+	"tfc:food/salmon",
+	"tfc:food/gooseberry",
+	"minecraft:feather",
+	"tfc:food/rabbit",
 	"tfc:food/cloudberry"
 ]

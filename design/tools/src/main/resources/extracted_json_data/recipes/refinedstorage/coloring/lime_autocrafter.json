@@ -1,0 +1,10 @@
+{
+	"type": "refinedstorage:recoloring",
+	"dye": {
+		"tag": "c:dyes/lime"
+	},
+	"ingredient": {
+		"tag": "refinedstorage:autocrafters"
+	},
+	"result": "refinedstorage:lime_autocrafter"
+}

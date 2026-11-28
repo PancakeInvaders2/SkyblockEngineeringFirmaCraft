@@ -1,0 +1,17 @@
+{
+	"lootType": "BLOCK",
+	"pools": [
+		{
+			"name": "main",
+			"entries": [
+				{
+					"type": "minecraft:item",
+					"kind": "item",
+					"item": "create:acacia_window_pane",
+					"weight": 1,
+					"quality": 0
+				}
+			]
+		}
+	]
+}

@@ -1,0 +1,17 @@
+{
+	"lootType": "BLOCK",
+	"pools": [
+		{
+			"name": "main",
+			"entries": [
+				{
+					"type": "minecraft:item",
+					"kind": "item",
+					"item": "create:waxed_oxidized_copper_tiles",
+					"weight": 1,
+					"quality": 0
+				}
+			]
+		}
+	]
+}

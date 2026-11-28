@@ -1,0 +1,10 @@
+{
+	"type": "refinedstorage:recoloring",
+	"dye": {
+		"tag": "c:dyes/white"
+	},
+	"ingredient": {
+		"tag": "refinedstorage:autocrafting_monitors"
+	},
+	"result": "refinedstorage:white_autocrafting_monitor"
+}

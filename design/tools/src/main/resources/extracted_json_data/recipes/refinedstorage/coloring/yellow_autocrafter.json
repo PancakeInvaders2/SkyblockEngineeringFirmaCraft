@@ -1,0 +1,10 @@
+{
+	"type": "refinedstorage:recoloring",
+	"dye": {
+		"tag": "c:dyes/yellow"
+	},
+	"ingredient": {
+		"tag": "refinedstorage:autocrafters"
+	},
+	"result": "refinedstorage:yellow_autocrafter"
+}

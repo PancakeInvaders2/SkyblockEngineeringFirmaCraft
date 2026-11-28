@@ -1,0 +1,17 @@
+{
+	"lootType": "BLOCK",
+	"pools": [
+		{
+			"name": "main",
+			"entries": [
+				{
+					"type": "minecraft:item",
+					"kind": "item",
+					"item": "immersiveengineering:metal_ladder_steel",
+					"weight": 1,
+					"quality": 0
+				}
+			]
+		}
+	]
+}

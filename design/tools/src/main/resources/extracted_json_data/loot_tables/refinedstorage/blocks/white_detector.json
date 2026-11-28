@@ -1,0 +1,17 @@
+{
+	"lootType": "BLOCK",
+	"pools": [
+		{
+			"name": "main",
+			"entries": [
+				{
+					"type": "minecraft:item",
+					"kind": "item",
+					"item": "refinedstorage:white_detector",
+					"weight": 1,
+					"quality": 0
+				}
+			]
+		}
+	]
+}

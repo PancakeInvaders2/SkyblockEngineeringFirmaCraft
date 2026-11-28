@@ -1,0 +1,15 @@
+{
+	"type": "tfc:barrel_instant",
+	"input_fluid": {
+		"amount": 100,
+		"tag": "tfc:any_fresh_water"
+	},
+	"input_item": {
+		"count": 1,
+		"item": "tfc:pure_potassium"
+	},
+	"output_fluid": {
+		"amount": 100,
+		"id": "tfcfertigation:potassium_solution"
+	}
+}

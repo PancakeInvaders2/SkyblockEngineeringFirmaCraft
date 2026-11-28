@@ -1,0 +1,16 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"key": {
+		"s": {
+			"tag": "c:storage_blocks/aluminum"
+		}
+	},
+	"pattern": [
+		"sss"
+	],
+	"result": {
+		"count": 6,
+		"id": "immersiveengineering:slab_storage_aluminum"
+	}
+}

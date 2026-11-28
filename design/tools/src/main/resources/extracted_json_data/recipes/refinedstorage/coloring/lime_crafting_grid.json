@@ -1,0 +1,10 @@
+{
+	"type": "refinedstorage:recoloring",
+	"dye": {
+		"tag": "c:dyes/lime"
+	},
+	"ingredient": {
+		"tag": "refinedstorage:crafting_grids"
+	},
+	"result": "refinedstorage:lime_crafting_grid"
+}

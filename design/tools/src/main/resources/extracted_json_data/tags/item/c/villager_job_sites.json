@@ -1,15 +1,15 @@
 [
-	"minecraft:lectern",
-	"minecraft:grindstone",
+	"minecraft:smoker",
 	"minecraft:cartography_table",
+	"minecraft:cauldron",
 	"minecraft:barrel",
 	"minecraft:brewing_stand",
+	"minecraft:smithing_table",
+	"minecraft:lectern",
 	"minecraft:composter",
 	"minecraft:stonecutter",
-	"minecraft:fletching_table",
+	"minecraft:blast_furnace",
+	"minecraft:grindstone",
 	"minecraft:loom",
-	"minecraft:smoker",
-	"minecraft:cauldron",
-	"minecraft:smithing_table",
-	"minecraft:blast_furnace"
+	"minecraft:fletching_table"
 ]

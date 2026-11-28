@@ -1,0 +1,38 @@
+{
+	"lootType": "UNKNOWN",
+	"pools": [
+		{
+			"name": "main",
+			"entries": [
+				{
+					"type": "minecraft:item",
+					"kind": "item",
+					"item": "immersiveengineering:armor_faraday_helmet",
+					"weight": 1,
+					"quality": 0
+				},
+				{
+					"type": "minecraft:item",
+					"kind": "item",
+					"item": "immersiveengineering:armor_faraday_chestplate",
+					"weight": 1,
+					"quality": 0
+				},
+				{
+					"type": "minecraft:item",
+					"kind": "item",
+					"item": "immersiveengineering:armor_faraday_leggings",
+					"weight": 1,
+					"quality": 0
+				},
+				{
+					"type": "minecraft:item",
+					"kind": "item",
+					"item": "immersiveengineering:armor_faraday_boots",
+					"weight": 1,
+					"quality": 0
+				}
+			]
+		}
+	]
+}

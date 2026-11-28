@@ -1,0 +1,11 @@
+{
+	"type": "tfc:heating",
+	"ingredient": {
+		"item": "tfc:ceramic/unfired_pottery_feeding_trough"
+	},
+	"result_item": {
+		"count": 1,
+		"id": "tfc:ceramic/pottery_feeding_trough"
+	},
+	"temperature": 1399
+}

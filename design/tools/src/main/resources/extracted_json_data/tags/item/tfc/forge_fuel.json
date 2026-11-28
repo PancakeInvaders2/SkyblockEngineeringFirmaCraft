@@ -1,6 +1,7 @@
 [
-	"minecraft:charcoal",
-	"minecraft:coal",
 	"tfc:ore/bituminous_coal",
-	"tfc:ore/lignite"
+	"minecraft:coal",
+	"tfc:ore/lignite",
+	"minecraft:charcoal",
+	"immersiveengineering:coal_coke"
 ]

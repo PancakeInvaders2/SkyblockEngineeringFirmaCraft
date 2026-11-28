@@ -1,0 +1,37 @@
+{
+	"neoforge:conditions": [
+		{
+			"type": "almostunified:conditional",
+			"conditions_met": true,
+			"original_conditions": [
+				{
+					"type": "neoforge:mod_loaded",
+					"modid": "tfctrough"
+				}
+			]
+		}
+	],
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		{
+			"item": "minecraft:rotten_flesh"
+		},
+		{
+			"item": "minecraft:bone_meal"
+		},
+		{
+			"item": "tfctrough:poop"
+		},
+		{
+			"item": "tfc:powder/wood_ash"
+		},
+		{
+			"item": "tfc:powder/wood_ash"
+		}
+	],
+	"result": {
+		"count": 1,
+		"id": "tfcfertigation:farmyard_fertilizer_mix"
+	}
+}

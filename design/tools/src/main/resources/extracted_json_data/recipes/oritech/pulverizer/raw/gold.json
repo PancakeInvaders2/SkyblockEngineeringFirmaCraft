@@ -1,0 +1,19 @@
+{
+	"type": "oritech:pulverizer",
+	"ingredients": [
+		{
+			"tag": "c:raw_materials/gold"
+		}
+	],
+	"results": [
+		{
+			"count": 1,
+			"id": "immersiveengineering:dust_gold"
+		},
+		{
+			"count": 3,
+			"id": "oritech:small_gold_dust"
+		}
+	],
+	"time": 100
+}

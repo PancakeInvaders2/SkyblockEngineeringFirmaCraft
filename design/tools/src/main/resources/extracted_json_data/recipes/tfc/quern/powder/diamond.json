@@ -2,7 +2,7 @@
 	"type": "tfc:quern",
 	"ingredient": [
 		{
-			"item": "tfc:gem/diamond"
+			"tag": "c:gems/diamond"
 		},
 		{
 			"item": "tfc:ore/diamond"

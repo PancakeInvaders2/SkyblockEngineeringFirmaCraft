@@ -1,0 +1,17 @@
+{
+	"lootType": "BLOCK",
+	"pools": [
+		{
+			"name": "loot_pool",
+			"entries": [
+				{
+					"type": "minecraft:item",
+					"kind": "item",
+					"item": "tfc_ie_addon:metal/block/aluminum",
+					"weight": 1,
+					"quality": 0
+				}
+			]
+		}
+	]
+}

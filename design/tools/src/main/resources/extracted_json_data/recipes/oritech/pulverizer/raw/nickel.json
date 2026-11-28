@@ -1,0 +1,19 @@
+{
+	"type": "oritech:pulverizer",
+	"ingredients": [
+		{
+			"tag": "c:raw_materials/nickel"
+		}
+	],
+	"results": [
+		{
+			"count": 1,
+			"id": "immersiveengineering:dust_nickel"
+		},
+		{
+			"count": 3,
+			"id": "oritech:small_nickel_dust"
+		}
+	],
+	"time": 100
+}

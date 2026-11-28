@@ -1,0 +1,10 @@
+{
+	"type": "refinedstorage:recoloring",
+	"dye": {
+		"tag": "c:dyes/white"
+	},
+	"ingredient": {
+		"tag": "refinedstorage:importers"
+	},
+	"result": "refinedstorage:white_importer"
+}

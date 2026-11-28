@@ -1,0 +1,21 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"key": {
+		"G": {
+			"item": "tfc:wrought_iron_grill"
+		},
+		"S": {
+			"tag": "c:double_sheets/cast_iron"
+		}
+	},
+	"pattern": [
+		" S ",
+		"SGS",
+		" S "
+	],
+	"result": {
+		"count": 1,
+		"id": "tfcoffsetsmoker:offset_smoker"
+	}
+}

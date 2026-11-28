@@ -1,0 +1,10 @@
+{
+	"type": "refinedstorage:recoloring",
+	"dye": {
+		"tag": "c:dyes/magenta"
+	},
+	"ingredient": {
+		"tag": "refinedstorage:network_receivers"
+	},
+	"result": "refinedstorage:magenta_network_receiver"
+}

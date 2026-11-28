@@ -1,0 +1,18 @@
+{
+	"type": "immersiveengineering:crusher",
+	"energy": 6000,
+	"input": {
+		"tag": "c:raw_materials/lead"
+	},
+	"result": {
+		"item": "immersiveengineering:dust_lead"
+	},
+	"secondaries": [
+		{
+			"chance": 0.33333334,
+			"output": {
+				"tag": "c:dusts/lead"
+			}
+		}
+	]
+}

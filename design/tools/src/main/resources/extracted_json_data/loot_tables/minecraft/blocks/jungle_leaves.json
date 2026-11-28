@@ -37,6 +37,18 @@
 					"quality": 0
 				}
 			]
+		},
+		{
+			"name": "pool2",
+			"entries": [
+				{
+					"type": "minecraft:item",
+					"kind": "item",
+					"item": "oritech:banana",
+					"weight": 1,
+					"quality": 0
+				}
+			]
 		}
 	]
 }

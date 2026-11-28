@@ -1,0 +1,38 @@
+{
+	"neoforge:conditions": [
+		{
+			"type": "almostunified:conditional",
+			"conditions_met": true,
+			"original_conditions": [
+				{
+					"type": "neoforge:mod_loaded",
+					"modid": "immersiveengineering"
+				},
+				{
+					"type": "neoforge:not",
+					"value": {
+						"type": "neoforge:mod_loaded",
+						"modid": "jaopca"
+					}
+				}
+			]
+		}
+	],
+	"type": "oritech:grinder",
+	"ingredients": [
+		{
+			"tag": "c:ores/silver"
+		}
+	],
+	"results": [
+		{
+			"count": 2,
+			"id": "immersiveengineering:raw_silver"
+		},
+		{
+			"count": 1,
+			"id": "immersiveengineering:dust_copper"
+		}
+	],
+	"time": 40
+}

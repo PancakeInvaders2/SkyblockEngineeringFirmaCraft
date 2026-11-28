@@ -1,0 +1,15 @@
+{
+	"type": "immersiveengineering:bottling_machine",
+	"fluid": {
+		"amount": 125,
+		"tag": "c:redstone_acid"
+	},
+	"input": {
+		"tag": "c:storage_blocks/copper"
+	},
+	"results": [
+		{
+			"id": "minecraft:exposed_copper"
+		}
+	]
+}

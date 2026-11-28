@@ -1,0 +1,5 @@
+{
+	"type": "immersiveengineering:generator_fuel",
+	"burnTime": 285,
+	"fluidTag": "c:diesel_sulfur"
+}

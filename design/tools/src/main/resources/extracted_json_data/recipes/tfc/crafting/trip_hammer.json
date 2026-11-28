@@ -6,10 +6,10 @@
 			"item": "tfc:brass_mechanisms"
 		},
 		"R": {
-			"tag": "c:rods/steel"
+			"tag": "c:rods/wrought_iron"
 		},
 		"S": {
-			"tag": "c:sheets/steel"
+			"tag": "c:sheets/wrought_iron"
 		}
 	},
 	"pattern": [

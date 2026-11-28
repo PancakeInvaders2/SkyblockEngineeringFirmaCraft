@@ -1,0 +1,10 @@
+{
+	"type": "refinedstorage:recoloring",
+	"dye": {
+		"tag": "c:dyes/red"
+	},
+	"ingredient": {
+		"tag": "refinedstorage:constructors"
+	},
+	"result": "refinedstorage:red_constructor"
+}

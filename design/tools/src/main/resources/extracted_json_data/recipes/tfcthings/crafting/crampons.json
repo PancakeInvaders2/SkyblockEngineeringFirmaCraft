@@ -1,0 +1,38 @@
+{
+	"neoforge:conditions": [
+		{
+			"type": "almostunified:conditional",
+			"conditions_met": true,
+			"original_conditions": [
+				{
+					"type": "tfcthings:config_enabled",
+					"flag": "enableCrampons"
+				}
+			]
+		}
+	],
+	"type": "minecraft:crafting_shaped",
+	"pattern": [
+		"RRR",
+		"RBR",
+		"LML"
+	],
+	"key": {
+		"R": {
+			"item": "tfc:jute_fiber"
+		},
+		"B": {
+			"item": "minecraft:leather_boots"
+		},
+		"L": {
+			"tag": "c:nuggets/iron"
+		},
+		"M": {
+			"item": "tfcthings:metal_bracing"
+		}
+	},
+	"result": {
+		"id": "tfcthings:crampons",
+		"count": 1
+	}
+}

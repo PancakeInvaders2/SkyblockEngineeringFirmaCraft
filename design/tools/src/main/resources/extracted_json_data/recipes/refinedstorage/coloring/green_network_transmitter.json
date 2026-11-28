@@ -1,0 +1,10 @@
+{
+	"type": "refinedstorage:recoloring",
+	"dye": {
+		"tag": "c:dyes/green"
+	},
+	"ingredient": {
+		"tag": "refinedstorage:network_transmitters"
+	},
+	"result": "refinedstorage:green_network_transmitter"
+}

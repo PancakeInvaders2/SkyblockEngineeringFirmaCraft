@@ -1,0 +1,15 @@
+{
+	"type": "immersiveengineering:refinery",
+	"catalyst": {
+		"tag": "c:plates/constantan"
+	},
+	"energy": 120,
+	"input0": {
+		"amount": 15,
+		"tag": "c:petroleum_gas"
+	},
+	"result": {
+		"amount": 15,
+		"id": "immersiveengineering:acetaldehyde"
+	}
+}

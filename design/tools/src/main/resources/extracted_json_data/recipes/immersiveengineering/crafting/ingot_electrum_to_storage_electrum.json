@@ -1,0 +1,21 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"key": {
+		"i": {
+			"tag": "c:ingots/electrum"
+		},
+		"s": {
+			"tag": "c:ingots/electrum"
+		}
+	},
+	"pattern": [
+		"sss",
+		"sis",
+		"sss"
+	],
+	"result": {
+		"count": 1,
+		"id": "immersiveengineering:storage_electrum"
+	}
+}

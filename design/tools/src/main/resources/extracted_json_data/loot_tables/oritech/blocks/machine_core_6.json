@@ -1,0 +1,17 @@
+{
+	"lootType": "BLOCK",
+	"pools": [
+		{
+			"name": "main",
+			"entries": [
+				{
+					"type": "minecraft:item",
+					"kind": "item",
+					"item": "oritech:machine_core_6",
+					"weight": 1,
+					"quality": 0
+				}
+			]
+		}
+	]
+}

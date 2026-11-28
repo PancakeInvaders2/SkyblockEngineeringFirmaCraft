@@ -1,0 +1,25 @@
+{
+	"neoforge:conditions": [
+		{
+			"type": "almostunified:conditional",
+			"conditions_met": true,
+			"original_conditions": [
+				{
+					"type": "neoforge:mod_loaded",
+					"modid": "create"
+				}
+			]
+		}
+	],
+	"type": "create:splashing",
+	"ingredients": [
+		{
+			"tag": "c:dusts/redstone"
+		}
+	],
+	"results": [
+		{
+			"id": "oritech:small_uranium_dust"
+		}
+	]
+}

@@ -1,0 +1,23 @@
+{
+	"lootType": "CHEST",
+	"pools": [
+		{
+			"name": "main",
+			"entries": [
+				{
+					"type": "minecraft:item",
+					"kind": "item",
+					"item": "sophisticatedbackpacks:backpack",
+					"weight": 100,
+					"quality": 0
+				},
+				{
+					"type": "minecraft:empty",
+					"kind": "other",
+					"weight": 0,
+					"quality": 0
+				}
+			]
+		}
+	]
+}

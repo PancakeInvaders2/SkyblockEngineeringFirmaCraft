@@ -1,0 +1,10 @@
+{
+	"type": "refinedstorage:recoloring",
+	"dye": {
+		"tag": "c:dyes/pink"
+	},
+	"ingredient": {
+		"tag": "refinedstorage:network_receivers"
+	},
+	"result": "refinedstorage:pink_network_receiver"
+}

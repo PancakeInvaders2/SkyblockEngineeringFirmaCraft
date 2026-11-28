@@ -1,0 +1,17 @@
+{
+	"lootType": "BLOCK",
+	"pools": [
+		{
+			"name": "main",
+			"entries": [
+				{
+					"type": "minecraft:item",
+					"kind": "item",
+					"item": "create:analog_lever",
+					"weight": 1,
+					"quality": 0
+				}
+			]
+		}
+	]
+}

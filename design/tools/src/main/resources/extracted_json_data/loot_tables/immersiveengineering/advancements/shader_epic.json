@@ -1,0 +1,17 @@
+{
+	"lootType": "UNKNOWN",
+	"pools": [
+		{
+			"name": "main",
+			"entries": [
+				{
+					"type": "minecraft:item",
+					"kind": "item",
+					"item": "immersiveengineering:shader_bag_epic",
+					"weight": 1,
+					"quality": 0
+				}
+			]
+		}
+	]
+}

@@ -1,0 +1,15 @@
+{
+	"type": "tfc:barrel_instant",
+	"input_fluid": {
+		"amount": 100,
+		"tag": "tfc:any_fresh_water"
+	},
+	"input_item": {
+		"count": 1,
+		"item": "tfc:pure_nitrogen"
+	},
+	"output_fluid": {
+		"amount": 100,
+		"id": "tfcfertigation:nitrogen_solution"
+	}
+}

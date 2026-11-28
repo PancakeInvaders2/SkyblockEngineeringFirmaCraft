@@ -5,7 +5,7 @@
 	"experience": 1,
 	"group": "gold_ingot",
 	"ingredient": {
-		"item": "minecraft:deepslate_gold_ore"
+		"tag": "c:ores/gold"
 	},
 	"result": {
 		"id": "minecraft:gold_ingot"

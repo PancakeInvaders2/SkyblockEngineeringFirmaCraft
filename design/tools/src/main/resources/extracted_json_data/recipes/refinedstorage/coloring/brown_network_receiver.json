@@ -1,0 +1,10 @@
+{
+	"type": "refinedstorage:recoloring",
+	"dye": {
+		"tag": "c:dyes/brown"
+	},
+	"ingredient": {
+		"tag": "refinedstorage:network_receivers"
+	},
+	"result": "refinedstorage:brown_network_receiver"
+}

@@ -1,0 +1,29 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"key": {
+		"X": {
+			"item": "tfc:powder/salt"
+		},
+		"Y": {
+			"type": "tfc:and",
+			"children": [
+				{
+					"item": "firmalife:food/yak_curd"
+				},
+				{
+					"type": "tfc:not_rotten"
+				}
+			]
+		}
+	},
+	"pattern": [
+		"XXX",
+		"YYY",
+		"XXX"
+	],
+	"result": {
+		"count": 1,
+		"id": "firmalife:rajya_metok_wheel"
+	}
+}

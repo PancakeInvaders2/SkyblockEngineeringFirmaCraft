@@ -1,0 +1,10 @@
+{
+	"type": "refinedstorage:recoloring",
+	"dye": {
+		"tag": "c:dyes/blue"
+	},
+	"ingredient": {
+		"tag": "refinedstorage:detectors"
+	},
+	"result": "refinedstorage:blue_detector"
+}

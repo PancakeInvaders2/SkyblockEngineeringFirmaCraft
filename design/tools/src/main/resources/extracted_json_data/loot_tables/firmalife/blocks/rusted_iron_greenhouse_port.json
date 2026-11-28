@@ -1,0 +1,17 @@
+{
+	"lootType": "BLOCK",
+	"pools": [
+		{
+			"name": "main",
+			"entries": [
+				{
+					"type": "minecraft:item",
+					"kind": "item",
+					"item": "firmalife:rusted_iron_greenhouse_port",
+					"weight": 1,
+					"quality": 0
+				}
+			]
+		}
+	]
+}

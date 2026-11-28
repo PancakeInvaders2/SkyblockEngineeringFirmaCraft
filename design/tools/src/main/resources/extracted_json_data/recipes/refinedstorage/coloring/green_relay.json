@@ -1,0 +1,10 @@
+{
+	"type": "refinedstorage:recoloring",
+	"dye": {
+		"tag": "c:dyes/green"
+	},
+	"ingredient": {
+		"tag": "refinedstorage:relays"
+	},
+	"result": "refinedstorage:green_relay"
+}

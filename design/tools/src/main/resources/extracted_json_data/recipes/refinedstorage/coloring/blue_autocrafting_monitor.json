@@ -1,0 +1,10 @@
+{
+	"type": "refinedstorage:recoloring",
+	"dye": {
+		"tag": "c:dyes/blue"
+	},
+	"ingredient": {
+		"tag": "refinedstorage:autocrafting_monitors"
+	},
+	"result": "refinedstorage:blue_autocrafting_monitor"
+}

@@ -1,0 +1,14 @@
+{
+	"type": "minecraft:blasting",
+	"category": "misc",
+	"cookingtime": 100,
+	"experience": 1,
+	"group": "nickelblasting",
+	"ingredient": {
+		"tag": "c:raw_materials/nickel"
+	},
+	"result": {
+		"count": 1,
+		"id": "immersiveengineering:ingot_nickel"
+	}
+}

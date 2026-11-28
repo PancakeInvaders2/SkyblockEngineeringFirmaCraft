@@ -1,0 +1,25 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"key": {
+		"B": {
+			"item": "minecraft:bricks"
+		},
+		"L": {
+			"type": "tfc:fluid_content",
+			"fluid": {
+				"amount": 1000,
+				"fluid": "tfc:tannin"
+			}
+		}
+	},
+	"pattern": [
+		"BBB",
+		"BLB",
+		"BBB"
+	],
+	"result": {
+		"count": 8,
+		"id": "firmalife:rustic_bricks"
+	}
+}

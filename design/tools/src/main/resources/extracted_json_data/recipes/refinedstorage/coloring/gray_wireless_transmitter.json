@@ -1,0 +1,10 @@
+{
+	"type": "refinedstorage:recoloring",
+	"dye": {
+		"tag": "c:dyes/gray"
+	},
+	"ingredient": {
+		"tag": "refinedstorage:wireless_transmitters"
+	},
+	"result": "refinedstorage:gray_wireless_transmitter"
+}

@@ -1,0 +1,27 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"key": {
+		"H": {
+			"item": "minecraft:hay_block"
+		},
+		"B": {
+			"item": "tfc:brass_mechanisms"
+		},
+		"S": {
+			"item": "tfc:wattle"
+		},
+		"X": {
+			"tag": "tfc:lumber"
+		}
+	},
+	"pattern": [
+		"XHX",
+		"BXB",
+		"S S"
+	],
+	"result": {
+		"count": 3,
+		"id": "tfctrough:feeding_trough"
+	}
+}

@@ -1,0 +1,32 @@
+{
+	"neoforge:conditions": [
+		{
+			"type": "almostunified:conditional",
+			"conditions_met": true,
+			"original_conditions": [
+				{
+					"type": "tfcthings:config_enabled",
+					"flag": "enableProspectorsHammers"
+				}
+			]
+		}
+	],
+	"type": "minecraft:crafting_shaped",
+	"category": "equipment",
+	"key": {
+		"H": {
+			"item": "tfcthings:surveyors_hammer_head/bronze"
+		},
+		"S": {
+			"tag": "c:rods/wooden"
+		}
+	},
+	"pattern": [
+		"H",
+		"S"
+	],
+	"result": {
+		"count": 1,
+		"id": "tfcthings:surveyors_hammer/bronze"
+	}
+}

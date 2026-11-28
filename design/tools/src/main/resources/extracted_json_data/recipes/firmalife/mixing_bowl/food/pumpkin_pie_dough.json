@@ -1,0 +1,68 @@
+{
+	"type": "firmalife:mixing_bowl",
+	"fluid_ingredients": {
+		"amount": 1000,
+		"fluid": "minecraft:water"
+	},
+	"item_ingredients": [
+		{
+			"type": "tfc:and",
+			"children": [
+				{
+					"tag": "firmalife:foods/raw_eggs"
+				},
+				{
+					"type": "tfc:not_rotten"
+				}
+			]
+		},
+		{
+			"type": "tfc:and",
+			"children": [
+				{
+					"item": "tfc:food/pumpkin_chunks"
+				},
+				{
+					"type": "tfc:not_rotten"
+				}
+			]
+		},
+		{
+			"type": "tfc:and",
+			"children": [
+				{
+					"item": "tfc:food/pumpkin_chunks"
+				},
+				{
+					"type": "tfc:not_rotten"
+				}
+			]
+		},
+		{
+			"type": "tfc:and",
+			"children": [
+				{
+					"item": "firmalife:food/spiced_flour"
+				},
+				{
+					"type": "tfc:not_rotten"
+				}
+			]
+		},
+		{
+			"type": "tfc:and",
+			"children": [
+				{
+					"tag": "tfc:foods/sweeteners"
+				},
+				{
+					"type": "tfc:not_rotten"
+				}
+			]
+		}
+	],
+	"result_item": {
+		"count": 1,
+		"id": "firmalife:food/pumpkin_pie_dough"
+	}
+}

@@ -1,0 +1,34 @@
+{
+	"neoforge:conditions": [
+		{
+			"type": "almostunified:conditional",
+			"conditions_met": true,
+			"original_conditions": [
+				{
+					"type": "neoforge:mod_loaded",
+					"modid": "immersiveengineering"
+				},
+				{
+					"type": "neoforge:not",
+					"value": {
+						"type": "neoforge:mod_loaded",
+						"modid": "jaopca"
+					}
+				}
+			]
+		}
+	],
+	"type": "oritech:pulverizer",
+	"ingredients": [
+		{
+			"tag": "c:ores/silver"
+		}
+	],
+	"results": [
+		{
+			"count": 2,
+			"id": "immersiveengineering:raw_silver"
+		}
+	],
+	"time": 100
+}

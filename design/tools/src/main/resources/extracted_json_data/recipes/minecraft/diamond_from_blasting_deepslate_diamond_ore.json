@@ -5,7 +5,7 @@
 	"experience": 1,
 	"group": "diamond",
 	"ingredient": {
-		"item": "minecraft:deepslate_diamond_ore"
+		"tag": "c:ores/diamond"
 	},
 	"result": {
 		"id": "minecraft:diamond"

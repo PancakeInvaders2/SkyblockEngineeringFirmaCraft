@@ -1,0 +1,10 @@
+{
+	"type": "refinedstorage:recoloring",
+	"dye": {
+		"tag": "c:dyes/pink"
+	},
+	"ingredient": {
+		"tag": "refinedstorage:autocrafter_managers"
+	},
+	"result": "refinedstorage:pink_autocrafter_manager"
+}

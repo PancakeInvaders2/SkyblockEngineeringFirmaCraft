@@ -1,16 +1,16 @@
 [
-	"tfc:stone/javelin/metamorphic",
-	"tfc:stone/axe/igneous_extrusive",
-	"tfc:metal/javelin/black_bronze",
-	"tfc:metal/javelin/bronze",
-	"tfc:stone/javelin/igneous_intrusive",
-	"tfc:stone/axe/igneous_intrusive",
-	"tfc:metal/javelin/bismuth_bronze",
 	"tfc:metal/javelin/copper",
-	"tfc:stone/axe/sedimentary",
-	"tfc:stone/javelin/igneous_extrusive",
-	"tfc:stone/javelin/sedimentary",
-	"tfc:obsidian_javelin",
+	"tfc:stone/axe/igneous_extrusive",
+	"tfc:stone/javelin/igneous_intrusive",
+	"tfc:stone/javelin/metamorphic",
 	"tfc:stone/axe/metamorphic",
-	"minecraft:bow"
+	"tfc:stone/javelin/sedimentary",
+	"minecraft:bow",
+	"tfc:stone/axe/sedimentary",
+	"tfc:obsidian_javelin",
+	"tfc:stone/javelin/igneous_extrusive",
+	"tfc:metal/javelin/black_bronze",
+	"tfc:metal/javelin/bismuth_bronze",
+	"tfc:metal/javelin/bronze",
+	"tfc:stone/axe/igneous_intrusive"
 ]

@@ -1,0 +1,21 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"key": {
+		"X": {
+			"tag": "c:rods/copper"
+		},
+		"Y": {
+			"item": "minecraft:glass"
+		}
+	},
+	"pattern": [
+		"XYX",
+		"XYX",
+		"XYX"
+	],
+	"result": {
+		"count": 8,
+		"id": "firmalife:copper_greenhouse_wall"
+	}
+}

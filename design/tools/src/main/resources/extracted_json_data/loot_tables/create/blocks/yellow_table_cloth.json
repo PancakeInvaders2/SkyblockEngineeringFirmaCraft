@@ -1,0 +1,17 @@
+{
+	"lootType": "BLOCK",
+	"pools": [
+		{
+			"name": "main",
+			"entries": [
+				{
+					"type": "minecraft:item",
+					"kind": "item",
+					"item": "create:yellow_table_cloth",
+					"weight": 1,
+					"quality": 0
+				}
+			]
+		}
+	]
+}

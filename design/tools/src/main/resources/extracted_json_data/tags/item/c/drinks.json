@@ -1,6 +1,7 @@
 [
+	"create:builders_tea",
+	"minecraft:ominous_bottle",
 	"minecraft:potion",
 	"minecraft:milk_bucket",
-	"minecraft:ominous_bottle",
 	"minecraft:honey_bottle"
 ]

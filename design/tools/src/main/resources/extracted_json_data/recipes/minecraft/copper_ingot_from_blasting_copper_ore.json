@@ -5,7 +5,7 @@
 	"experience": 0.7,
 	"group": "copper_ingot",
 	"ingredient": {
-		"item": "minecraft:copper_ore"
+		"tag": "c:ores/copper"
 	},
 	"result": {
 		"id": "minecraft:copper_ingot"

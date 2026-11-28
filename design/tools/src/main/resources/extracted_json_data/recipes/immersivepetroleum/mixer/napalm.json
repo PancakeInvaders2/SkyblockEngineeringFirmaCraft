@@ -1,0 +1,20 @@
+{
+	"type": "immersiveengineering:mixer",
+	"energy": 3200,
+	"fluid": {
+		"amount": 500,
+		"tag": "c:gasoline"
+	},
+	"inputs": [
+		{
+			"basePredicate": {
+				"tag": "c:dusts/aluminum"
+			},
+			"count": 3
+		}
+	],
+	"result": {
+		"amount": 500,
+		"id": "immersivepetroleum:napalm"
+	}
+}

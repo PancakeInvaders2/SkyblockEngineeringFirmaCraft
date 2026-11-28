@@ -1,0 +1,33 @@
+{
+	"neoforge:conditions": [
+		{
+			"type": "almostunified:conditional",
+			"conditions_met": true,
+			"original_conditions": [
+				{
+					"type": "sophisticatedcore:item_enabled",
+					"itemRegistryName": "sophisticatedbackpacks:stack_upgrade_tier_1_to_tier_2_conversion"
+				}
+			]
+		}
+	],
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"key": {
+		"G": {
+			"tag": "c:storage_blocks/gold"
+		},
+		"L": {
+			"item": "minecraft:leather"
+		}
+	},
+	"pattern": [
+		"GGG",
+		"GLG",
+		"GGG"
+	],
+	"result": {
+		"count": 1,
+		"id": "sophisticatedbackpacks:stack_upgrade_tier_1_to_tier_2_conversion"
+	}
+}

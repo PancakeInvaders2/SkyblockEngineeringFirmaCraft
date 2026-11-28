@@ -1,0 +1,20 @@
+{
+	"type": "immersivepetroleum:distillation",
+	"byproducts": [],
+	"energy": 1024,
+	"input": {
+		"amount": 10,
+		"tag": "c:kerosene"
+	},
+	"results": [
+		{
+			"amount": 5,
+			"id": "immersivepetroleum:benzol"
+		},
+		{
+			"amount": 5,
+			"id": "immersivepetroleum:diesel_sulfur"
+		}
+	],
+	"time": 1
+}

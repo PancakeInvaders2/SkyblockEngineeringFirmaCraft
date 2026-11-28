@@ -1,0 +1,33 @@
+{
+	"neoforge:conditions": [
+		{
+			"type": "almostunified:conditional",
+			"conditions_met": true,
+			"original_conditions": [
+				{
+					"type": "tfcthings:config_enabled",
+					"flag": "enableRopeJavelin"
+				}
+			]
+		}
+	],
+	"type": "minecraft:crafting_shaped",
+	"category": "equipment",
+	"key": {
+		"J": {
+			"item": "tfc:metal/javelin/red_steel"
+		},
+		"R": {
+			"item": "tfc:jute_fiber"
+		}
+	},
+	"pattern": [
+		"RRR",
+		"RJR",
+		"RRR"
+	],
+	"result": {
+		"count": 1,
+		"id": "tfcthings:rope_javelin/red_steel"
+	}
+}

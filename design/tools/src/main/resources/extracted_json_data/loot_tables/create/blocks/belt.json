@@ -1,0 +1,17 @@
+{
+	"lootType": "BLOCK",
+	"pools": [
+		{
+			"name": "main",
+			"entries": [
+				{
+					"type": "minecraft:item",
+					"kind": "item",
+					"item": "create:belt_connector",
+					"weight": 1,
+					"quality": 0
+				}
+			]
+		}
+	]
+}

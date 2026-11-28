@@ -3,7 +3,7 @@
 	"category": "building",
 	"key": {
 		"#": {
-			"item": "minecraft:raw_copper"
+			"tag": "c:raw_materials/copper"
 		}
 	},
 	"pattern": [

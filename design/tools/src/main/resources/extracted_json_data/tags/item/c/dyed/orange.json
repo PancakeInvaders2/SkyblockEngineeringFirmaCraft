@@ -1,14 +1,14 @@
 [
-	"minecraft:orange_banner",
-	"minecraft:orange_stained_glass_pane",
-	"minecraft:orange_glazed_terracotta",
-	"minecraft:orange_carpet",
-	"minecraft:orange_terracotta",
-	"minecraft:orange_bed",
-	"minecraft:orange_candle",
-	"minecraft:orange_concrete",
 	"minecraft:orange_wool",
+	"minecraft:orange_candle",
+	"minecraft:orange_terracotta",
+	"minecraft:orange_banner",
 	"minecraft:orange_shulker_box",
+	"minecraft:orange_stained_glass_pane",
+	"minecraft:orange_bed",
+	"minecraft:orange_carpet",
 	"minecraft:orange_stained_glass",
-	"minecraft:orange_concrete_powder"
+	"minecraft:orange_concrete_powder",
+	"minecraft:orange_concrete",
+	"minecraft:orange_glazed_terracotta"
 ]

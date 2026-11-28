@@ -6,7 +6,7 @@
 			"item": "tfc:brass_mechanisms"
 		},
 		"R": {
-			"item": "tfc:metal/rod/brass"
+			"tag": "c:rods/brass"
 		}
 	},
 	"pattern": [

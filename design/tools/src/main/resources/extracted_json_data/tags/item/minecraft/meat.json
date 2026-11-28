@@ -1,13 +1,13 @@
 [
+	"minecraft:cooked_porkchop",
+	"minecraft:rotten_flesh",
+	"minecraft:cooked_rabbit",
+	"minecraft:beef",
+	"minecraft:cooked_mutton",
+	"minecraft:porkchop",
 	"minecraft:cooked_beef",
 	"minecraft:chicken",
-	"minecraft:cooked_porkchop",
-	"minecraft:beef",
-	"minecraft:porkchop",
-	"minecraft:cooked_rabbit",
-	"minecraft:cooked_chicken",
 	"minecraft:rabbit",
-	"minecraft:rotten_flesh",
-	"minecraft:cooked_mutton",
+	"minecraft:cooked_chicken",
 	"minecraft:mutton"
 ]

@@ -1,0 +1,16 @@
+{
+	"type": "tfc:pot",
+	"duration": 1200,
+	"fluid_ingredient": {
+		"amount": 200,
+		"fluid": "tfc:salt_water"
+	},
+	"ingredients": [],
+	"item_output": [
+		{
+			"count": 4,
+			"id": "tfc:powder/salt"
+		}
+	],
+	"temperature": 300
+}

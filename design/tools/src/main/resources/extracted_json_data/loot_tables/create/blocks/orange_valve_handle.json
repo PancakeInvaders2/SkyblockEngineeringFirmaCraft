@@ -1,0 +1,17 @@
+{
+	"lootType": "BLOCK",
+	"pools": [
+		{
+			"name": "main",
+			"entries": [
+				{
+					"type": "minecraft:item",
+					"kind": "item",
+					"item": "create:orange_valve_handle",
+					"weight": 1,
+					"quality": 0
+				}
+			]
+		}
+	]
+}

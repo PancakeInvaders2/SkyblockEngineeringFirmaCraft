@@ -1,0 +1,21 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"key": {
+		"f": {
+			"tag": "c:fabric_hemp"
+		},
+		"w": {
+			"tag": "c:wax/paraffin"
+		}
+	},
+	"pattern": [
+		"fff",
+		"fwf",
+		"fff"
+	],
+	"result": {
+		"count": 8,
+		"id": "immersiveengineering:ersatz_leather"
+	}
+}

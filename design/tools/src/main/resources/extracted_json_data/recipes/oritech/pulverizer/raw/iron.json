@@ -1,0 +1,19 @@
+{
+	"type": "oritech:pulverizer",
+	"ingredients": [
+		{
+			"tag": "c:raw_materials/iron"
+		}
+	],
+	"results": [
+		{
+			"count": 1,
+			"id": "immersiveengineering:dust_iron"
+		},
+		{
+			"count": 3,
+			"id": "oritech:small_iron_dust"
+		}
+	],
+	"time": 100
+}

@@ -1,0 +1,17 @@
+{
+	"lootType": "BLOCK",
+	"pools": [
+		{
+			"name": "main",
+			"entries": [
+				{
+					"type": "minecraft:item",
+					"kind": "item",
+					"item": "refinedstorage:green_security_manager",
+					"weight": 1,
+					"quality": 0
+				}
+			]
+		}
+	]
+}

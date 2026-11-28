@@ -1,0 +1,17 @@
+{
+	"lootType": "BLOCK",
+	"pools": [
+		{
+			"name": "main",
+			"entries": [
+				{
+					"type": "minecraft:item",
+					"kind": "item",
+					"item": "firmalife:oxidized_copper_greenhouse_roof",
+					"weight": 1,
+					"quality": 0
+				}
+			]
+		}
+	]
+}

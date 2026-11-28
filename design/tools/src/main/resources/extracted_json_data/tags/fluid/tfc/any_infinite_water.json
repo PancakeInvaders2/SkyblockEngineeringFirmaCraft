@@ -1,15 +1,14 @@
 [
-	"tfc:flowing_spring_water",
-	"tfc:river_water",
-	"tfc:river_water",
-	"tfc:river_water",
-	"tfc:river_water",
-	"tfc:river_water",
-	"tfc:river_water",
-	"tfc:river_water",
-	"tfc:river_water",
-	"tfc:river_water",
-	"tfc:river_water",
-	"tfc:river_water",
-	"tfc:river_water"
+	"minecraft:flowing_water",
+	"minecraft:flowing_water",
+	"minecraft:flowing_water",
+	"minecraft:flowing_water",
+	"minecraft:flowing_water",
+	"minecraft:flowing_water",
+	"minecraft:flowing_water",
+	"minecraft:flowing_water",
+	"minecraft:flowing_water",
+	"minecraft:flowing_water",
+	"minecraft:flowing_water",
+	"tfc:flowing_spring_water"
 ]

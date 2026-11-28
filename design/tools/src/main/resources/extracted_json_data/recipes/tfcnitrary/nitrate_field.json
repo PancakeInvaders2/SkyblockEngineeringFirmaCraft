@@ -1,0 +1,37 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		{
+			"tag": "tfc:mud"
+		},
+		{
+			"item": "tfc:powder/wood_ash"
+		},
+		{
+			"item": "tfc:powder/wood_ash"
+		},
+		{
+			"tag": "tfcnitrary:nitrogen_source"
+		},
+		{
+			"tag": "tfcnitrary:nitrogen_source"
+		},
+		{
+			"tag": "tfcnitrary:nitrogen_source"
+		},
+		{
+			"tag": "tfcnitrary:nitrogen_source"
+		},
+		{
+			"tag": "tfcnitrary:nitrogen_source"
+		},
+		{
+			"tag": "tfcnitrary:nitrogen_source"
+		}
+	],
+	"result": {
+		"count": 1,
+		"id": "tfcnitrary:nitrate_field"
+	}
+}

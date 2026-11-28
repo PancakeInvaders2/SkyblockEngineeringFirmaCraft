@@ -1,14 +1,6 @@
 [
-	"tfc:salt_water",
-	"tfc:salt_water",
-	"tfc:salt_water",
-	"tfc:salt_water",
-	"tfc:salt_water",
-	"tfc:salt_water",
-	"tfc:salt_water",
-	"tfc:salt_water",
-	"tfc:salt_water",
-	"tfc:salt_water",
-	"tfc:salt_water",
-	"tfc:salt_water"
+	"tfc:flowing_salt_water",
+	"tfc:flowing_salt_water",
+	"tfc:flowing_salt_water",
+	"tfc:flowing_salt_water"
 ]

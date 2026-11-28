@@ -1,0 +1,21 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"key": {
+		"X": {
+			"item": "tfc:straw"
+		},
+		"Y": {
+			"tag": "c:rods/wooden"
+		}
+	},
+	"pattern": [
+		"XYX",
+		"X X",
+		"XYX"
+	],
+	"result": {
+		"count": 1,
+		"id": "firmalife:skep"
+	}
+}

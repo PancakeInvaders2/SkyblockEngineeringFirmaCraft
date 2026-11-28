@@ -1,0 +1,37 @@
+{
+	"neoforge:conditions": [
+		{
+			"type": "almostunified:conditional",
+			"conditions_met": true,
+			"original_conditions": [
+				{
+					"type": "tfcthings:config_enabled",
+					"flag": "enableSlings"
+				}
+			]
+		}
+	],
+	"type": "tfc:advanced_shapeless_crafting",
+	"ingredients": [
+		{
+			"item": "tfcthings:sling_ammo/heavy"
+		},
+		{
+			"tag": "c:tools/hammer"
+		}
+	],
+	"primary_ingredient": {
+		"tag": "c:tools/hammer"
+	},
+	"remainder": {
+		"modifiers": [
+			{
+				"type": "tfc:damage_crafting_remainder"
+			}
+		]
+	},
+	"result": {
+		"count": 1,
+		"id": "tfcthings:sling_ammo/spread"
+	}
+}

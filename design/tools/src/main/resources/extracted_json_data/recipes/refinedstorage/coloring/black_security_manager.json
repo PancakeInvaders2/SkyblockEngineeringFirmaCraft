@@ -1,0 +1,10 @@
+{
+	"type": "refinedstorage:recoloring",
+	"dye": {
+		"tag": "c:dyes/black"
+	},
+	"ingredient": {
+		"tag": "refinedstorage:security_managers"
+	},
+	"result": "refinedstorage:black_security_manager"
+}

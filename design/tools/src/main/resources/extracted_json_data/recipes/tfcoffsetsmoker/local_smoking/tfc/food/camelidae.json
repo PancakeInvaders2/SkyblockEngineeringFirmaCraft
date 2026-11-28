@@ -1,0 +1,8 @@
+{
+	"type": "tfcoffsetsmoker:local_smoking",
+	"ingredient": {
+		"item": "tfc:food/camelidae"
+	},
+	"duration": 4800,
+	"requires_brined": true
+}

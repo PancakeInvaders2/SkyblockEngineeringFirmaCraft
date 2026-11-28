@@ -1,12 +1,14 @@
 [
+	"minecraft:lapis_lazuli",
 	"tfc:gem/diamond",
-	"minecraft:amethyst_shard",
 	"minecraft:quartz",
+	"minecraft:amethyst_shard",
+	"minecraft:diamond",
 	"minecraft:emerald",
 	"tfc:gem/emerald",
+	"tfc_ie_addon:mineral/quartz_shard",
 	"tfc:gem/lapis_lazuli",
-	"minecraft:lapis_lazuli",
-	"tfc:gem/amethyst",
 	"minecraft:prismarine_crystals",
-	"minecraft:diamond"
+	"tfc:gem/amethyst",
+	"oritech:fluxite"
 ]

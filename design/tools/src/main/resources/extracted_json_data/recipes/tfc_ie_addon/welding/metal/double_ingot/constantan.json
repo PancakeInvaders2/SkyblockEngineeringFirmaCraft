@@ -1,0 +1,13 @@
+{
+	"type": "tfc:welding",
+	"first_input": {
+		"tag": "c:ingots/constantan"
+	},
+	"result": {
+		"count": 1,
+		"id": "tfc_ie_addon:metal/double_ingot/constantan"
+	},
+	"second_input": {
+		"tag": "c:ingots/constantan"
+	}
+}

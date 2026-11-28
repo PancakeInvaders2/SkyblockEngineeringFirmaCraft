@@ -1,0 +1,10 @@
+{
+	"type": "refinedstorage:recoloring",
+	"dye": {
+		"tag": "c:dyes/black"
+	},
+	"ingredient": {
+		"tag": "refinedstorage:detectors"
+	},
+	"result": "refinedstorage:black_detector"
+}

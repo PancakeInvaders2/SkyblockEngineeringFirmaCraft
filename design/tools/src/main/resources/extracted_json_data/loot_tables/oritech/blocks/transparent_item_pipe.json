@@ -1,0 +1,17 @@
+{
+	"lootType": "BLOCK",
+	"pools": [
+		{
+			"name": "main",
+			"entries": [
+				{
+					"type": "minecraft:item",
+					"kind": "item",
+					"item": "oritech:transparent_item_pipe",
+					"weight": 1,
+					"quality": 0
+				}
+			]
+		}
+	]
+}

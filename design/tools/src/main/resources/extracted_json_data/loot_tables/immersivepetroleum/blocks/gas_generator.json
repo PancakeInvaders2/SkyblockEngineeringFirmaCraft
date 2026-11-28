@@ -1,0 +1,14 @@
+{
+	"lootType": "BLOCK",
+	"pools": [
+		{
+			"name": "main",
+			"entries": [
+				{
+					"type": "immersivepetroleum:tile_drop",
+					"kind": "other"
+				}
+			]
+		}
+	]
+}

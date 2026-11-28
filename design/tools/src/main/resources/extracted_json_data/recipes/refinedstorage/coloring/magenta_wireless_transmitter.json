@@ -1,0 +1,10 @@
+{
+	"type": "refinedstorage:recoloring",
+	"dye": {
+		"tag": "c:dyes/magenta"
+	},
+	"ingredient": {
+		"tag": "refinedstorage:wireless_transmitters"
+	},
+	"result": "refinedstorage:magenta_wireless_transmitter"
+}

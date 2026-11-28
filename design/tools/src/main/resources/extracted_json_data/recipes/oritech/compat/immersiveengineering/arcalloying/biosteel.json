@@ -1,0 +1,30 @@
+{
+	"neoforge:conditions": [
+		{
+			"type": "almostunified:conditional",
+			"conditions_met": true,
+			"original_conditions": [
+				{
+					"type": "neoforge:mod_loaded",
+					"modid": "immersiveengineering"
+				}
+			]
+		}
+	],
+	"type": "immersiveengineering:arc_furnace",
+	"additives": [
+		{
+			"item": "oritech:raw_biopolymer"
+		}
+	],
+	"energy": 51200,
+	"input": {
+		"tag": "c:ingots/iron"
+	},
+	"results": [
+		{
+			"item": "immersiveengineering:ingot_steel"
+		}
+	],
+	"time": 100
+}

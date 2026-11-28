@@ -1,0 +1,26 @@
+{
+	"neoforge:conditions": [
+		{
+			"type": "almostunified:conditional",
+			"conditions_met": true,
+			"original_conditions": [
+				{
+					"type": "tfcthings:config_enabled",
+					"flag": "enableProspectorsHammers"
+				}
+			]
+		}
+	],
+	"type": "tfc:casting",
+	"fluid": {
+		"amount": 100,
+		"fluid": "tfc:metal/bronze"
+	},
+	"mold": {
+		"item": "tfcthings:surveyors_hammer_head_mold"
+	},
+	"result": {
+		"count": 1,
+		"id": "tfcthings:surveyors_hammer_head/bronze"
+	}
+}

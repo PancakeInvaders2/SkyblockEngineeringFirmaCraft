@@ -1,0 +1,24 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		{
+			"type": "tfc:and",
+			"children": [
+				{
+					"tag": "c:foods/flour"
+				},
+				{
+					"type": "tfc:not_rotten"
+				}
+			]
+		},
+		{
+			"item": "firmalife:spice/allspice"
+		}
+	],
+	"result": {
+		"count": 1,
+		"id": "firmalife:food/spiced_flour"
+	}
+}

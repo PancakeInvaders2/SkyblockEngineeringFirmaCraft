@@ -1,0 +1,17 @@
+{
+	"lootType": "BLOCK",
+	"pools": [
+		{
+			"name": "main",
+			"entries": [
+				{
+					"type": "minecraft:item",
+					"kind": "item",
+					"item": "firmalife:metal/block/chromium_stairs",
+					"weight": 1,
+					"quality": 0
+				}
+			]
+		}
+	]
+}

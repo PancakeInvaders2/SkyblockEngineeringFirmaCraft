@@ -1,0 +1,16 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		{
+			"item": "tfc:wood/axle/willow"
+		},
+		{
+			"tag": "c:ingots/wrought_iron"
+		}
+	],
+	"result": {
+		"count": 1,
+		"id": "tfcfasttriphammer:cross_bladed_axle/willow"
+	}
+}

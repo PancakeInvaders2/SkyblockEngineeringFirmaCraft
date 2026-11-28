@@ -1,0 +1,17 @@
+{
+	"lootType": "BLOCK",
+	"pools": [
+		{
+			"name": "main",
+			"entries": [
+				{
+					"type": "minecraft:item",
+					"kind": "item",
+					"item": "firmalife:insulated_rustic_oven_top",
+					"weight": 1,
+					"quality": 0
+				}
+			]
+		}
+	]
+}

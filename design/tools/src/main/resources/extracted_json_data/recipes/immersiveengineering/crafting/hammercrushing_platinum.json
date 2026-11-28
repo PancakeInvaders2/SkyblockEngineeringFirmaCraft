@@ -1,0 +1,31 @@
+{
+	"neoforge:conditions": [
+		{
+			"type": "almostunified:conditional",
+			"conditions_met": true,
+			"original_conditions": [
+				{
+					"type": "neoforge:not",
+					"value": {
+						"type": "neoforge:tag_empty",
+						"tag": "c:dusts/platinum"
+					}
+				},
+				{
+					"type": "neoforge:not",
+					"value": {
+						"type": "neoforge:tag_empty",
+						"tag": "c:ores/platinum"
+					}
+				}
+			]
+		}
+	],
+	"type": "immersiveengineering:hammer_crushing",
+	"input": {
+		"tag": "c:ores/platinum"
+	},
+	"result": {
+		"tag": "c:dusts/platinum"
+	}
+}

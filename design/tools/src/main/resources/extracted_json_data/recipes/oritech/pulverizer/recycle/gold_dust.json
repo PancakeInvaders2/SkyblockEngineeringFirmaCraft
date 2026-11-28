@@ -1,0 +1,15 @@
+{
+	"type": "oritech:pulverizer",
+	"ingredients": [
+		{
+			"tag": "oritech:recyclable/gold_dust"
+		}
+	],
+	"results": [
+		{
+			"count": 1,
+			"id": "immersiveengineering:dust_gold"
+		}
+	],
+	"time": 100
+}

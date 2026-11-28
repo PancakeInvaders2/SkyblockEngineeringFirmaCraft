@@ -1,0 +1,17 @@
+{
+	"lootType": "BLOCK",
+	"pools": [
+		{
+			"name": "main",
+			"entries": [
+				{
+					"type": "minecraft:item",
+					"kind": "item",
+					"item": "create:large_water_wheel",
+					"weight": 1,
+					"quality": 0
+				}
+			]
+		}
+	]
+}

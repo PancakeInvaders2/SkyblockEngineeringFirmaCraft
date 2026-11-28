@@ -1,0 +1,39 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		{
+			"type": "tfc:and",
+			"children": [
+				{
+					"item": "tfc:food/rice_flour"
+				},
+				{
+					"type": "tfc:not_rotten"
+				}
+			]
+		},
+		{
+			"type": "tfc:fluid_content",
+			"fluid": {
+				"amount": 100,
+				"fluid": "firmalife:yeast_starter"
+			}
+		},
+		{
+			"type": "tfc:and",
+			"children": [
+				{
+					"tag": "tfc:foods/sweeteners"
+				},
+				{
+					"type": "tfc:not_rotten"
+				}
+			]
+		}
+	],
+	"result": {
+		"count": 4,
+		"id": "firmalife:food/rice_dough"
+	}
+}

@@ -1,0 +1,10 @@
+{
+	"type": "refinedstorage:recoloring",
+	"dye": {
+		"tag": "c:dyes/white"
+	},
+	"ingredient": {
+		"tag": "refinedstorage:grids"
+	},
+	"result": "refinedstorage:white_grid"
+}

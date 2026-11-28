@@ -1,0 +1,38 @@
+{
+	"lootType": "UNKNOWN",
+	"pools": [
+		{
+			"name": "main",
+			"entries": [
+				{
+					"type": "minecraft:item",
+					"kind": "item",
+					"item": "immersiveengineering:bullet_silver",
+					"weight": 1,
+					"quality": 0
+				},
+				{
+					"type": "minecraft:item",
+					"kind": "item",
+					"item": "immersiveengineering:bullet_dragons_breath",
+					"weight": 1,
+					"quality": 0
+				},
+				{
+					"type": "minecraft:item",
+					"kind": "item",
+					"item": "immersiveengineering:bullet_homing",
+					"weight": 1,
+					"quality": 0
+				},
+				{
+					"type": "minecraft:item",
+					"kind": "item",
+					"item": "immersiveengineering:toolupgrade_revolver_magazine",
+					"weight": 1,
+					"quality": 0
+				}
+			]
+		}
+	]
+}

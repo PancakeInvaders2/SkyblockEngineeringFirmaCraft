@@ -5,7 +5,7 @@
 	"experience": 0.2,
 	"group": "lapis_lazuli",
 	"ingredient": {
-		"item": "minecraft:deepslate_lapis_ore"
+		"tag": "c:ores/lapis"
 	},
 	"result": {
 		"id": "minecraft:lapis_lazuli"

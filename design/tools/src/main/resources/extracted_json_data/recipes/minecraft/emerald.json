@@ -3,7 +3,7 @@
 	"category": "misc",
 	"ingredients": [
 		{
-			"item": "minecraft:emerald_block"
+			"tag": "c:storage_blocks/emerald"
 		}
 	],
 	"result": {

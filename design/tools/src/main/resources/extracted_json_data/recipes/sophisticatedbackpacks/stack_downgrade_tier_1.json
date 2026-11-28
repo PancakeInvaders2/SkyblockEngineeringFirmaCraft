@@ -1,0 +1,36 @@
+{
+	"neoforge:conditions": [
+		{
+			"type": "almostunified:conditional",
+			"conditions_met": true,
+			"original_conditions": [
+				{
+					"type": "sophisticatedcore:item_enabled",
+					"itemRegistryName": "sophisticatedbackpacks:stack_downgrade_tier_1"
+				}
+			]
+		}
+	],
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"key": {
+		"B": {
+			"item": "sophisticatedbackpacks:upgrade_base"
+		},
+		"F": {
+			"item": "minecraft:flint"
+		},
+		"S": {
+			"tag": "c:rods/wooden"
+		}
+	},
+	"pattern": [
+		"SFS",
+		"SBS",
+		"FSF"
+	],
+	"result": {
+		"count": 1,
+		"id": "sophisticatedbackpacks:stack_downgrade_tier_1"
+	}
+}

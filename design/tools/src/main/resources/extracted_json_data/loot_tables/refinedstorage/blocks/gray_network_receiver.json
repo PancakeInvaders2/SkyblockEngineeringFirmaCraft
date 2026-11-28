@@ -1,0 +1,17 @@
+{
+	"lootType": "BLOCK",
+	"pools": [
+		{
+			"name": "main",
+			"entries": [
+				{
+					"type": "minecraft:item",
+					"kind": "item",
+					"item": "refinedstorage:gray_network_receiver",
+					"weight": 1,
+					"quality": 0
+				}
+			]
+		}
+	]
+}

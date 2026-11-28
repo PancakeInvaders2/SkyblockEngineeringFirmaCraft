@@ -1,0 +1,18 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"key": {
+		"A": {
+			"tag": "tfcnitrary:leaves_and_sticks_source"
+		}
+	},
+	"pattern": [
+		"AAA",
+		"A A",
+		"AAA"
+	],
+	"result": {
+		"count": 1,
+		"id": "tfcnitrary:leaves_and_sticks"
+	}
+}

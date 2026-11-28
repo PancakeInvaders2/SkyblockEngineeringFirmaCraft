@@ -3,7 +3,7 @@
 	"category": "misc",
 	"ingredients": [
 		{
-			"item": "minecraft:raw_gold_block"
+			"tag": "c:storage_blocks/raw_gold"
 		}
 	],
 	"result": {

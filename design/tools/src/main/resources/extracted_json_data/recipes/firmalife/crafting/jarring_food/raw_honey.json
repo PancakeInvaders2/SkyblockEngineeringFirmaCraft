@@ -1,0 +1,36 @@
+{
+	"type": "tfc:advanced_shaped_crafting",
+	"key": {
+		"X": {
+			"type": "tfc:and",
+			"children": [
+				{
+					"item": "firmalife:food/raw_honey"
+				},
+				{
+					"type": "tfc:not_rotten"
+				}
+			]
+		},
+		"Y": {
+			"item": "tfc:empty_jar_with_lid"
+		}
+	},
+	"pattern": [
+		"XXX",
+		"XYX",
+		"XXX"
+	],
+	"result": {
+		"modifiers": [
+			{
+				"type": "tfc:add_trait",
+				"trait": "tfc:canned"
+			}
+		],
+		"stack": {
+			"count": 1,
+			"id": "firmalife:jar/honey"
+		}
+	}
+}

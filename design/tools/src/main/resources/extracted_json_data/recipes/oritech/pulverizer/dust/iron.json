@@ -1,0 +1,15 @@
+{
+	"type": "oritech:pulverizer",
+	"ingredients": [
+		{
+			"tag": "c:ingots/iron"
+		}
+	],
+	"results": [
+		{
+			"count": 1,
+			"id": "immersiveengineering:dust_iron"
+		}
+	],
+	"time": 100
+}

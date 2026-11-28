@@ -1,0 +1,24 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"key": {
+		"L": {
+			"tag": "tfc:lumber"
+		},
+		"P": {
+			"item": "firmalife:copper_pipe"
+		},
+		"S": {
+			"tag": "tfc:sheets/any_bronze"
+		}
+	},
+	"pattern": [
+		"LSL",
+		"LPL",
+		"LLL"
+	],
+	"result": {
+		"count": 1,
+		"id": "firmalife:irrigation_tank"
+	}
+}

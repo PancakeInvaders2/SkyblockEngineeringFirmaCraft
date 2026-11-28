@@ -1,0 +1,10 @@
+{
+	"type": "refinedstorage:recoloring",
+	"dye": {
+		"tag": "c:dyes/yellow"
+	},
+	"ingredient": {
+		"tag": "refinedstorage:external_storages"
+	},
+	"result": "refinedstorage:yellow_external_storage"
+}

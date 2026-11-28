@@ -1,0 +1,17 @@
+{
+	"lootType": "BLOCK",
+	"pools": [
+		{
+			"name": "main",
+			"entries": [
+				{
+					"type": "minecraft:item",
+					"kind": "item",
+					"item": "create:waxed_exposed_copper_shingle_stairs",
+					"weight": 1,
+					"quality": 0
+				}
+			]
+		}
+	]
+}

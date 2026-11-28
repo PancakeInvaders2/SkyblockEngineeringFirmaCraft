@@ -1,0 +1,21 @@
+{
+	"type": "immersiveengineering:arc_furnace",
+	"additives": [
+		{
+			"tag": "c:dusts/coal_petcoke"
+		}
+	],
+	"energy": 204800,
+	"input": {
+		"tag": "c:ingots/iron"
+	},
+	"results": [
+		{
+			"item": "immersiveengineering:ingot_steel"
+		}
+	],
+	"slag": {
+		"tag": "c:slag"
+	},
+	"time": 400
+}

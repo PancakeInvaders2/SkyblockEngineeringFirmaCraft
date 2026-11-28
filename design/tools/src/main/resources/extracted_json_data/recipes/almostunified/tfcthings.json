@@ -1,0 +1,7 @@
+{
+	"type": "almostunified:client_recipe_tracker",
+	"namespace": "tfcthings",
+	"recipes": [
+		"1$crafting/crampons"
+	]
+}

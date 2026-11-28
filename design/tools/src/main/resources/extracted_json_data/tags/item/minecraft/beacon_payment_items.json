@@ -1,7 +1,10 @@
 [
-	"minecraft:netherite_ingot",
+	"create:andesite_alloy",
+	"create:brass_ingot",
+	"minecraft:diamond",
 	"minecraft:emerald",
-	"minecraft:gold_ingot",
+	"minecraft:netherite_ingot",
 	"minecraft:iron_ingot",
-	"minecraft:diamond"
+	"create:zinc_ingot",
+	"minecraft:gold_ingot"
 ]

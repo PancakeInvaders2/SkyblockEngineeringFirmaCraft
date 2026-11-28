@@ -1,9 +1,9 @@
 [
 	"minecraft:enchanted_golden_apple",
-	"minecraft:golden_carrot",
-	"minecraft:sugar",
 	"minecraft:hay_block",
-	"minecraft:apple",
 	"minecraft:wheat",
-	"minecraft:golden_apple"
+	"minecraft:apple",
+	"minecraft:sugar",
+	"minecraft:golden_apple",
+	"minecraft:golden_carrot"
 ]

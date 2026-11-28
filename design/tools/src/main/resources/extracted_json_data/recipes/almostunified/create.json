@@ -1,0 +1,27 @@
+{
+	"type": "almostunified:client_recipe_tracker",
+	"namespace": "create",
+	"recipes": [
+		"1$deploying/waxed_copper_block_from_adding_wax",
+		"1$crafting/materials/raw_zinc_block",
+		"1$crafting/schematics/schematicannon",
+		"1$ornate_iron_window",
+		"1$crafting/materials/raw_zinc",
+		"1$milling/lapis_lazuli",
+		"1$crushing/copper_ore",
+		"1$crushing/deepslate_copper_ore",
+		"1$crushing/deepslate_diamond_ore",
+		"1$crushing/deepslate_emerald_ore",
+		"1$crushing/deepslate_gold_ore",
+		"1$crushing/deepslate_iron_ore",
+		"1$crushing/deepslate_lapis_ore",
+		"1$crushing/deepslate_zinc_ore",
+		"1$crushing/diamond_ore",
+		"1$crushing/emerald_ore",
+		"1$crushing/gold_ore",
+		"1$crushing/iron_ore",
+		"1$crushing/lapis_ore",
+		"1$crushing/nether_gold_ore",
+		"1$crushing/zinc_ore"
+	]
+}

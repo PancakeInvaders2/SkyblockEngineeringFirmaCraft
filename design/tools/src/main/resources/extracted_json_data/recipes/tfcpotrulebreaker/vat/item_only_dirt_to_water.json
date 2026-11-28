@@ -1,0 +1,13 @@
+{
+	"type": "firmalife:vat",
+	"input_item": {
+		"count": 1,
+		"item": "minecraft:dirt"
+	},
+	"length": 600,
+	"output_fluid": {
+		"amount": 250,
+		"id": "minecraft:water"
+	},
+	"temperature": 300
+}

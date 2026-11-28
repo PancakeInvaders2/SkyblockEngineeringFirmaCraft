@@ -1,0 +1,16 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"key": {
+		"A": {
+			"tag": "c:asphalt"
+		}
+	},
+	"pattern": [
+		"AAA"
+	],
+	"result": {
+		"count": 6,
+		"id": "immersivepetroleum:asphalt_slab"
+	}
+}

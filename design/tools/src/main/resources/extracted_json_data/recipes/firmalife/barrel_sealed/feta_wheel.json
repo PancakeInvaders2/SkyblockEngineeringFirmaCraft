@@ -1,0 +1,24 @@
+{
+	"type": "tfc:barrel_sealed",
+	"duration": 16000,
+	"input_fluid": {
+		"amount": 750,
+		"fluid": "tfc:salt_water"
+	},
+	"input_item": {
+		"type": "tfc:and",
+		"children": [
+			{
+				"item": "firmalife:food/goat_curd"
+			},
+			{
+				"type": "tfc:not_rotten"
+			}
+		],
+		"count": 3
+	},
+	"output_item": {
+		"count": 1,
+		"id": "firmalife:feta_wheel"
+	}
+}

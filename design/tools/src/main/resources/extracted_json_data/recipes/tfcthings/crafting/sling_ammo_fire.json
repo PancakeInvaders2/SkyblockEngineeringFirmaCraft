@@ -1,0 +1,40 @@
+{
+	"neoforge:conditions": [
+		{
+			"type": "almostunified:conditional",
+			"conditions_met": true,
+			"original_conditions": [
+				{
+					"type": "tfcthings:config_enabled",
+					"flag": "enableSlings"
+				}
+			]
+		}
+	],
+	"type": "tfc:advanced_shapeless_crafting",
+	"ingredients": [
+		{
+			"item": "tfcthings:sling_ammo/heavy"
+		},
+		{
+			"item": "minecraft:gunpowder"
+		},
+		{
+			"tag": "#c:tools/igniter"
+		}
+	],
+	"primary_ingredient": {
+		"tag": "#c:tools/igniter"
+	},
+	"remainder": {
+		"modifiers": [
+			{
+				"type": "tfc:damage_crafting_remainder"
+			}
+		]
+	},
+	"result": {
+		"count": 1,
+		"id": "tfcthings:sling_ammo/fire"
+	}
+}

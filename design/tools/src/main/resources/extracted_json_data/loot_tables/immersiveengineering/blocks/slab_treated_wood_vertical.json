@@ -1,0 +1,17 @@
+{
+	"lootType": "BLOCK",
+	"pools": [
+		{
+			"name": "main",
+			"entries": [
+				{
+					"type": "minecraft:item",
+					"kind": "item",
+					"item": "immersiveengineering:slab_treated_wood_vertical",
+					"weight": 1,
+					"quality": 0
+				}
+			]
+		}
+	]
+}

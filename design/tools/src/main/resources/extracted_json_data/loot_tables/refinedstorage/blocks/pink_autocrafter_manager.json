@@ -1,0 +1,17 @@
+{
+	"lootType": "BLOCK",
+	"pools": [
+		{
+			"name": "main",
+			"entries": [
+				{
+					"type": "minecraft:item",
+					"kind": "item",
+					"item": "refinedstorage:pink_autocrafter_manager",
+					"weight": 1,
+					"quality": 0
+				}
+			]
+		}
+	]
+}

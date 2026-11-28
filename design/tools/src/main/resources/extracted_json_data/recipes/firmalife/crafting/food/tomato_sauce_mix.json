@@ -1,0 +1,35 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		{
+			"type": "tfc:and",
+			"children": [
+				{
+					"item": "tfc:food/tomato"
+				},
+				{
+					"type": "tfc:not_rotten"
+				}
+			]
+		},
+		{
+			"item": "tfc:powder/salt"
+		},
+		{
+			"type": "tfc:and",
+			"children": [
+				{
+					"item": "tfc:food/garlic"
+				},
+				{
+					"type": "tfc:not_rotten"
+				}
+			]
+		}
+	],
+	"result": {
+		"count": 5,
+		"id": "firmalife:food/tomato_sauce_mix"
+	}
+}

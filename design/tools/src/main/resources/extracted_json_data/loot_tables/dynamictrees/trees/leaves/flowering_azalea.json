@@ -1,0 +1,26 @@
+{
+	"lootType": "BLOCK",
+	"pools": [
+		{
+			"name": "pool0",
+			"entries": [
+				{
+					"type": "dynamictrees:seed_item",
+					"kind": "other"
+				}
+			]
+		},
+		{
+			"name": "pool1",
+			"entries": [
+				{
+					"type": "minecraft:item",
+					"kind": "item",
+					"item": "minecraft:stick",
+					"weight": 1,
+					"quality": 0
+				}
+			]
+		}
+	]
+}

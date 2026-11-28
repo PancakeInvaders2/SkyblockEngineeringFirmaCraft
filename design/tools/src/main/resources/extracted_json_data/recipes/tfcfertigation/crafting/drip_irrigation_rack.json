@@ -1,0 +1,24 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"key": {
+		"B": {
+			"item": "tfc:barrel_rack"
+		},
+		"L": {
+			"item": "tfcfertigation:drip_irrigation_rack_leg"
+		},
+		"M": {
+			"item": "tfc:brass_mechanisms"
+		}
+	},
+	"pattern": [
+		"B",
+		"M",
+		"L"
+	],
+	"result": {
+		"count": 1,
+		"id": "tfcfertigation:drip_irrigation_rack"
+	}
+}

@@ -1,0 +1,17 @@
+{
+	"lootType": "BLOCK",
+	"pools": [
+		{
+			"name": "main",
+			"entries": [
+				{
+					"type": "minecraft:item",
+					"kind": "item",
+					"item": "create:light_blue_postbox",
+					"weight": 1,
+					"quality": 0
+				}
+			]
+		}
+	]
+}

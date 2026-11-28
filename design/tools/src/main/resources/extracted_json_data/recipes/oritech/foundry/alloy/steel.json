@@ -1,0 +1,18 @@
+{
+	"type": "oritech:foundry",
+	"ingredients": [
+		{
+			"tag": "c:ingots/iron"
+		},
+		{
+			"tag": "c:dusts/coal"
+		}
+	],
+	"results": [
+		{
+			"count": 1,
+			"id": "immersiveengineering:ingot_steel"
+		}
+	],
+	"time": 26
+}

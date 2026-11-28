@@ -1,0 +1,17 @@
+{
+	"lootType": "BLOCK",
+	"pools": [
+		{
+			"name": "main",
+			"entries": [
+				{
+					"type": "minecraft:item",
+					"kind": "item",
+					"item": "immersiveengineering:clinker_brick_sill",
+					"weight": 1,
+					"quality": 0
+				}
+			]
+		}
+	]
+}

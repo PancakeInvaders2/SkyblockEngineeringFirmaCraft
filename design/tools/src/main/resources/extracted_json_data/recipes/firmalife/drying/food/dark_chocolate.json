@@ -1,0 +1,18 @@
+{
+	"type": "firmalife:drying",
+	"ingredient": {
+		"type": "tfc:and",
+		"children": [
+			{
+				"item": "firmalife:food/dark_chocolate_blend"
+			},
+			{
+				"type": "tfc:not_rotten"
+			}
+		]
+	},
+	"result": {
+		"count": 1,
+		"id": "firmalife:food/dark_chocolate"
+	}
+}

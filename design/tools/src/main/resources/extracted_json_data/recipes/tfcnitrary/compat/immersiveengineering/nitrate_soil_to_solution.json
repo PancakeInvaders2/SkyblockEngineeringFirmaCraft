@@ -1,0 +1,29 @@
+{
+	"neoforge:conditions": [
+		{
+			"type": "almostunified:conditional",
+			"conditions_met": true,
+			"original_conditions": [
+				{
+					"type": "neoforge:mod_loaded",
+					"modid": "immersiveengineering"
+				}
+			]
+		}
+	],
+	"type": "immersiveengineering:mixer",
+	"energy": 1600,
+	"fluid": {
+		"amount": 125,
+		"tag": "tfc:any_fresh_water"
+	},
+	"inputs": [
+		{
+			"item": "tfcnitrary:nitrate_soil"
+		}
+	],
+	"result": {
+		"amount": 125,
+		"id": "tfcnitrary:potassium_nitrate_solution"
+	}
+}

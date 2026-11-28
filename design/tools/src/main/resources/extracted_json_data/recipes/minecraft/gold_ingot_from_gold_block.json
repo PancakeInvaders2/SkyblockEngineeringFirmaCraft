@@ -4,7 +4,7 @@
 	"group": "gold_ingot",
 	"ingredients": [
 		{
-			"item": "minecraft:gold_block"
+			"tag": "c:storage_blocks/gold"
 		}
 	],
 	"result": {

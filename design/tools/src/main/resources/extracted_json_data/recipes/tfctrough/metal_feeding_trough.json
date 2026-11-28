@@ -1,0 +1,27 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"key": {
+		"C": {
+			"item": "tfc:calendar_clock"
+		},
+		"B": {
+			"item": "tfc:brass_mechanisms"
+		},
+		"S": {
+			"item": "tfc:wattle"
+		},
+		"X": {
+			"item": "tfc:metal/sheet/wrought_iron"
+		}
+	},
+	"pattern": [
+		"X X",
+		"CXB",
+		"S S"
+	],
+	"result": {
+		"count": 3,
+		"id": "tfctrough:metal_feeding_trough"
+	}
+}

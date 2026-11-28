@@ -3,7 +3,7 @@
 	"category": "building",
 	"key": {
 		"#": {
-			"item": "minecraft:raw_gold"
+			"tag": "c:raw_materials/gold"
 		}
 	},
 	"pattern": [

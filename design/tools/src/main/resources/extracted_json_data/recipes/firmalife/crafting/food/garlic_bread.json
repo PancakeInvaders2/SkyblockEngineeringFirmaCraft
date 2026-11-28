@@ -1,0 +1,43 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		{
+			"type": "tfc:and",
+			"children": [
+				{
+					"item": "firmalife:food/toast"
+				},
+				{
+					"type": "tfc:not_rotten"
+				}
+			]
+		},
+		{
+			"type": "tfc:and",
+			"children": [
+				{
+					"item": "firmalife:food/butter"
+				},
+				{
+					"type": "tfc:not_rotten"
+				}
+			]
+		},
+		{
+			"type": "tfc:and",
+			"children": [
+				{
+					"item": "tfc:food/garlic"
+				},
+				{
+					"type": "tfc:not_rotten"
+				}
+			]
+		}
+	],
+	"result": {
+		"count": 1,
+		"id": "firmalife:food/garlic_bread"
+	}
+}

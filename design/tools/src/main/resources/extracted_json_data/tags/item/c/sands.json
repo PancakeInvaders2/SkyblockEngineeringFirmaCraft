@@ -1,11 +1,11 @@
 [
-	"tfc:sand/red",
-	"tfc:sand/brown",
 	"minecraft:sand",
-	"minecraft:red_sand",
-	"tfc:sand/white",
-	"tfc:sand/yellow",
 	"tfc:sand/black",
+	"tfc:sand/red",
 	"tfc:sand/pink",
-	"tfc:sand/green"
+	"tfc:sand/brown",
+	"tfc:sand/white",
+	"tfc:sand/green",
+	"tfc:sand/yellow",
+	"minecraft:red_sand"
 ]

@@ -1,0 +1,14 @@
+{
+	"lootType": "BLOCK",
+	"pools": [
+		{
+			"name": "main",
+			"entries": [
+				{
+					"type": "immersiveengineering:tile_drop",
+					"kind": "other"
+				}
+			]
+		}
+	]
+}
