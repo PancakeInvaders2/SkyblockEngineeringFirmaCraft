@@ -20,6 +20,11 @@ public class Scenario {
     public Scenario() {
     }
 
+    public Scenario(String id, String name) {
+        this.id = id;
+        this.name = name;
+    }
+
     // getters
 
 

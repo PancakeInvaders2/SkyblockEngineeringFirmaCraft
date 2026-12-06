@@ -1,9 +1,10 @@
 # Java design tools
 
-The Java tools import the extracted mod data into the design database and calculate
-resource reachability for a scenario. The importer models whether resources and
-capabilities can be obtained; it is not a full simulation of recipe quantities,
-item state, loot probabilities, or runtime conditions.
+The Java tools import the extracted mod data into the design database, calculate
+resource reachability, and provide a local web interface for editing scenario
+starting resources. The importer models whether resources and capabilities can
+be obtained; it is not a full simulation of recipe quantities, item state, loot
+probabilities, or runtime conditions.
 
 ## Data flow
 
@@ -23,8 +24,26 @@ technologies, processes, and resources before saving the new data and assigning 
 `vanilla_tfc` scenario's starting resources. This clears scenario-resource links for
 all scenarios before reassigning `vanilla_tfc`.
 
-`ReachabilityTesterApplication` runs separately and currently evaluates the
-`vanilla_tfc` scenario.
+`ReachabilityTesterApplication` runs reachability from the command line.
+`ScenarioBuilderApplication` serves a local web UI for selecting existing
+scenarios, adding/removing their starting resources, and marking those resources
+finite or infinite. Its graph colors reachable resources and technologies green
+and blocked nodes gray, with nearby process and requirement-group context.
+
+Run the web UI from `design/tools`:
+
+```bash
+mvn spring-boot:run \
+  -Dspring-boot.run.main-class=com.pancake.tfc.skyblock.design.scenariobuilder.ScenarioBuilderApplication
+```
+
+Open <http://localhost:8080>. The server binds to `127.0.0.1`; it edits the
+configured database's `scenario_resource` rows directly. The reachability
+calculation honors OR alternatives within each process-input or
+technology-requirement group and requires every group to have a reachable
+resource. Zero-input source processes remain valid.
+The imported resource/process/technology graph is cached in memory on first use;
+restart the web application after running the importer to load refreshed data.
 
 ## Modeling conventions
 
@@ -95,17 +114,13 @@ mvn spring-boot:run \
   -Dspring-boot.run.main-class=com.pancake.tfc.skyblock.design.reachability.ReachabilityTesterApplication
 ```
 
-The explicit main-class option is required because the Maven module contains both
-applications. Check the `java.version` in `pom.xml` rather than assuming the
-Minecraft mod-development Java version also applies to these tools.
+The explicit main-class option is required because the Maven module contains
+multiple applications. Check the `java.version` in `pom.xml` rather than
+assuming the Minecraft mod-development Java version also applies to these tools.
 
 **Database caution:** importing replaces resource/process/technology data and clears
 all scenario-resource links in the configured database, then reassigns only
 `vanilla_tfc`. Verify the connection target before running it.
 
-**Current reachability caveat:** `ReachabilityService.inputsReachable` currently
-compares a set of `Resource` values with `Process.getInputs()`, which returns
-`ProcessInput` entities. These are different entity types, so processes with inputs
-will not pass that check. The evaluator must compare `ProcessInput.getResource()`
-values and honor `inputGroup` semantics before computed reachability results can be
-trusted.
+The Java evaluator compares resource IDs and honors the AND-between-groups,
+OR-within-a-group semantics for both process inputs and technology requirements.

@@ -25,6 +25,17 @@ public class ScenarioResource {
     public ScenarioResource() {
     }
 
+    public ScenarioResource(
+            Scenario scenario,
+            Resource resource,
+            boolean infinite
+    ) {
+        this.scenario = scenario;
+        this.resource = resource;
+        this.infinite = infinite;
+        this.id = new ScenarioResourceId(scenario.getId(), resource.getId());
+    }
+
     // getters
 
     public Resource getResource() {
@@ -41,5 +52,9 @@ public class ScenarioResource {
 
     public boolean isInfinite() {
         return infinite;
+    }
+
+    public void setInfinite(boolean infinite) {
+        this.infinite = infinite;
     }
 }

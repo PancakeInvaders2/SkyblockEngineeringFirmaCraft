@@ -11,6 +11,8 @@ import java.util.List;
 public interface ScenarioResourceRepository
         extends JpaRepository<ScenarioResource, ScenarioResourceId> {
 
+    List<ScenarioResource> findAllByScenario_IdOrderByResource_Id(String scenarioId);
+
     @Modifying
     @Query(value =
         """

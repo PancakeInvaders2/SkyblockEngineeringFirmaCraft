@@ -2,92 +2,58 @@ package com.pancake.tfc.skyblock.design.reachability.services;
 
 import com.pancake.tfc.skyblock.design.persistence.entities.*;
 import com.pancake.tfc.skyblock.design.persistence.entities.Process;
-import com.pancake.tfc.skyblock.design.persistence.repositories.*;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
+import com.pancake.tfc.skyblock.design.persistence.repositories.ScenarioRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.ArrayList;
-import java.util.HashSet;
+import java.util.Collection;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
+import java.util.function.Function;
 import java.util.stream.Collectors;
 
 @Service
 @Transactional(readOnly = true)
 public class ReachabilityService {
 
-    private static final Logger LOG =
-            LogManager.getLogger(ReachabilityService.class);
-
     private final ScenarioRepository scenarioRepository;
-    private final ResourceRepository resourceRepository;
-    private final ProcessRepository processRepository;
-    private final TechnologyRepository technologyRepository;
-    private final ScenarioResourceRepository scenarioResourceRepository;
+    private final ReachabilityGraphLoader graphLoader;
 
     public ReachabilityService(
             ScenarioRepository scenarioRepository,
-            ResourceRepository resourceRepository,
-            ProcessRepository processRepository,
-            TechnologyRepository technologyRepository,
-            ScenarioResourceRepository scenarioResourceRepository) {
-
+            ReachabilityGraphLoader graphLoader
+    ) {
         this.scenarioRepository = scenarioRepository;
-        this.resourceRepository = resourceRepository;
-        this.processRepository = processRepository;
-        this.technologyRepository = technologyRepository;
-        this.scenarioResourceRepository = scenarioResourceRepository;
+        this.graphLoader = graphLoader;
     }
 
     public ReachabilityResult infiniteReachableResources(String scenarioId) {
+        Scenario scenario = scenarioRepository.findByIdWithResources(scenarioId)
+                .orElseThrow(() ->
+                        new IllegalArgumentException("Unknown scenario: " + scenarioId));
 
-        Scenario scenario = loadScenario(scenarioId);
-
-        List<Resource> allResources = resourceRepository.findAll();
-        List<Process> allProcesses = processRepository.findAll();
-        List<Technology> allTechnologies = technologyRepository.findAll();
-
-        List<ModelIssue> issues =
-                validateModel(allResources, allProcesses, allTechnologies);
-
-        if (issues.isEmpty()) {
-            LOG.error("Model validation OK");
-        }
-        else {
-            LOG.error("Model validation failed with {} issue(s)", issues.size());
-
-            issues.forEach(issue ->
-                    LOG.error(
-                            "{} {}: {}",
-                            issue.type(),
-                            issue.id(),
-                            issue.issue()
-                    )
-            );
-
-            throw new IllegalStateException(
-                    "Model validation failed with " + issues.size() + " issue(s)"
-            );
-        }
-
-        RegularReachabilityResult reachable =
-                calculateReachability(scenario, allResources, allProcesses, allTechnologies);
-
+        ReachabilityGraphLoader.ReachabilityGraphData graph = graphLoader.load();
+        List<Resource> allResources = graph.resources();
+        List<Process> allProcesses = graph.processes();
+        List<Technology> allTechnologies = graph.technologies();
 
         Set<Resource> initialResources = scenario.getResources().stream()
+                .map(ScenarioResource::getResource)
+                .collect(Collectors.toSet());
+        RegularReachabilityResult reachable = calculateReachability(
+                initialResources,
+                allResources,
+                allProcesses,
+                allTechnologies
+        );
+
+        Set<Resource> infiniteInitialResources = scenario.getResources().stream()
                 .filter(ScenarioResource::isInfinite)
                 .map(ScenarioResource::getResource)
                 .collect(Collectors.toSet());
-
-        LOG.info(
-                "Testing infinite reachability for scenario: {}",
-                scenarioId
-        );
-
         Set<Resource> infinitelyReachableResources = calculateInfiniteReachability(
-                initialResources,
+                infiniteInitialResources,
                 allResources,
                 allProcesses,
                 reachable.reachableTechnologies()
@@ -96,299 +62,144 @@ public class ReachabilityService {
         return new ReachabilityResult(
                 reachable.reachableResources(),
                 reachable.reachableTechnologies(),
-                infinitelyReachableResources);
-    }
-
-    private Scenario loadScenario(String scenarioId) {
-
-        return scenarioRepository
-                .findById(scenarioId)
-                .orElseThrow(() ->
-                        new IllegalArgumentException(
-                                "Unknown scenario: " + scenarioId
-                        )
-                );
+                infinitelyReachableResources
+        );
     }
 
     private RegularReachabilityResult calculateReachability(
-            Scenario scenario,
+            Set<Resource> initialResources,
             List<Resource> allResources,
             List<Process> allProcesses,
-            List<Technology> allTechnologies) {
-
-        Set<Resource> initialResources = scenario.getResources().stream()
-                .map(ScenarioResource::getResource)
+            List<Technology> allTechnologies
+    ) {
+        Set<String> reachableResourceIds = initialResources.stream()
+                .map(Resource::getId)
                 .collect(Collectors.toSet());
+        Set<String> reachableTechnologyIds = new java.util.HashSet<>();
+        Map<String, Resource> resourcesById = allResources.stream()
+                .collect(Collectors.toMap(Resource::getId, Function.identity()));
+        Map<String, Technology> technologiesById = allTechnologies.stream()
+                .collect(Collectors.toMap(Technology::getId, Function.identity()));
 
-        LOG.info("Testing reachability for scenario: {}", scenario.getId());
-
-        Set<Resource> reachable = new HashSet<>(initialResources);
-
-        Set<Technology> reachableTechnologies = new HashSet<>();
-
-        boolean changed = true;
-        int iteration = 0;
-
-        while (changed) {
+        boolean changed;
+        do {
             changed = false;
-            iteration++;
-
-            LOG.debug("Reachability iteration {}", iteration);
 
             for (Technology technology : allTechnologies) {
-                if (reachableTechnologies.contains(technology)) {
-                    continue;
-                }
-
-                if (reachable.containsAll(technology.getResourceRequirements())) {
-
-                    reachableTechnologies.add(technology);
-
-                    LOG.info(
-                            "Reached technology {}",
-                            technology.getId()
-                    );
-
+                if (!reachableTechnologyIds.contains(technology.getId())
+                        && requirementsReachable(
+                        technology.getResourceRequirements(),
+                        TechnologyResourceRequirement::getRequirementGroup,
+                        requirement -> requirement.getResource().getId(),
+                        reachableResourceIds
+                )) {
+                    reachableTechnologyIds.add(technology.getId());
                     changed = true;
                 }
             }
 
             for (Process process : allProcesses) {
-                if (inputsReachable(process, reachable)
-                        && technologyAvailable(process, reachableTechnologies)) {
+                if (!processInputsReachable(process, reachableResourceIds)
+                        || !technologyAvailable(process, reachableTechnologyIds)) {
+                    continue;
+                }
 
-                    for (Resource output : process.getOutputs()) {
-                        if (reachable.add(output)) {
-                            LOG.info(
-                                    "Reached {} through process {}",
-                                    output.getId(),
-                                    process.getId()
-                            );
-
-                            changed = true;
-                        }
+                for (Resource output : process.getOutputs()) {
+                    if (reachableResourceIds.add(output.getId())) {
+                        changed = true;
                     }
                 }
             }
+        } while (changed);
 
-            LOG.info("----");
-        }
-
-        LOG.info(
-                "Reachability converged after {} iterations",
-                iteration
-        );
-
-        Set<Resource> unreachable = allResources.stream()
-                .filter(resource -> !reachable.contains(resource))
-                .collect(Collectors.toSet());
-
-        LOG.info(
-                "Reachability reached {} / {} resources",
-                reachable.size(),
-                allResources.size()
-        );
-
-        LOG.info("----------");
-        LOG.info(
-                "Not reached: {}",
-                unreachable.stream()
-                        .map(Resource::getId)
-                        .sorted()
-                        .toList()
-        );
-        LOG.info(
-                "Found {} reachable technologies",
-                reachableTechnologies.size()
-        );
-        LOG.info("----------");
-
-
+        Set<Resource> reachableResources = reachableResourceIds.stream()
+                .map(resourcesById::get)
+                .filter(java.util.Objects::nonNull)
+                .collect(Collectors.toUnmodifiableSet());
+        Set<Technology> reachableTechnologies = reachableTechnologyIds.stream()
+                .map(technologiesById::get)
+                .filter(java.util.Objects::nonNull)
+                .collect(Collectors.toUnmodifiableSet());
         return new RegularReachabilityResult(
-                Set.copyOf(reachable),
-                Set.copyOf(reachableTechnologies)
+                reachableResources,
+                reachableTechnologies
         );
-
-    }
-
-    private boolean inputsReachable(
-            Process process,
-            Set<Resource> reachable) {
-
-        return reachable.containsAll(process.getInputs());
-    }
-
-    private boolean technologyAvailable(
-            Process process,
-            Set<Technology> availableTechnologies) {
-
-        if (!process.isTechnologyRequired()) {
-            return true;
-        }
-
-        return process.getUnlockedBy().stream()
-                .anyMatch(availableTechnologies::contains);
     }
 
     private Set<Resource> calculateInfiniteReachability(
             Set<Resource> initialResources,
             List<Resource> allResources,
             List<Process> allProcesses,
-            Set<Technology> availableTechnologies) {
-
-        LOG.info(
-                "Calculating infinitely reachable resources using {} available resources and {} available technologies",
-                initialResources.size(),
-                availableTechnologies.size()
-        );
-
-        Set<Resource> reachable = new HashSet<>(initialResources);
-
-        boolean changed = true;
-        int iteration = 0;
-
-        while (changed) {
-            changed = false;
-            iteration++;
-
-            LOG.debug(
-                    "Infinite reachability iteration {}",
-                    iteration
-            );
-
-            for (Process process : allProcesses) {
-                if (inputsReachable(process, reachable)
-                        && technologyAvailable(
-                        process,
-                        availableTechnologies)) {
-
-                    for (Resource output : process.getOutputs()) {
-                        if (reachable.add(output)) {
-                            LOG.info(
-                                    "Reached infinite {} through process {}",
-                                    output.getId(),
-                                    process.getId()
-                            );
-
-                            changed = true;
-                        }
-                    }
-                }
-            }
-
-            LOG.info("----");
-        }
-
-        LOG.info(
-                "Infinite reachability converged after {} iterations",
-                iteration
-        );
-
-        Set<Resource> unreachable = allResources.stream()
-                .filter(resource -> !reachable.contains(resource))
-                .collect(Collectors.toSet());
-
-        LOG.info(
-                "Infinite reachability reached {} / {} resources",
-                reachable.size(),
-                allResources.size()
-        );
-
-        LOG.info("----------");
-        LOG.info(
-                "Not infinitely reachable: {}",
-                unreachable.stream()
-                        .map(Resource::getId)
-                        .sorted()
-                        .toList()
-        );
-        LOG.info("----------");
-
-        return Set.copyOf(reachable);
-    }
-
-    private List<ModelIssue> validateModel(
-            List<Resource> resources,
-            List<Process> processes,
-            List<Technology> technologies) {
-
-        List<ModelIssue> issues = new ArrayList<>();
-
-        Scenario vanillaScenario = scenarioRepository
-                .findById(ScenarioEnum.VANILLA_TFC.getId())
-                .orElseThrow(() ->
-                        new IllegalStateException(
-                                "Vanilla TFC scenario is missing"
-                        ));
-
-        Set<String> scenarioResourceIds = vanillaScenario.getResources().stream()
-                .map(ScenarioResource::getResource)
+            Set<Technology> availableTechnologies
+    ) {
+        Set<String> reachableResourceIds = initialResources.stream()
                 .map(Resource::getId)
                 .collect(Collectors.toSet());
-
-        Set<String> processOutputResourceIds = processes.stream()
-                .flatMap(process -> process.getOutputs().stream())
-                .map(Resource::getId)
-                .collect(Collectors.toSet());
-
-        Set<String> technologyIds = technologies.stream()
+        Set<String> availableTechnologyIds = availableTechnologies.stream()
                 .map(Technology::getId)
                 .collect(Collectors.toSet());
 
-        for (Resource resource : resources) {
-            if (!scenarioResourceIds.contains(resource.getId())
-                    && !processOutputResourceIds.contains(resource.getId())
-                    && !technologyIds.contains(resource.getId())) {
+        boolean changed;
+        do {
+            changed = false;
+            for (Process process : allProcesses) {
+                if (!processInputsReachable(process, reachableResourceIds)
+                        || !technologyAvailable(process, availableTechnologyIds)) {
+                    continue;
+                }
 
-                issues.add(new ModelIssue(
-                        "resource",
-                        resource.getId(),
-                        "no scenario or process output"
-                ));
+                for (Resource output : process.getOutputs()) {
+                    if (reachableResourceIds.add(output.getId())) {
+                        changed = true;
+                    }
+                }
             }
-        }
+        } while (changed);
 
-        // Zero-input processes represent sources such as rainwater collection.
-        for (Process process : processes) {
+        return allResources.stream()
+                .filter(resource -> reachableResourceIds.contains(resource.getId()))
+                .collect(Collectors.toUnmodifiableSet());
+    }
 
-            if (process.isTechnologyRequired()
-                    && process.getUnlockedBy().isEmpty()) {
+    private boolean processInputsReachable(
+            Process process,
+            Set<String> reachableResourceIds
+    ) {
+        return requirementsReachable(
+                process.getInputs(),
+                ProcessInput::getInputGroup,
+                input -> input.getResource().getId(),
+                reachableResourceIds
+        );
+    }
 
-                issues.add(new ModelIssue(
-                        "process",
-                        process.getId(),
-                        "no technology unlock"
+    private boolean technologyAvailable(
+            Process process,
+            Set<String> availableTechnologyIds
+    ) {
+        return !process.isTechnologyRequired()
+                || process.getUnlockedBy().stream()
+                .anyMatch(technology -> availableTechnologyIds.contains(technology.getId()));
+    }
+
+    private <T> boolean requirementsReachable(
+            Collection<T> requirements,
+            Function<T, Integer> groupOf,
+            Function<T, String> resourceIdOf,
+            Set<String> reachableResourceIds
+    ) {
+        Map<Integer, Set<String>> groups = requirements.stream()
+                .collect(Collectors.groupingBy(
+                        groupOf,
+                        Collectors.mapping(resourceIdOf, Collectors.toSet())
                 ));
-            }
-
-            if (process.getOutputs().isEmpty()) {
-                issues.add(new ModelIssue(
-                        "process",
-                        process.getId(),
-                        "no outputs"
-                ));
-            }
-        }
-
-        for (Technology technology : technologies) {
-
-            if (technology.getResourceRequirements().isEmpty()
-                    && technology.getUnlockedProcesses().isEmpty()) {
-
-                issues.add(new ModelIssue(
-                        "technology",
-                        technology.getId(),
-                        "no prerequisites or process unlocks"
-                ));
-            }
-        }
-
-        return issues;
+        return groups.values().stream()
+                .allMatch(group -> group.stream().anyMatch(reachableResourceIds::contains));
     }
 
     private record RegularReachabilityResult(
             Set<Resource> reachableResources,
             Set<Technology> reachableTechnologies
-    ) {}
+    ) {
+    }
 }
-
