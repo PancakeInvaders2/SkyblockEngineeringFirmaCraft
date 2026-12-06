@@ -82,6 +82,7 @@ public class ReachabilityService {
                 .collect(Collectors.toMap(Technology::getId, Function.identity()));
 
         boolean changed;
+        // Keep applying enabled processes until chained outputs and technology unlocks stabilize.
         do {
             changed = false;
 
@@ -140,6 +141,8 @@ public class ReachabilityService {
                 .collect(Collectors.toSet());
 
         boolean changed;
+        // Only infinite starting resources seed this pass; all technologies unlocked by
+        // ordinary reachability remain available, even if their requirements were finite.
         do {
             changed = false;
             for (Process process : allProcesses) {
@@ -193,6 +196,8 @@ public class ReachabilityService {
                         groupOf,
                         Collectors.mapping(resourceIdOf, Collectors.toSet())
                 ));
+        // Groups are ANDed, alternatives within a group are ORed. Empty inputs pass,
+        // which intentionally allows zero-input source processes.
         return groups.values().stream()
                 .allMatch(group -> group.stream().anyMatch(reachableResourceIds::contains));
     }

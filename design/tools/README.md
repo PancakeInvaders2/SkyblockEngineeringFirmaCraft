@@ -45,6 +45,25 @@ resource. Zero-input source processes remain valid.
 The imported resource/process/technology graph is cached in memory on first use;
 restart the web application after running the importer to load refreshed data.
 
+## Scenario-builder decisions
+
+- The first version edits existing scenarios only; it does not create or delete
+  scenarios. Starting-resource changes are persisted directly to the selected
+  scenario's `scenario_resource` rows.
+- A starting resource marked **infinite** seeds a separate reachability pass.
+  Resources produced from those seeds through available processes are considered
+  infinitely reachable. Process technologies are determined by ordinary
+  reachability, so a technology can remain available even when its unlocking
+  resources are finite. This models renewable access, not production quantities.
+- The graph is a focused neighborhood around one resource rather than the entire
+  database graph. It includes at most 40 adjacent processes and shows the total
+  adjacent-process count; resource search returns at most 40 matches, and the
+  starting-resource and reachable/unreachable lists show at most 100 entries
+  each. These limits keep page responses manageable. Clicking a resource
+  re-centers the graph.
+- The UI binds to localhost and edits the configured database. It is intended as
+  a local design tool, not a multi-user or public-facing application.
+
 ## Modeling conventions
 
 - `ProcessType` values correspond to exact recipe type IDs. Add types as the
