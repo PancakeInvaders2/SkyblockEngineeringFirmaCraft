@@ -114,6 +114,8 @@ public class ScenarioBuilderView {
                         .attr("hx-swap", "outerHTML")
                         .with(input().withType("hidden").withName("resourceId")
                                 .withValue(resource.getId()))
+                        .with(input().withType("hidden").withName("q")
+                                .withValue(query == null ? "" : query))
                         .with(span(resource.getId()))
                         .with(button("Exclude").withType("submit"))
                 ))
@@ -152,6 +154,14 @@ public class ScenarioBuilderView {
     }
 
     public DomContent scenarioPanel(ScenarioSnapshot snapshot) {
+        return scenarioPanel(snapshot, null, List.of());
+    }
+
+    public DomContent scenarioPanel(
+            ScenarioSnapshot snapshot,
+            String exclusionQuery,
+            List<Resource> exclusionCandidates
+    ) {
         return section().withId("scenario-panel")
                 .withClass("scenario-panel")
                 .with(h1(snapshot.name()))
@@ -182,7 +192,11 @@ public class ScenarioBuilderView {
                                         .withClass("search-results muted")
                                         .withText("Type part of a resource ID to search."))
                                 .with(startingResources(snapshot))
-                                .with(excludedResources(snapshot)))
+                                .with(excludedResources(
+                                        snapshot,
+                                        exclusionQuery,
+                                        exclusionCandidates
+                                )))
                         .with(section().withClass("graph-panel")
                                 .with(h2("Reachability graph"))
                                 .with(p("Green nodes are reachable or available; gray nodes are blocked. "
@@ -229,22 +243,29 @@ public class ScenarioBuilderView {
                         )));
     }
 
-    private DomContent excludedResources(ScenarioSnapshot snapshot) {
+    private DomContent excludedResources(
+            ScenarioSnapshot snapshot,
+            String query,
+            List<Resource> candidates
+    ) {
+        var candidateSearch = input().withType("search")
+                .withId("exclusion-query")
+                .withName("q")
+                .attr("placeholder", "Search resources to exclude")
+                .attr("autocomplete", "off")
+                .attr("hx-get", "/scenarios/" + snapshot.id() + "/exclusion-search")
+                .attr("hx-trigger", "keyup changed delay:250ms")
+                .attr("hx-target", "#exclusion-candidates")
+                .attr("hx-swap", "outerHTML");
+        if (query != null && !query.isBlank()) {
+            candidateSearch.withValue(query);
+        }
+
         return section().withClass("excluded-controls")
                 .with(h2("Excluded from progression"))
                 .with(p("Excluded resources are omitted from the graph and reachability lists."))
-                .with(input().withType("search")
-                        .withId("exclusion-query")
-                        .withName("q")
-                        .attr("placeholder", "Search resources to exclude")
-                        .attr("autocomplete", "off")
-                        .attr("hx-get", "/scenarios/" + snapshot.id() + "/exclusion-search")
-                        .attr("hx-trigger", "keyup changed delay:250ms")
-                        .attr("hx-target", "#exclusion-candidates")
-                        .attr("hx-swap", "outerHTML"))
-                .with(div().withId("exclusion-candidates")
-                        .withClass("search-results muted")
-                        .withText("Type part of a resource ID to search."))
+                .with(candidateSearch)
+                .with(rawHtml(exclusionSearchResults(snapshot.id(), query, candidates)))
                 .with(input().withType("search")
                         .withName("q")
                         .attr("placeholder", "Search excluded resources")

@@ -157,10 +157,15 @@ public class ScenarioBuilderController {
     @ResponseBody
     public String excludeResource(
             @PathVariable String scenarioId,
-            @RequestParam String resourceId
+            @RequestParam String resourceId,
+            @RequestParam(required = false) String q
     ) {
         service.excludeResource(scenarioId, resourceId);
-        return scenarioPanel(scenarioId);
+        return view.scenarioPanel(
+                service.snapshot(scenarioId),
+                q,
+                service.searchExclusionCandidates(scenarioId, q)
+        ).render();
     }
 
     @DeleteMapping(
