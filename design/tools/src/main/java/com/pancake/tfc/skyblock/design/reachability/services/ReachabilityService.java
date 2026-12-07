@@ -2,6 +2,7 @@ package com.pancake.tfc.skyblock.design.reachability.services;
 
 import com.pancake.tfc.skyblock.design.persistence.entities.*;
 import com.pancake.tfc.skyblock.design.persistence.entities.Process;
+import com.pancake.tfc.skyblock.design.persistence.repositories.ScenarioResourceExclusionRepository;
 import com.pancake.tfc.skyblock.design.persistence.repositories.ScenarioRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -18,13 +19,16 @@ import java.util.stream.Collectors;
 public class ReachabilityService {
 
     private final ScenarioRepository scenarioRepository;
+    private final ScenarioResourceExclusionRepository exclusionRepository;
     private final ReachabilityGraphLoader graphLoader;
 
     public ReachabilityService(
             ScenarioRepository scenarioRepository,
+            ScenarioResourceExclusionRepository exclusionRepository,
             ReachabilityGraphLoader graphLoader
     ) {
         this.scenarioRepository = scenarioRepository;
+        this.exclusionRepository = exclusionRepository;
         this.graphLoader = graphLoader;
     }
 
@@ -37,12 +41,20 @@ public class ReachabilityService {
         List<Resource> allResources = graph.resources();
         List<Process> allProcesses = graph.processes();
         List<Technology> allTechnologies = graph.technologies();
+        Set<String> excludedResourceIds = exclusionRepository
+                .findAllByScenario_IdOrderByResource_Id(scenarioId)
+                .stream()
+                .map(exclusion -> exclusion.getResource().getId())
+                .collect(Collectors.toSet());
 
+        // Exclusion takes precedence over a starting-resource entry without mutating either setting.
         Set<Resource> initialResources = scenario.getResources().stream()
                 .map(ScenarioResource::getResource)
+                .filter(resource -> !excludedResourceIds.contains(resource.getId()))
                 .collect(Collectors.toSet());
         RegularReachabilityResult reachable = calculateReachability(
                 initialResources,
+                excludedResourceIds,
                 allResources,
                 allProcesses,
                 allTechnologies
@@ -51,9 +63,11 @@ public class ReachabilityService {
         Set<Resource> infiniteInitialResources = scenario.getResources().stream()
                 .filter(ScenarioResource::isInfinite)
                 .map(ScenarioResource::getResource)
+                .filter(resource -> !excludedResourceIds.contains(resource.getId()))
                 .collect(Collectors.toSet());
         Set<Resource> infinitelyReachableResources = calculateInfiniteReachability(
                 infiniteInitialResources,
+                excludedResourceIds,
                 allResources,
                 allProcesses,
                 reachable.reachableTechnologies()
@@ -68,6 +82,7 @@ public class ReachabilityService {
 
     private RegularReachabilityResult calculateReachability(
             Set<Resource> initialResources,
+            Set<String> excludedResourceIds,
             List<Resource> allResources,
             List<Process> allProcesses,
             List<Technology> allTechnologies
@@ -106,7 +121,8 @@ public class ReachabilityService {
                 }
 
                 for (Resource output : process.getOutputs()) {
-                    if (reachableResourceIds.add(output.getId())) {
+                    if (!excludedResourceIds.contains(output.getId())
+                            && reachableResourceIds.add(output.getId())) {
                         changed = true;
                     }
                 }
@@ -129,6 +145,7 @@ public class ReachabilityService {
 
     private Set<Resource> calculateInfiniteReachability(
             Set<Resource> initialResources,
+            Set<String> excludedResourceIds,
             List<Resource> allResources,
             List<Process> allProcesses,
             Set<Technology> availableTechnologies
@@ -152,7 +169,8 @@ public class ReachabilityService {
                 }
 
                 for (Resource output : process.getOutputs()) {
-                    if (reachableResourceIds.add(output.getId())) {
+                    if (!excludedResourceIds.contains(output.getId())
+                            && reachableResourceIds.add(output.getId())) {
                         changed = true;
                     }
                 }
@@ -160,7 +178,8 @@ public class ReachabilityService {
         } while (changed);
 
         return allResources.stream()
-                .filter(resource -> reachableResourceIds.contains(resource.getId()))
+                .filter(resource -> reachableResourceIds.contains(resource.getId())
+                        && !excludedResourceIds.contains(resource.getId()))
                 .collect(Collectors.toUnmodifiableSet());
     }
 

@@ -17,6 +17,7 @@ body {
 
 .scenario-list,
 .starting-resources,
+.excluded-resources,
 .resource-lists ul {
     padding-left: 1.25rem;
 }
@@ -40,6 +41,7 @@ body {
 .summary span,
 .controls,
 .graph-panel,
+.excluded-controls,
 .resource-lists details {
     background: white;
     border: 1px solid #d0d7de;
@@ -61,12 +63,19 @@ body {
     padding: 1rem;
 }
 
+.excluded-controls {
+    padding: 0.75rem;
+}
+
 .controls h2,
-.graph-panel h2 {
+.graph-panel h2,
+.excluded-controls h2 {
     margin-top: 0;
 }
 
-#resource-query {
+#resource-query,
+#exclusion-query,
+.excluded-controls input[type="search"] {
     box-sizing: border-box;
     width: 100%;
     padding: 0.55rem;
@@ -102,6 +111,28 @@ body {
     align-items: center;
     gap: 0.5rem;
     overflow-wrap: anywhere;
+}
+
+.excluded-resource {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin: 0.4rem 0;
+    overflow-wrap: anywhere;
+}
+
+.inconsistencies {
+    margin: 1rem 0;
+    padding: 0.75rem 1rem;
+    color: #82071e;
+    background: #ffebe9;
+    border: 1px solid #ff8182;
+    border-radius: 6px;
+}
+
+.inconsistencies h2 {
+    margin-top: 0;
 }
 
 .infinite-control {

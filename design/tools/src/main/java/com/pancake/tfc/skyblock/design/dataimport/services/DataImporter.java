@@ -7,6 +7,7 @@ import com.pancake.tfc.skyblock.design.persistence.entities.Resource;
 import com.pancake.tfc.skyblock.design.persistence.entities.Technology;
 import com.pancake.tfc.skyblock.design.persistence.repositories.ProcessRepository;
 import com.pancake.tfc.skyblock.design.persistence.repositories.ResourceRepository;
+import com.pancake.tfc.skyblock.design.persistence.repositories.ScenarioResourceExclusionRepository;
 import com.pancake.tfc.skyblock.design.persistence.repositories.ScenarioResourceRepository;
 import com.pancake.tfc.skyblock.design.persistence.repositories.TechnologyRepository;
 import jakarta.transaction.Transactional;
@@ -27,6 +28,7 @@ public class DataImporter {
     private final ProcessRepository processRepo;
     private final ResourceRepository resourceRepo;
     private final ScenarioResourceRepository scenarioResourceRepo;
+    private final ScenarioResourceExclusionRepository scenarioResourceExclusionRepo;
     private final TechnologyRepository technologyRepo;
     private final ScenarioResourceAssigner scenarioResourceAssigner;
 
@@ -34,11 +36,13 @@ public class DataImporter {
             ProcessRepository processRepo,
             ResourceRepository resourceRepo,
             ScenarioResourceRepository scenarioResourceRepo,
+            ScenarioResourceExclusionRepository scenarioResourceExclusionRepo,
             TechnologyRepository technologyRepo,
             ScenarioResourceAssigner scenarioResourceAssigner){
         this.processRepo = processRepo;
         this.resourceRepo = resourceRepo;
         this.scenarioResourceRepo = scenarioResourceRepo;
+        this.scenarioResourceExclusionRepo = scenarioResourceExclusionRepo;
         this.technologyRepo = technologyRepo;
         this.scenarioResourceAssigner = scenarioResourceAssigner;
 
@@ -49,6 +53,7 @@ public class DataImporter {
         LOG.info("#################################");
 
         LOG.info("Deleting the existing data");
+        scenarioResourceExclusionRepo.deleteAll();
         scenarioResourceRepo.deleteAll();
         technologyRepo.deleteAll();
         processRepo.deleteAll();

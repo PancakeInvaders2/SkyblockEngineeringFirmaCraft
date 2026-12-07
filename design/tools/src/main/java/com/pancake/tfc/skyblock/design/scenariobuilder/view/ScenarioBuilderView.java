@@ -1,44 +1,28 @@
-package com.pancake.tfc.skyblock.design.scenariobuilder;
+package com.pancake.tfc.skyblock.design.scenariobuilder.view;
 
 import com.pancake.tfc.skyblock.design.persistence.entities.Resource;
 import com.pancake.tfc.skyblock.design.persistence.entities.Scenario;
-import com.pancake.tfc.skyblock.design.scenariobuilder.ScenarioBuilderService.ScenarioSnapshot;
-import com.pancake.tfc.skyblock.design.scenariobuilder.ScenarioBuilderService.StartingResource;
+import com.pancake.tfc.skyblock.design.scenariobuilder.application.ScenarioSnapshot;
+import com.pancake.tfc.skyblock.design.scenariobuilder.application.ScenarioSnapshot.StartingResource;
 import j2html.tags.DomContent;
 import tools.jackson.core.JacksonException;
-import org.springframework.http.MediaType;
-import org.springframework.stereotype.Controller;
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.ResponseBody;
-
 import tools.jackson.databind.ObjectMapper;
+import org.springframework.stereotype.Component;
 
 import java.util.List;
 
 import static j2html.TagCreator.*;
 
-@Controller
-public class ScenarioBuilderController {
+@Component
+public class ScenarioBuilderView {
 
-    private final ScenarioBuilderService service;
     private final ObjectMapper objectMapper;
 
-    public ScenarioBuilderController(
-            ScenarioBuilderService service,
-            ObjectMapper objectMapper
-    ) {
-        this.service = service;
+    public ScenarioBuilderView(ObjectMapper objectMapper) {
         this.objectMapper = objectMapper;
     }
 
-    @GetMapping(value = "/", produces = MediaType.TEXT_HTML_VALUE)
-    @ResponseBody
-    public String home() {
-        List<Scenario> scenarios = service.scenarios();
+    public String home(List<Scenario> scenarios) {
         return page(
                 "Scenario builder",
                 main().withClass("container")
@@ -48,31 +32,24 @@ public class ScenarioBuilderController {
         );
     }
 
-    @GetMapping(value = "/scenarios/{scenarioId}", produces = MediaType.TEXT_HTML_VALUE)
-    @ResponseBody
-    public String scenario(@PathVariable String scenarioId) {
+    public String scenario(ScenarioSnapshot snapshot) {
         return page(
                 "Scenario builder",
                 main().withClass("container")
                         .with(a("All scenarios").withHref("/"))
-                        .with(scenarioPanel(service.snapshot(scenarioId)))
+                        .with(scenarioPanel(snapshot))
         );
     }
 
-    @GetMapping(
-            value = "/scenarios/{scenarioId}/resource-search",
-            produces = MediaType.TEXT_HTML_VALUE
-    )
-    @ResponseBody
-    public String searchResources(
-            @PathVariable String scenarioId,
-            @RequestParam(required = false) String q
+    public String resourceSearchResults(
+            String scenarioId,
+            String query,
+            List<Resource> resources
     ) {
-        List<Resource> resources = service.searchResources(scenarioId, q);
         if (resources.isEmpty()) {
             return div().withId("resource-results")
                     .withClass("search-results muted")
-                    .withText(q == null || q.isBlank()
+                    .withText(query == null || query.isBlank()
                             ? "Type part of a resource ID to search."
                             : "No available resources match that search.")
                     .render();
@@ -99,18 +76,13 @@ public class ScenarioBuilderController {
                 .render();
     }
 
-    @GetMapping(
-            value = "/scenarios/{scenarioId}/starting-resource-search",
-            produces = MediaType.TEXT_HTML_VALUE
-    )
-    @ResponseBody
-    public String searchStartingResources(
-            @PathVariable String scenarioId,
-            @RequestParam(required = false) String q
+    public String startingResourceSearchResults(
+            String scenarioId,
+            String query,
+            List<StartingResource> resources
     ) {
-        List<StartingResource> resources = service.searchStartingResources(scenarioId, q);
         DomContent results = resources.isEmpty()
-                ? p(q == null || q.isBlank()
+                ? p(query == null || query.isBlank()
                         ? "Type part of a resource ID to search."
                         : "No starting resources match that search.")
                 : startingResourceRows(resources, scenarioId);
@@ -120,57 +92,52 @@ public class ScenarioBuilderController {
                 .render();
     }
 
-    @GetMapping(
-            value = "/scenarios/{scenarioId}/graph",
-            produces = MediaType.TEXT_HTML_VALUE
-    )
-    @ResponseBody
-    public String graph(
-            @PathVariable String scenarioId,
-            @RequestParam String focusId
+    public String exclusionSearchResults(
+            String scenarioId,
+            String query,
+            List<Resource> resources
     ) {
-        return graphCanvas(service.snapshot(scenarioId, focusId)).render();
+        if (resources.isEmpty()) {
+            return div().withId("exclusion-candidates")
+                    .withClass("search-results muted")
+                    .withText(query == null || query.isBlank()
+                            ? "Type part of a resource ID to search."
+                            : "No resources match that search.")
+                    .render();
+        }
+        return div().withId("exclusion-candidates")
+                .withClass("search-results")
+                .with(each(resources, resource -> form()
+                        .withClass("search-result")
+                        .attr("hx-post", "/scenarios/" + scenarioId + "/exclusions")
+                        .attr("hx-target", "#scenario-panel")
+                        .attr("hx-swap", "outerHTML")
+                        .with(input().withType("hidden").withName("resourceId")
+                                .withValue(resource.getId()))
+                        .with(span(resource.getId()))
+                        .with(button("Exclude").withType("submit"))
+                ))
+                .render();
     }
 
-    @PostMapping(
-            value = "/scenarios/{scenarioId}/resources",
-            produces = MediaType.TEXT_HTML_VALUE
-    )
-    @ResponseBody
-    public String addResource(
-            @PathVariable String scenarioId,
-            @RequestParam String resourceId,
-            @RequestParam(defaultValue = "false") boolean infinite
+    public String excludedResourceSearchResults(
+            String scenarioId,
+            String query,
+            List<String> resources
     ) {
-        service.addStartingResource(scenarioId, resourceId, infinite);
-        return scenarioPanel(service.snapshot(scenarioId)).render();
+        DomContent results = resources.isEmpty()
+                ? p(query == null || query.isBlank()
+                        ? "Type part of a resource ID to search."
+                        : "No excluded resources match.")
+                : excludedResourceRows(scenarioId, resources);
+        return div().withId("excluded-resource-results")
+                .withClass("search-results")
+                .with(results)
+                .render();
     }
 
-    @PostMapping(
-            value = "/scenarios/{scenarioId}/resources/{resourceId}/infinite",
-            produces = MediaType.TEXT_HTML_VALUE
-    )
-    @ResponseBody
-    public String setInfinite(
-            @PathVariable String scenarioId,
-            @PathVariable String resourceId,
-            @RequestParam(defaultValue = "false") boolean infinite
-    ) {
-        service.setInfinite(scenarioId, resourceId, infinite);
-        return scenarioPanel(service.snapshot(scenarioId)).render();
-    }
-
-    @DeleteMapping(
-            value = "/scenarios/{scenarioId}/resources/{resourceId}",
-            produces = MediaType.TEXT_HTML_VALUE
-    )
-    @ResponseBody
-    public String removeResource(
-            @PathVariable String scenarioId,
-            @PathVariable String resourceId
-    ) {
-        service.removeStartingResource(scenarioId, resourceId);
-        return scenarioPanel(service.snapshot(scenarioId)).render();
+    public String graph(ScenarioSnapshot snapshot) {
+        return graphCanvas(snapshot).render();
     }
 
     private DomContent scenarioLinks(List<Scenario> scenarios) {
@@ -184,17 +151,19 @@ public class ScenarioBuilderController {
         ));
     }
 
-    private DomContent scenarioPanel(ScenarioSnapshot snapshot) {
+    public DomContent scenarioPanel(ScenarioSnapshot snapshot) {
         return section().withId("scenario-panel")
                 .withClass("scenario-panel")
                 .with(h1(snapshot.name()))
                 .with(p().withClass("muted").withText("Scenario ID: " + snapshot.id()))
+                .with(inconsistencies(snapshot))
                 .with(div().withClass("summary")
                         .with(span(snapshot.startingResourceCount() + " starting resources"))
                         .with(span(snapshot.reachableCount() + " reachable"))
                         .with(span(snapshot.infinitelyReachableCount()
                                 + " infinitely reachable"))
-                        .with(span(snapshot.unreachableCount() + " unreachable")))
+                        .with(span(snapshot.unreachableCount() + " unreachable"))
+                        .with(span(snapshot.excludedResourceCount() + " excluded")))
                 .with(div().withClass("workspace")
                         .with(section().withClass("controls")
                                 .with(h2("Starting resources"))
@@ -212,7 +181,8 @@ public class ScenarioBuilderController {
                                 .with(div().withId("resource-results")
                                         .withClass("search-results muted")
                                         .withText("Type part of a resource ID to search."))
-                                .with(startingResources(snapshot)))
+                                .with(startingResources(snapshot))
+                                .with(excludedResources(snapshot)))
                         .with(section().withClass("graph-panel")
                                 .with(h2("Reachability graph"))
                                 .with(p("Green nodes are reachable or available; gray nodes are blocked. "
@@ -221,6 +191,17 @@ public class ScenarioBuilderController {
                                                 + "Click a resource to re-center; the graph limits context to 40 adjacent processes."))
                                 .with(graphCanvas(snapshot))))
                 .with(resourceLists(snapshot));
+    }
+
+    private DomContent inconsistencies(ScenarioSnapshot snapshot) {
+        if (snapshot.inconsistencies().isEmpty()) {
+            return text("");
+        }
+        return section().withClass("inconsistencies")
+                .with(h2("Scenario inconsistencies"))
+                .with(p("Excluded resources cannot also be starting resources. "
+                        + "Resolve these settings; excluded resources are omitted from progression."))
+                .with(each(snapshot.inconsistencies(), message -> p(message)));
     }
 
     private DomContent startingResources(ScenarioSnapshot snapshot) {
@@ -246,6 +227,62 @@ public class ScenarioBuilderController {
                                 snapshot.startingResources(),
                                 snapshot.id()
                         )));
+    }
+
+    private DomContent excludedResources(ScenarioSnapshot snapshot) {
+        return section().withClass("excluded-controls")
+                .with(h2("Excluded from progression"))
+                .with(p("Excluded resources are omitted from the graph and reachability lists."))
+                .with(input().withType("search")
+                        .withId("exclusion-query")
+                        .withName("q")
+                        .attr("placeholder", "Search resources to exclude")
+                        .attr("autocomplete", "off")
+                        .attr("hx-get", "/scenarios/" + snapshot.id() + "/exclusion-search")
+                        .attr("hx-trigger", "keyup changed delay:250ms")
+                        .attr("hx-target", "#exclusion-candidates")
+                        .attr("hx-swap", "outerHTML"))
+                .with(div().withId("exclusion-candidates")
+                        .withClass("search-results muted")
+                        .withText("Type part of a resource ID to search."))
+                .with(input().withType("search")
+                        .withName("q")
+                        .attr("placeholder", "Search excluded resources")
+                        .attr("autocomplete", "off")
+                        .attr("hx-get", "/scenarios/" + snapshot.id()
+                                + "/excluded-resource-search")
+                        .attr("hx-trigger", "keyup changed delay:250ms")
+                        .attr("hx-target", "#excluded-resource-results")
+                        .attr("hx-swap", "outerHTML"))
+                .with(snapshot.excludedResourceCount() > snapshot.excludedResources().size()
+                        ? p().withClass("muted").withText(
+                                "Showing " + snapshot.excludedResources().size() + " of "
+                                        + snapshot.excludedResourceCount()
+                                        + "; search to manage other exclusions."
+                        )
+                        : text(""))
+                .with(div().withId("excluded-resource-results")
+                        .withClass("search-results")
+                        .with(excludedResourceRows(
+                                snapshot.id(),
+                                snapshot.excludedResources()
+                        )));
+    }
+
+    private DomContent excludedResourceRows(String scenarioId, List<String> resources) {
+        if (resources.isEmpty()) {
+            return p("No resources are excluded.");
+        }
+        return ul().withClass("excluded-resources").with(each(
+                resources,
+                resourceId -> li().withClass("excluded-resource")
+                        .with(span(resourceId))
+                        .with(button("Include")
+                                .attr("hx-delete", "/scenarios/" + scenarioId
+                                        + "/exclusions/" + resourceId)
+                                .attr("hx-target", "#scenario-panel")
+                                .attr("hx-swap", "outerHTML"))
+        ));
     }
 
     private DomContent startingResourceRows(

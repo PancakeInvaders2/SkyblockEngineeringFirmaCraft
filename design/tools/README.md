@@ -21,8 +21,8 @@ collects their resources, creates persisted processes, links apparatus processes
 technologies, then replaces the imported database data. `DataImporter` runs this
 replacement in a transaction: it deletes existing scenario-resource links,
 technologies, processes, and resources before saving the new data and assigning the
-`vanilla_tfc` scenario's starting resources. This clears scenario-resource links for
-all scenarios before reassigning `vanilla_tfc`.
+`vanilla_tfc` scenario's starting resources. This clears scenario starting-resource
+links and progression exclusions for all scenarios before reassigning `vanilla_tfc`.
 
 `ReachabilityTesterApplication` runs reachability from the command line.
 `ScenarioBuilderApplication` serves a local web UI for selecting existing
@@ -50,6 +50,14 @@ restart the web application after running the importer to load refreshed data.
 - The first version edits existing scenarios only; it does not create or delete
   scenarios. Starting-resource changes are persisted directly to the selected
   scenario's `scenario_resource` rows.
+- Scenario exclusions are stored separately in `scenario_resource_exclusion`.
+  Excluded resources do not seed reachability, are not produced by processes,
+  and are omitted from the graph and reachable/unreachable lists. Their inputs
+  and technology requirements therefore count as unavailable, while other OR
+  alternatives in the same requirement group remain usable. Exclusions have a
+  separate management list so they can be restored. An excluded resource that
+  is also configured as a starting resource is reported as an inconsistency;
+  neither setting is silently changed.
 - A starting resource marked **infinite** seeds a separate reachability pass.
   Resources produced from those seeds through available processes are considered
   infinitely reachable. Process technologies are determined by ordinary
@@ -63,6 +71,12 @@ restart the web application after running the importer to load refreshed data.
   re-centers the graph.
 - The UI binds to localhost and edits the configured database. It is intended as
   a local design tool, not a multi-user or public-facing application.
+- Scenario-builder code is organized by responsibility: `web` handles HTTP
+  routes, `view` contains j2html rendering, `application` owns scenario use
+  cases and page data, and `graph` projects the model into graph elements.
+
+Apply the scenario-exclusion schema change through the usual Liquibase workflow
+before starting the updated application.
 
 ## Modeling conventions
 
@@ -138,8 +152,9 @@ multiple applications. Check the `java.version` in `pom.xml` rather than
 assuming the Minecraft mod-development Java version also applies to these tools.
 
 **Database caution:** importing replaces resource/process/technology data and clears
-all scenario-resource links in the configured database, then reassigns only
-`vanilla_tfc`. Verify the connection target before running it.
+all scenario starting-resource links and progression exclusions in the configured
+database, then reassigns only `vanilla_tfc`. Verify the connection target before
+running it.
 
 The Java evaluator compares resource IDs and honors the AND-between-groups,
 OR-within-a-group semantics for both process inputs and technology requirements.

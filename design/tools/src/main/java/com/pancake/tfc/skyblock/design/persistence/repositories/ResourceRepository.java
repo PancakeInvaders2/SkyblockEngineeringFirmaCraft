@@ -21,9 +21,33 @@ public interface ResourceRepository
                   where sr.scenario.id = :scenarioId
                     and sr.resource.id = r.id
               )
+              and not exists (
+                  select sre
+                  from ScenarioResourceExclusion sre
+                  where sre.scenario.id = :scenarioId
+                    and sre.resource.id = r.id
+              )
             order by r.id
             """)
     List<Resource> findAvailableForScenario(
+            @Param("scenarioId") String scenarioId,
+            @Param("query") String query,
+            Pageable pageable
+    );
+
+    @Query("""
+            select r
+            from Resource r
+            where lower(r.id) like lower(concat('%', :query, '%'))
+              and not exists (
+                  select sre
+                  from ScenarioResourceExclusion sre
+                  where sre.scenario.id = :scenarioId
+                    and sre.resource.id = r.id
+              )
+            order by r.id
+            """)
+    List<Resource> findNotExcludedForScenario(
             @Param("scenarioId") String scenarioId,
             @Param("query") String query,
             Pageable pageable
