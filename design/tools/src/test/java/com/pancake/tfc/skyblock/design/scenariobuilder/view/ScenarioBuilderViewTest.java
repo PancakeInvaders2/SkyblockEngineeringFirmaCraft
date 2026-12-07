@@ -42,4 +42,35 @@ class ScenarioBuilderViewTest {
         assertTrue(html.contains("create:stone"));
         assertTrue(html.contains("name=\"q\""));
     }
+
+    @Test
+    void usesFormAndQueryParametersForResourceIdsContainingSlashes() {
+        ScenarioSnapshot snapshot = new ScenarioSnapshot(
+                "test",
+                "Test scenario",
+                1,
+                List.of(new ScenarioSnapshot.StartingResource(
+                        "minecraft:entities/creeper",
+                        true
+                )),
+                0,
+                0,
+                0,
+                List.of(),
+                List.of(),
+                1,
+                List.of("create:some/item"),
+                List.of(),
+                new ScenarioGraph(null, 0, 0, List.of())
+        );
+        ScenarioBuilderView view = new ScenarioBuilderView(new ObjectMapper());
+
+        String html = view.scenarioPanel(snapshot).render();
+
+        assertTrue(html.contains("hx-post=\"/scenarios/test/resources/infinite\""));
+        assertTrue(html.contains("name=\"resourceId\" value=\"minecraft:entities/creeper\""));
+        assertTrue(html.contains("hx-delete=\"/scenarios/test/resources?resourceId=minecraft%3Aentities%2Fcreeper\""));
+        assertTrue(html.contains("hx-delete=\"/scenarios/test/exclusions?resourceId=create%3Asome%2Fitem\""));
+        assertTrue(html.contains("Reset focus"));
+    }
 }

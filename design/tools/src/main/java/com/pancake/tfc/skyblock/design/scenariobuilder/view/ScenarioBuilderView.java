@@ -9,6 +9,8 @@ import tools.jackson.core.JacksonException;
 import tools.jackson.databind.ObjectMapper;
 import org.springframework.stereotype.Component;
 
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
 import java.util.List;
 
 import static j2html.TagCreator.*;
@@ -202,7 +204,8 @@ public class ScenarioBuilderView {
                                 .with(p("Green nodes are reachable or available; gray nodes are blocked. "
                                         + "Blue outlines mark resources infinitely reachable from infinite starts. "
                                                 + "Input and requirement groups allow alternatives within a group, but all groups are required. "
-                                                + "Click a resource to re-center; the graph limits context to 40 adjacent processes."))
+                                                + "Click a resource to re-center; Reset focus returns to the scenario's default resource. "
+                                                + "The graph limits context to 40 adjacent processes."))
                                 .with(graphCanvas(snapshot))))
                 .with(resourceLists(snapshot));
     }
@@ -298,9 +301,12 @@ public class ScenarioBuilderView {
                 resources,
                 resourceId -> li().withClass("excluded-resource")
                         .with(span(resourceId))
-                        .with(button("Include")
-                                .attr("hx-delete", "/scenarios/" + scenarioId
-                                        + "/exclusions/" + resourceId)
+                        .with(button("Include").withType("button")
+                                .attr("hx-delete", resourceActionUrl(
+                                        scenarioId,
+                                        "exclusions",
+                                        resourceId
+                                ))
                                 .attr("hx-target", "#scenario-panel")
                                 .attr("hx-swap", "outerHTML"))
         ));
@@ -317,35 +323,44 @@ public class ScenarioBuilderView {
                 resources,
                 resource -> li().withClass("starting-resource")
                         .with(span(resource.resourceId()))
-                        .with(label().withClass("infinite-control").with(
-                                infiniteCheckbox(scenarioId, resource),
-                                text(" Infinite")
-                        ))
-                        .with(button("Remove")
+                        .with(form().withClass("infinite-control")
+                                .attr("hx-post", "/scenarios/" + scenarioId
+                                        + "/resources/infinite")
+                                .attr("hx-trigger", "change")
+                                .attr("hx-target", "#scenario-panel")
+                                .attr("hx-swap", "outerHTML")
+                                .with(input().withType("hidden")
+                                        .withName("resourceId")
+                                        .withValue(resource.resourceId()))
+                                .with(label().with(
+                                        infiniteCheckbox(resource),
+                                        text(" Infinite")
+                                )))
+                        .with(button("Remove").withType("button")
                                 .withClass("remove-button")
-                                .attr("hx-delete", "/scenarios/" + scenarioId
-                                        + "/resources/" + resource.resourceId())
+                                .attr("hx-delete", resourceActionUrl(
+                                        scenarioId,
+                                        "resources",
+                                        resource.resourceId()
+                                ))
                                 .attr("hx-target", "#scenario-panel")
                                 .attr("hx-swap", "outerHTML"))
         ));
     }
 
-    private DomContent infiniteCheckbox(
-            String scenarioId,
-            StartingResource resource
-    ) {
+    private DomContent infiniteCheckbox(StartingResource resource) {
         var checkbox = input().withType("checkbox")
                 .withName("infinite")
-                .withValue("true")
-                .attr("hx-post", "/scenarios/" + scenarioId
-                        + "/resources/" + resource.resourceId() + "/infinite")
-                .attr("hx-trigger", "change")
-                .attr("hx-target", "#scenario-panel")
-                .attr("hx-swap", "outerHTML");
+                .withValue("true");
         if (resource.infinite()) {
             checkbox.attr("checked", "checked");
         }
         return checkbox;
+    }
+
+    private String resourceActionUrl(String scenarioId, String action, String resourceId) {
+        return "/scenarios/" + scenarioId + "/" + action + "?resourceId="
+                + URLEncoder.encode(resourceId, StandardCharsets.UTF_8);
     }
 
     private DomContent graphCanvas(ScenarioSnapshot snapshot) {
@@ -372,6 +387,11 @@ public class ScenarioBuilderView {
                                 + (snapshot.graph().focusResourceId() == null
                                 ? "none"
                                 : snapshot.graph().focusResourceId())))
+                .with(button("Reset focus").withType("button")
+                        .withClass("reset-focus")
+                        .attr("hx-get", "/scenarios/" + snapshot.id() + "/graph")
+                        .attr("hx-target", "#scenario-graph-container")
+                        .attr("hx-swap", "outerHTML"))
                 .with(script().attr("type", "application/json")
                         .with(rawHtml(graphJson)));
     }

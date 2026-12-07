@@ -68,7 +68,8 @@ restart the web application after running the importer to load refreshed data.
   adjacent-process count; resource search returns at most 40 matches, and the
   starting-resource and reachable/unreachable lists show at most 100 entries
   each. These limits keep page responses manageable. Clicking a resource
-  re-centers the graph.
+  re-centers the graph; **Reset focus** returns to the scenario's default
+  resource.
 - The UI binds to localhost and edits the configured database. It is intended as
   a local design tool, not a multi-user or public-facing application.
 - Scenario-builder code is organized by responsibility: `web` handles HTTP

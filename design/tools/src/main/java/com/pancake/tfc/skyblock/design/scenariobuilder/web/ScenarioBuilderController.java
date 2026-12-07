@@ -110,9 +110,10 @@ public class ScenarioBuilderController {
     @ResponseBody
     public String graph(
             @PathVariable String scenarioId,
-            @RequestParam String focusId
+            @RequestParam(required = false) String focusId
     ) {
-        return view.graph(service.snapshot(scenarioId, focusId));
+        String requestedFocus = focusId == null || focusId.isBlank() ? null : focusId;
+        return view.graph(service.snapshot(scenarioId, requestedFocus));
     }
 
     @PostMapping(value = "/scenarios/{scenarioId}/resources", produces = MediaType.TEXT_HTML_VALUE)
@@ -127,13 +128,13 @@ public class ScenarioBuilderController {
     }
 
     @PostMapping(
-            value = "/scenarios/{scenarioId}/resources/{resourceId}/infinite",
+            value = "/scenarios/{scenarioId}/resources/infinite",
             produces = MediaType.TEXT_HTML_VALUE
     )
     @ResponseBody
     public String setInfinite(
             @PathVariable String scenarioId,
-            @PathVariable String resourceId,
+            @RequestParam String resourceId,
             @RequestParam(defaultValue = "false") boolean infinite
     ) {
         service.setInfinite(scenarioId, resourceId, infinite);
@@ -141,13 +142,13 @@ public class ScenarioBuilderController {
     }
 
     @DeleteMapping(
-            value = "/scenarios/{scenarioId}/resources/{resourceId}",
+            value = "/scenarios/{scenarioId}/resources",
             produces = MediaType.TEXT_HTML_VALUE
     )
     @ResponseBody
     public String removeResource(
             @PathVariable String scenarioId,
-            @PathVariable String resourceId
+            @RequestParam String resourceId
     ) {
         service.removeStartingResource(scenarioId, resourceId);
         return scenarioPanel(scenarioId);
@@ -169,13 +170,13 @@ public class ScenarioBuilderController {
     }
 
     @DeleteMapping(
-            value = "/scenarios/{scenarioId}/exclusions/{resourceId}",
+            value = "/scenarios/{scenarioId}/exclusions",
             produces = MediaType.TEXT_HTML_VALUE
     )
     @ResponseBody
     public String includeResource(
             @PathVariable String scenarioId,
-            @PathVariable String resourceId
+            @RequestParam String resourceId
     ) {
         service.includeResource(scenarioId, resourceId);
         return scenarioPanel(scenarioId);
