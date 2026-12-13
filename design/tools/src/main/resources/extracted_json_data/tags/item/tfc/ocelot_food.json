@@ -1,12 +1,4 @@
 [
-	"tfc:food/cod",
-	"minecraft:tropical_fish",
-	"minecraft:cod",
-	"tfc:food/spotted_gudgeon",
-	"tfc:food/pacu",
-	"tfc:food/shellfish",
-	"tfc:food/smallmouth_bass",
-	"tfc:food/muksun",
 	"tfc:food/burbot",
 	"minecraft:pufferfish",
 	"tfc:food/lake_trout",
@@ -22,5 +14,13 @@
 	"tfc:food/rainbow_trout",
 	"tfc:food/salmon",
 	"tfc:food/arctic_char",
-	"tfc:food/largemouth_bass"
+	"tfc:food/largemouth_bass",
+	"tfc:food/cod",
+	"minecraft:tropical_fish",
+	"minecraft:cod",
+	"tfc:food/spotted_gudgeon",
+	"tfc:food/pacu",
+	"tfc:food/shellfish",
+	"tfc:food/smallmouth_bass",
+	"tfc:food/muksun"
 ]

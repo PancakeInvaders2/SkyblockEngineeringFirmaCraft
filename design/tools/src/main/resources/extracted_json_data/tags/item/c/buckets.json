@@ -1,4 +1,11 @@
 [
+	"create:chocolate_bucket",
+	"minecraft:salmon_bucket",
+	"tfc:metal/bucket/blue_steel",
+	"create:honey_bucket",
+	"minecraft:powder_snow_bucket",
+	"minecraft:cod_bucket",
+	"minecraft:tropical_fish_bucket",
 	"minecraft:axolotl_bucket",
 	"minecraft:lava_bucket",
 	"tfc:wooden_bucket",
@@ -7,12 +14,5 @@
 	"minecraft:water_bucket",
 	"minecraft:tadpole_bucket",
 	"minecraft:milk_bucket",
-	"minecraft:bucket",
-	"create:chocolate_bucket",
-	"minecraft:salmon_bucket",
-	"tfc:metal/bucket/blue_steel",
-	"create:honey_bucket",
-	"minecraft:powder_snow_bucket",
-	"minecraft:cod_bucket",
-	"minecraft:tropical_fish_bucket"
+	"minecraft:bucket"
 ]

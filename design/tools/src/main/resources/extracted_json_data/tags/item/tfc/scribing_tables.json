@@ -1,4 +1,12 @@
 [
+	"tfc:wood/scribing_table/blackwood",
+	"tfc:wood/scribing_table/palm",
+	"tfc:wood/scribing_table/oak",
+	"tfc:wood/scribing_table/spruce",
+	"tfc:wood/scribing_table/birch",
+	"tfc:wood/scribing_table/rosewood",
+	"tfc:wood/scribing_table/mangrove",
+	"tfc:wood/scribing_table/sequoia",
 	"tfc:wood/scribing_table/white_cedar",
 	"tfc:wood/scribing_table/kapok",
 	"tfc:wood/scribing_table/chestnut",
@@ -10,13 +18,5 @@
 	"tfc:wood/scribing_table/sycamore",
 	"tfc:wood/scribing_table/douglas_fir",
 	"tfc:wood/scribing_table/aspen",
-	"tfc:wood/scribing_table/hickory",
-	"tfc:wood/scribing_table/blackwood",
-	"tfc:wood/scribing_table/palm",
-	"tfc:wood/scribing_table/oak",
-	"tfc:wood/scribing_table/spruce",
-	"tfc:wood/scribing_table/birch",
-	"tfc:wood/scribing_table/rosewood",
-	"tfc:wood/scribing_table/mangrove",
-	"tfc:wood/scribing_table/sequoia"
+	"tfc:wood/scribing_table/hickory"
 ]

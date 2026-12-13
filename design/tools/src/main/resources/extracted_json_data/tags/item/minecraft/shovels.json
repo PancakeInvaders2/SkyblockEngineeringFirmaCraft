@@ -1,14 +1,4 @@
 [
-	"tfc:stone/shovel/metamorphic",
-	"tfc:metal/shovel/steel",
-	"tfc:stone/shovel/sedimentary",
-	"tfc:stone/shovel/igneous_extrusive",
-	"tfc:metal/shovel/black_steel",
-	"minecraft:wooden_shovel",
-	"tfc:metal/shovel/bismuth_bronze",
-	"minecraft:diamond_shovel",
-	"tfc:obsidian_shovel",
-	"immersiveengineering:shovel_steel",
 	"minecraft:iron_shovel",
 	"tfc:metal/shovel/wrought_iron",
 	"tfc:metal/shovel/bronze",
@@ -21,5 +11,15 @@
 	"tfc:metal/shovel/copper",
 	"tfc:metal/shovel/red_steel",
 	"tfc:stone/shovel/igneous_intrusive",
-	"tfc:metal/shovel/black_bronze"
+	"tfc:metal/shovel/black_bronze",
+	"tfc:stone/shovel/metamorphic",
+	"tfc:metal/shovel/steel",
+	"tfc:stone/shovel/sedimentary",
+	"tfc:stone/shovel/igneous_extrusive",
+	"tfc:metal/shovel/black_steel",
+	"minecraft:wooden_shovel",
+	"tfc:metal/shovel/bismuth_bronze",
+	"minecraft:diamond_shovel",
+	"tfc:obsidian_shovel",
+	"immersiveengineering:shovel_steel"
 ]

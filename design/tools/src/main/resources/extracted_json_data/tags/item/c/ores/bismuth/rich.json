@@ -1,9 +1,4 @@
 [
-	"tfc:ore/rich_bismuthinite/diorite",
-	"tfc:ore/rich_bismuthinite/gneiss",
-	"tfc:ore/rich_bismuthinite/schist",
-	"tfc:ore/rich_bismuthinite/chert",
-	"tfc:ore/rich_bismuthinite/dacite",
 	"tfc:ore/rich_bismuthinite/rhyolite",
 	"tfc:ore/rich_bismuthinite/limestone",
 	"tfc:ore/rich_bismuthinite/conglomerate",
@@ -19,5 +14,10 @@
 	"tfc:ore/rich_bismuthinite/tuff",
 	"tfc:ore/rich_bismuthinite/claystone",
 	"tfc:ore/rich_bismuthinite/granite",
-	"tfc:ore/rich_bismuthinite/quartzite"
+	"tfc:ore/rich_bismuthinite/quartzite",
+	"tfc:ore/rich_bismuthinite/diorite",
+	"tfc:ore/rich_bismuthinite/gneiss",
+	"tfc:ore/rich_bismuthinite/schist",
+	"tfc:ore/rich_bismuthinite/chert",
+	"tfc:ore/rich_bismuthinite/dacite"
 ]

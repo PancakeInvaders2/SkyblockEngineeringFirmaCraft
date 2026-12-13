@@ -1,10 +1,10 @@
 [
+	"firmalife:metal/sheet/chromium",
+	"firmalife:metal/ingot/chromium",
+	"firmalife:metal/double_ingot/chromium",
 	"firmalife:metal/rod/chromium",
 	"firmalife:metal/block/chromium",
 	"firmalife:metal/block/chromium_stairs",
 	"firmalife:metal/block/chromium_slab",
-	"firmalife:metal/double_sheet/chromium",
-	"firmalife:metal/sheet/chromium",
-	"firmalife:metal/ingot/chromium",
-	"firmalife:metal/double_ingot/chromium"
+	"firmalife:metal/double_sheet/chromium"
 ]

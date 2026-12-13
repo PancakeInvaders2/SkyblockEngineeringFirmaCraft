@@ -1,10 +1,4 @@
 [
-	"create:cut_dripstone_brick_wall",
-	"create:small_dripstone_brick_stairs",
-	"create:polished_cut_dripstone_stairs",
-	"create:polished_cut_dripstone_wall",
-	"create:small_dripstone_brick_wall",
-	"create:cut_dripstone",
 	"create:polished_cut_dripstone",
 	"create:cut_dripstone_wall",
 	"create:small_dripstone_bricks",
@@ -13,5 +7,11 @@
 	"minecraft:dripstone_block",
 	"create:layered_dripstone",
 	"create:cut_dripstone_brick_stairs",
-	"create:dripstone_pillar"
+	"create:dripstone_pillar",
+	"create:cut_dripstone_brick_wall",
+	"create:small_dripstone_brick_stairs",
+	"create:polished_cut_dripstone_stairs",
+	"create:polished_cut_dripstone_wall",
+	"create:small_dripstone_brick_wall",
+	"create:cut_dripstone"
 ]

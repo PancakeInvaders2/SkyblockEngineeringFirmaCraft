@@ -1,14 +1,4 @@
 [
-	"tfc:rock/gravel/limestone",
-	"tfc:rock/gravel/conglomerate",
-	"tfc:rock/gravel/granite",
-	"tfc:rock/gravel/gabbro",
-	"tfc:rock/gravel/rhyolite",
-	"tfc:rock/gravel/claystone",
-	"tfc:rock/gravel/phyllite",
-	"tfc:rock/gravel/basalt",
-	"tfc:rock/gravel/andesite",
-	"tfc:rock/gravel/quartzite",
 	"tfc:rock/gravel/gneiss",
 	"minecraft:gravel",
 	"tfc:rock/gravel/chert",
@@ -21,5 +11,15 @@
 	"tfc:rock/gravel/diorite",
 	"immersiveengineering:slag_gravel",
 	"tfc:rock/gravel/tuff",
-	"tfc:rock/gravel/marble"
+	"tfc:rock/gravel/marble",
+	"tfc:rock/gravel/limestone",
+	"tfc:rock/gravel/conglomerate",
+	"tfc:rock/gravel/granite",
+	"tfc:rock/gravel/gabbro",
+	"tfc:rock/gravel/rhyolite",
+	"tfc:rock/gravel/claystone",
+	"tfc:rock/gravel/phyllite",
+	"tfc:rock/gravel/basalt",
+	"tfc:rock/gravel/andesite",
+	"tfc:rock/gravel/quartzite"
 ]

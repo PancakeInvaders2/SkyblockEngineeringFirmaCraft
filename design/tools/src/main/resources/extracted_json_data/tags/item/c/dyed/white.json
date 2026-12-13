@@ -1,4 +1,7 @@
 [
+	"minecraft:white_shulker_box",
+	"minecraft:white_concrete",
+	"minecraft:white_terracotta",
 	"minecraft:white_candle",
 	"minecraft:white_banner",
 	"minecraft:white_wool",
@@ -7,8 +10,5 @@
 	"minecraft:white_stained_glass",
 	"minecraft:white_stained_glass_pane",
 	"minecraft:white_glazed_terracotta",
-	"minecraft:white_carpet",
-	"minecraft:white_shulker_box",
-	"minecraft:white_concrete",
-	"minecraft:white_terracotta"
+	"minecraft:white_carpet"
 ]

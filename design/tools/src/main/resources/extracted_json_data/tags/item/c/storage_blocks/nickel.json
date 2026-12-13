@@ -1,5 +1,5 @@
 [
+	"oritech:nickel_block",
 	"immersiveengineering:storage_nickel",
-	"tfc:metal/block/nickel",
-	"oritech:nickel_block"
+	"tfc:metal/block/nickel"
 ]

@@ -1,15 +1,4 @@
 [
-	"tfc:wood/twig/rosewood",
-	"tfc:wood/twig/mangrove",
-	"tfc:wood/twig/acacia",
-	"tfc:wood/twig/white_cedar",
-	"tfc:wood/twig/aspen",
-	"tfc:wood/twig/willow",
-	"immersiveengineering:stick_treated",
-	"tfc:wood/twig/sequoia",
-	"tfc:wood/twig/chestnut",
-	"tfc:wood/twig/sycamore",
-	"tfc:wood/twig/douglas_fir",
 	"tfc:wood/twig/ash",
 	"tfc:wood/twig/birch",
 	"tfc:wood/twig/pine",
@@ -20,5 +9,16 @@
 	"tfc:wood/twig/maple",
 	"tfc:wood/twig/oak",
 	"tfc:wood/twig/palm",
-	"minecraft:stick"
+	"minecraft:stick",
+	"tfc:wood/twig/rosewood",
+	"tfc:wood/twig/mangrove",
+	"tfc:wood/twig/acacia",
+	"tfc:wood/twig/white_cedar",
+	"tfc:wood/twig/aspen",
+	"tfc:wood/twig/willow",
+	"immersiveengineering:stick_treated",
+	"tfc:wood/twig/sequoia",
+	"tfc:wood/twig/chestnut",
+	"tfc:wood/twig/sycamore",
+	"tfc:wood/twig/douglas_fir"
 ]

@@ -1,8 +1,8 @@
 [
-	"firmalife:olivine_wine_bottle",
-	"firmalife:hematitic_wine_bottle",
-	"firmalife:empty_olivine_wine_bottle",
 	"firmalife:empty_hematitic_wine_bottle",
 	"firmalife:empty_volcanic_wine_bottle",
-	"firmalife:volcanic_wine_bottle"
+	"firmalife:volcanic_wine_bottle",
+	"firmalife:olivine_wine_bottle",
+	"firmalife:hematitic_wine_bottle",
+	"firmalife:empty_olivine_wine_bottle"
 ]

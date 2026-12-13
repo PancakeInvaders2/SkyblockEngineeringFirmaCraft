@@ -1,13 +1,4 @@
 [
-	"tfc:ore/sapphire/limestone",
-	"tfc:ore/sapphire/claystone",
-	"tfc:ore/sapphire/gneiss",
-	"tfc:ore/sapphire/chert",
-	"tfc:ore/sapphire/schist",
-	"tfc:ore/sapphire/rhyolite",
-	"tfc:ore/sapphire/dacite",
-	"tfc:ore/sapphire/quartzite",
-	"tfc:ore/sapphire/phyllite",
 	"tfc:ore/sapphire/chalk",
 	"tfc:ore/sapphire/slate",
 	"tfc:ore/sapphire/shale",
@@ -19,5 +10,14 @@
 	"tfc:ore/sapphire/marble",
 	"tfc:ore/sapphire/gabbro",
 	"tfc:ore/sapphire/basalt",
-	"tfc:ore/sapphire/conglomerate"
+	"tfc:ore/sapphire/conglomerate",
+	"tfc:ore/sapphire/limestone",
+	"tfc:ore/sapphire/claystone",
+	"tfc:ore/sapphire/gneiss",
+	"tfc:ore/sapphire/chert",
+	"tfc:ore/sapphire/schist",
+	"tfc:ore/sapphire/rhyolite",
+	"tfc:ore/sapphire/dacite",
+	"tfc:ore/sapphire/quartzite",
+	"tfc:ore/sapphire/phyllite"
 ]

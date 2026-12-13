@@ -1,9 +1,4 @@
 [
-	"tfcthings:crown/platinum_garnet",
-	"tfcthings:crown/platinum_agate",
-	"tfcthings:crown/platinum_topaz",
-	"tfcthings:crown/platinum_diamond",
-	"tfcthings:crown/platinum_opal",
 	"tfcthings:crown/platinum_empty",
 	"tfcthings:crown/platinum_jade",
 	"tfcthings:crown/platinum_emerald",
@@ -12,5 +7,10 @@
 	"tfcthings:crown/platinum_amethyst",
 	"tfcthings:crown/platinum_beryl",
 	"tfcthings:crown/platinum_tourmaline",
-	"tfcthings:crown/platinum_jasper"
+	"tfcthings:crown/platinum_jasper",
+	"tfcthings:crown/platinum_garnet",
+	"tfcthings:crown/platinum_agate",
+	"tfcthings:crown/platinum_topaz",
+	"tfcthings:crown/platinum_diamond",
+	"tfcthings:crown/platinum_opal"
 ]

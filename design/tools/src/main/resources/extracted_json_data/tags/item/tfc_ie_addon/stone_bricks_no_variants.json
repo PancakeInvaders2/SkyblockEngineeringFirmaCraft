@@ -1,14 +1,4 @@
 [
-	"tfc:rock/bricks/claystone",
-	"tfc:rock/bricks/dolomite",
-	"minecraft:stone_bricks",
-	"tfc:rock/bricks/marble",
-	"tfc:rock/bricks/gabbro",
-	"tfc:rock/bricks/quartzite",
-	"tfc:rock/bricks/basalt",
-	"tfc:rock/bricks/granite",
-	"tfc:rock/bricks/chert",
-	"tfc:rock/bricks/diorite",
 	"tfc:rock/bricks/conglomerate",
 	"tfc:rock/bricks/chalk",
 	"tfc:rock/bricks/slate",
@@ -20,5 +10,15 @@
 	"tfc:rock/bricks/dacite",
 	"tfc:rock/bricks/limestone",
 	"tfc:rock/bricks/andesite",
-	"tfc:rock/bricks/tuff"
+	"tfc:rock/bricks/tuff",
+	"tfc:rock/bricks/claystone",
+	"tfc:rock/bricks/dolomite",
+	"minecraft:stone_bricks",
+	"tfc:rock/bricks/marble",
+	"tfc:rock/bricks/gabbro",
+	"tfc:rock/bricks/quartzite",
+	"tfc:rock/bricks/basalt",
+	"tfc:rock/bricks/granite",
+	"tfc:rock/bricks/chert",
+	"tfc:rock/bricks/diorite"
 ]

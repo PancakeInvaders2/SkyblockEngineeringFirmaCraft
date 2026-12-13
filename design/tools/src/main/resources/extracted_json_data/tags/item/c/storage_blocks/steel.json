@@ -1,5 +1,5 @@
 [
+	"immersiveengineering:storage_steel",
 	"oritech:steel_block",
-	"tfc:metal/block/steel",
-	"immersiveengineering:storage_steel"
+	"tfc:metal/block/steel"
 ]

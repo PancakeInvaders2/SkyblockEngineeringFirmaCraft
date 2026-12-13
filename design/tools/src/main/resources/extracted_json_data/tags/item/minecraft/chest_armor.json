@@ -1,14 +1,4 @@
 [
-	"tfc:metal/chestplate/bismuth_bronze",
-	"create:copper_backtank",
-	"minecraft:diamond_chestplate",
-	"tfc:metal/chestplate/wrought_iron",
-	"create:netherite_backtank",
-	"immersiveengineering:armor_faraday_chestplate",
-	"minecraft:netherite_chestplate",
-	"oritech:jetpack_elytra",
-	"tfc:metal/chestplate/steel",
-	"tfc:metal/chestplate/bronze",
 	"minecraft:iron_chestplate",
 	"tfc:metal/chestplate/black_steel",
 	"tfc:metal/chestplate/black_bronze",
@@ -23,5 +13,15 @@
 	"minecraft:chainmail_chestplate",
 	"minecraft:golden_chestplate",
 	"tfc:metal/chestplate/red_steel",
-	"oritech:exo_chestplate"
+	"oritech:exo_chestplate",
+	"tfc:metal/chestplate/bismuth_bronze",
+	"create:copper_backtank",
+	"minecraft:diamond_chestplate",
+	"tfc:metal/chestplate/wrought_iron",
+	"create:netherite_backtank",
+	"immersiveengineering:armor_faraday_chestplate",
+	"minecraft:netherite_chestplate",
+	"oritech:jetpack_elytra",
+	"tfc:metal/chestplate/steel",
+	"tfc:metal/chestplate/bronze"
 ]

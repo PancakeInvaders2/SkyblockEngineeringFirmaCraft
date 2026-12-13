@@ -1,12 +1,4 @@
 [
-	"minecraft:magenta_stained_glass",
-	"create:horizontal_framed_glass",
-	"minecraft:pink_stained_glass",
-	"minecraft:white_stained_glass",
-	"minecraft:tinted_glass",
-	"minecraft:yellow_stained_glass",
-	"minecraft:black_stained_glass",
-	"minecraft:brown_stained_glass",
 	"minecraft:orange_stained_glass",
 	"minecraft:glass",
 	"minecraft:purple_stained_glass",
@@ -20,5 +12,13 @@
 	"create:framed_glass",
 	"minecraft:red_stained_glass",
 	"minecraft:green_stained_glass",
-	"minecraft:lime_stained_glass"
+	"minecraft:lime_stained_glass",
+	"minecraft:magenta_stained_glass",
+	"create:horizontal_framed_glass",
+	"minecraft:pink_stained_glass",
+	"minecraft:white_stained_glass",
+	"minecraft:tinted_glass",
+	"minecraft:yellow_stained_glass",
+	"minecraft:black_stained_glass",
+	"minecraft:brown_stained_glass"
 ]

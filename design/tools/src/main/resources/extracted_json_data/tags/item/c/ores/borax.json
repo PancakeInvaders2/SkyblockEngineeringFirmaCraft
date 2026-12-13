@@ -1,4 +1,12 @@
 [
+	"tfc:ore/borax/granite",
+	"tfc:ore/borax/claystone",
+	"tfc:ore/borax/quartzite",
+	"tfc:ore/borax/dolomite",
+	"tfc:ore/borax/gneiss",
+	"tfc:ore/borax/conglomerate",
+	"tfc:ore/borax/schist",
+	"tfc:ore/borax/dacite",
 	"tfc:ore/borax/rhyolite",
 	"tfc:ore/borax/chert",
 	"tfc:ore/borax/phyllite",
@@ -11,13 +19,5 @@
 	"tfc:ore/borax/shale",
 	"tfc:ore/borax/diorite",
 	"tfc:ore/borax/limestone",
-	"tfc:ore/borax/basalt",
-	"tfc:ore/borax/granite",
-	"tfc:ore/borax/claystone",
-	"tfc:ore/borax/quartzite",
-	"tfc:ore/borax/dolomite",
-	"tfc:ore/borax/gneiss",
-	"tfc:ore/borax/conglomerate",
-	"tfc:ore/borax/schist",
-	"tfc:ore/borax/dacite"
+	"tfc:ore/borax/basalt"
 ]

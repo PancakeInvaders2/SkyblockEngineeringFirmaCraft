@@ -1,12 +1,4 @@
 [
-	"tfc:wood/clutch/willow",
-	"tfc:wood/clutch/aspen",
-	"tfc:wood/clutch/white_cedar",
-	"tfc:wood/clutch/rosewood",
-	"tfc:wood/clutch/mangrove",
-	"tfc:wood/clutch/ash",
-	"tfc:wood/clutch/palm",
-	"tfc:wood/clutch/chestnut",
 	"tfc:wood/clutch/douglas_fir",
 	"tfc:wood/clutch/sycamore",
 	"tfc:wood/clutch/oak",
@@ -18,5 +10,13 @@
 	"tfc:wood/clutch/blackwood",
 	"tfc:wood/clutch/sequoia",
 	"tfc:wood/clutch/acacia",
-	"tfc:wood/clutch/pine"
+	"tfc:wood/clutch/pine",
+	"tfc:wood/clutch/willow",
+	"tfc:wood/clutch/aspen",
+	"tfc:wood/clutch/white_cedar",
+	"tfc:wood/clutch/rosewood",
+	"tfc:wood/clutch/mangrove",
+	"tfc:wood/clutch/ash",
+	"tfc:wood/clutch/palm",
+	"tfc:wood/clutch/chestnut"
 ]

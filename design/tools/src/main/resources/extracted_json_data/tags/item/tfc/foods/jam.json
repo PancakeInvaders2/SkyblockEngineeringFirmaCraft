@@ -1,4 +1,15 @@
 [
+	"firmalife:food/pineapple_jam",
+	"tfc:green_apple_jam",
+	"firmalife:food/red_grapes_jam",
+	"tfc:lemon_jam",
+	"tfc:cherry_jam",
+	"firmalife:food/fig_jam",
+	"tfc:blackberry_jam",
+	"firmalife:food/white_grapes_jam",
+	"tfc:elderberry_jam",
+	"tfc:banana_jam",
+	"tfc:melon_slice_jam",
 	"tfc:snowberry_jam",
 	"tfc:cloudberry_jam",
 	"tfc:orange_jam",
@@ -12,16 +23,5 @@
 	"tfc:blueberry_jam",
 	"tfc:gooseberry_jam",
 	"tfc:bunchberry_jam",
-	"tfc:plum_jam",
-	"firmalife:food/pineapple_jam",
-	"tfc:green_apple_jam",
-	"firmalife:food/red_grapes_jam",
-	"tfc:lemon_jam",
-	"tfc:cherry_jam",
-	"firmalife:food/fig_jam",
-	"tfc:blackberry_jam",
-	"firmalife:food/white_grapes_jam",
-	"tfc:elderberry_jam",
-	"tfc:banana_jam",
-	"tfc:melon_slice_jam"
+	"tfc:plum_jam"
 ]

@@ -1,13 +1,4 @@
 [
-	"tfc:ore/cryolite/granite",
-	"tfc:ore/cryolite/chalk",
-	"tfc:ore/cryolite/slate",
-	"tfc:ore/cryolite/shale",
-	"tfc:ore/cryolite/gneiss",
-	"tfc:ore/cryolite/phyllite",
-	"tfc:ore/cryolite/schist",
-	"tfc:ore/cryolite/limestone",
-	"tfc:ore/cryolite/andesite",
 	"tfc:ore/cryolite/rhyolite",
 	"tfc:ore/cryolite/dacite",
 	"tfc:ore/cryolite/claystone",
@@ -19,5 +10,14 @@
 	"tfc:ore/cryolite/gabbro",
 	"tfc:ore/cryolite/diorite",
 	"tfc:ore/cryolite/chert",
-	"tfc:ore/cryolite/basalt"
+	"tfc:ore/cryolite/basalt",
+	"tfc:ore/cryolite/granite",
+	"tfc:ore/cryolite/chalk",
+	"tfc:ore/cryolite/slate",
+	"tfc:ore/cryolite/shale",
+	"tfc:ore/cryolite/gneiss",
+	"tfc:ore/cryolite/phyllite",
+	"tfc:ore/cryolite/schist",
+	"tfc:ore/cryolite/limestone",
+	"tfc:ore/cryolite/andesite"
 ]

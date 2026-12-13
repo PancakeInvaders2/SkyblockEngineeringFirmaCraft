@@ -1,13 +1,4 @@
 [
-	"tfc_ie_addon:ore/rich_uraninite/chert",
-	"tfc_ie_addon:ore/rich_uraninite/gneiss",
-	"tfc_ie_addon:ore/rich_uraninite/schist",
-	"tfc_ie_addon:ore/rich_uraninite/chalk",
-	"tfc_ie_addon:ore/rich_uraninite/conglomerate",
-	"tfc_ie_addon:ore/rich_uraninite/slate",
-	"tfc_ie_addon:ore/rich_uraninite/shale",
-	"tfc_ie_addon:ore/rich_uraninite/dacite",
-	"tfc_ie_addon:ore/rich_uraninite/diorite",
 	"tfc_ie_addon:ore/rich_uraninite/granite",
 	"tfc_ie_addon:ore/rich_uraninite/rhyolite",
 	"tfc_ie_addon:ore/rich_uraninite/marble",
@@ -19,5 +10,14 @@
 	"tfc_ie_addon:ore/rich_uraninite/limestone",
 	"tfc_ie_addon:ore/rich_uraninite/tuff",
 	"tfc_ie_addon:ore/rich_uraninite/claystone",
-	"tfc_ie_addon:ore/rich_uraninite/quartzite"
+	"tfc_ie_addon:ore/rich_uraninite/quartzite",
+	"tfc_ie_addon:ore/rich_uraninite/chert",
+	"tfc_ie_addon:ore/rich_uraninite/gneiss",
+	"tfc_ie_addon:ore/rich_uraninite/schist",
+	"tfc_ie_addon:ore/rich_uraninite/chalk",
+	"tfc_ie_addon:ore/rich_uraninite/conglomerate",
+	"tfc_ie_addon:ore/rich_uraninite/slate",
+	"tfc_ie_addon:ore/rich_uraninite/shale",
+	"tfc_ie_addon:ore/rich_uraninite/dacite",
+	"tfc_ie_addon:ore/rich_uraninite/diorite"
 ]

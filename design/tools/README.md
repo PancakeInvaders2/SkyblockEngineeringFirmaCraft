@@ -24,6 +24,40 @@ technologies, processes, and resources before saving the new data and assigning 
 `vanilla_tfc` scenario's starting resources. This clears scenario starting-resource
 links and progression exclusions for all scenarios before reassigning `vanilla_tfc`.
 
+### Keeping imported data aligned with KubeJS
+
+The importer reads the checked-in `extracted_json_data` snapshot; it does not
+execute KubeJS scripts. Runtime dumps are written to the test instance's
+`kubejs/debug` directory, which is intentionally excluded from Packwiz. The
+`zz_dump_loot_tables.js` and `zz_dump_recipes.js` scripts are named to run after
+the corresponding data-modifying scripts (KubeJS loads server scripts in
+alphabetical order), so their outputs reflect those changes. Keep any future
+loot-table or recipe modifications ordered before these dump scripts.
+
+After starting the test world or reloading server scripts, preview the generated
+data changes only after the KubeJS log reports completion for the loot tables,
+recipes, item tags, and fluid tags (`[LootDump] Finished writing
+post-modification loot tables`, `[RecipeDump] Wrote ...`, `[TagDump] Wrote ...`,
+and `[FluidTagDump] Wrote ...`):
+
+```bash
+python3 modpack/tools/sync-design-data.py
+```
+
+The command validates all JSON and reports additions, updates, and removals
+without changing files. To update the checked-in importer snapshot after
+reviewing the preview, run:
+
+```bash
+python3 modpack/tools/sync-design-data.py --apply
+```
+
+The sync mirrors the four generated trees: loot tables, recipes, item tags, and
+fluid tags. It does not import data into PostgreSQL. Running
+`DataImportApplication` afterward replaces imported graph data and clears all
+scenario starting-resource links and exclusions before reseeding `vanilla_tfc`;
+back up or plan to restore scenario configuration before importing.
+
 `ReachabilityTesterApplication` runs reachability from the command line.
 `ScenarioBuilderApplication` serves a local web UI for selecting existing
 scenarios, adding/removing their starting resources, and marking those resources

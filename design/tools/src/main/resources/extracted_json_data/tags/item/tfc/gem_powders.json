@@ -1,11 +1,11 @@
 [
+	"tfc:powder/pyrite",
+	"tfc:powder/opal",
+	"tfc:powder/lapis_lazuli",
 	"tfc:powder/sapphire",
 	"tfc:powder/diamond",
 	"tfc:powder/ruby",
 	"tfc:powder/amethyst",
 	"tfc:powder/topaz",
-	"tfc:powder/emerald",
-	"tfc:powder/pyrite",
-	"tfc:powder/opal",
-	"tfc:powder/lapis_lazuli"
+	"tfc:powder/emerald"
 ]

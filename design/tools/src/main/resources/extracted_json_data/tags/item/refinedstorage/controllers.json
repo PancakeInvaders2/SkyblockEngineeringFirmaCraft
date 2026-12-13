@@ -1,11 +1,4 @@
 [
-	"refinedstorage:orange_controller",
-	"refinedstorage:red_controller",
-	"refinedstorage:light_gray_controller",
-	"refinedstorage:yellow_controller",
-	"refinedstorage:magenta_controller",
-	"refinedstorage:white_controller",
-	"refinedstorage:gray_controller",
 	"refinedstorage:cyan_controller",
 	"refinedstorage:purple_controller",
 	"refinedstorage:brown_controller",
@@ -14,5 +7,12 @@
 	"refinedstorage:blue_controller",
 	"refinedstorage:pink_controller",
 	"refinedstorage:controller",
-	"refinedstorage:black_controller"
+	"refinedstorage:black_controller",
+	"refinedstorage:orange_controller",
+	"refinedstorage:red_controller",
+	"refinedstorage:light_gray_controller",
+	"refinedstorage:yellow_controller",
+	"refinedstorage:magenta_controller",
+	"refinedstorage:white_controller",
+	"refinedstorage:gray_controller"
 ]

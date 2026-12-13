@@ -1,4 +1,12 @@
 [
+	"tfc_ie_addon:ore/rich_bauxite/andesite",
+	"tfc_ie_addon:ore/rich_bauxite/diorite",
+	"tfc_ie_addon:ore/rich_bauxite/dolomite",
+	"tfc_ie_addon:ore/rich_bauxite/gneiss",
+	"tfc_ie_addon:ore/rich_bauxite/limestone",
+	"tfc_ie_addon:ore/rich_bauxite/schist",
+	"tfc_ie_addon:ore/rich_bauxite/claystone",
+	"tfc_ie_addon:ore/rich_bauxite/dacite",
 	"tfc_ie_addon:ore/rich_bauxite/conglomerate",
 	"tfc_ie_addon:ore/rich_bauxite/marble",
 	"tfc_ie_addon:ore/rich_bauxite/quartzite",
@@ -11,13 +19,5 @@
 	"tfc_ie_addon:ore/rich_bauxite/chalk",
 	"tfc_ie_addon:ore/rich_bauxite/slate",
 	"tfc_ie_addon:ore/rich_bauxite/shale",
-	"tfc_ie_addon:ore/rich_bauxite/granite",
-	"tfc_ie_addon:ore/rich_bauxite/andesite",
-	"tfc_ie_addon:ore/rich_bauxite/diorite",
-	"tfc_ie_addon:ore/rich_bauxite/dolomite",
-	"tfc_ie_addon:ore/rich_bauxite/gneiss",
-	"tfc_ie_addon:ore/rich_bauxite/limestone",
-	"tfc_ie_addon:ore/rich_bauxite/schist",
-	"tfc_ie_addon:ore/rich_bauxite/claystone",
-	"tfc_ie_addon:ore/rich_bauxite/dacite"
+	"tfc_ie_addon:ore/rich_bauxite/granite"
 ]

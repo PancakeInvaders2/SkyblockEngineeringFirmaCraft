@@ -1,4 +1,13 @@
 [
+	"tfc:wood/barrel/sequoia",
+	"tfc:wood/barrel/blackwood",
+	"tfc:wood/barrel/aspen",
+	"tfc:wood/barrel/acacia",
+	"tfc:wood/barrel/oak",
+	"tfc:wood/barrel/willow",
+	"tfc:wood/barrel/douglas_fir",
+	"tfc:wood/barrel/rosewood",
+	"tfc:wood/barrel/mangrove",
 	"tfc:wood/barrel/hickory",
 	"tfc:wood/barrel/birch",
 	"tfc:wood/barrel/pine",
@@ -9,14 +18,5 @@
 	"tfc:wood/barrel/ash",
 	"tfc:wood/barrel/white_cedar",
 	"tfc:wood/barrel/sycamore",
-	"tfc:wood/barrel/palm",
-	"tfc:wood/barrel/sequoia",
-	"tfc:wood/barrel/blackwood",
-	"tfc:wood/barrel/aspen",
-	"tfc:wood/barrel/acacia",
-	"tfc:wood/barrel/oak",
-	"tfc:wood/barrel/willow",
-	"tfc:wood/barrel/douglas_fir",
-	"tfc:wood/barrel/rosewood",
-	"tfc:wood/barrel/mangrove"
+	"tfc:wood/barrel/palm"
 ]

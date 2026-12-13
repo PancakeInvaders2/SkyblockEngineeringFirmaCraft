@@ -1,14 +1,4 @@
 [
-	"create:cardboard_helmet",
-	"tfc:metal/helmet/blue_steel",
-	"minecraft:turtle_helmet",
-	"create:netherite_diving_helmet",
-	"minecraft:leather_helmet",
-	"minecraft:diamond_helmet",
-	"tfc:metal/helmet/steel",
-	"immersiveengineering:armor_steel_helmet",
-	"tfc:metal/helmet/black_steel",
-	"minecraft:iron_helmet",
 	"oritech:exo_helmet",
 	"tfc:metal/helmet/wrought_iron",
 	"tfc:metal/helmet/red_steel",
@@ -20,5 +10,15 @@
 	"tfc:metal/helmet/copper",
 	"tfc:metal/helmet/black_bronze",
 	"immersiveengineering:armor_faraday_helmet",
-	"tfc:metal/helmet/bismuth_bronze"
+	"tfc:metal/helmet/bismuth_bronze",
+	"create:cardboard_helmet",
+	"tfc:metal/helmet/blue_steel",
+	"minecraft:turtle_helmet",
+	"create:netherite_diving_helmet",
+	"minecraft:leather_helmet",
+	"minecraft:diamond_helmet",
+	"tfc:metal/helmet/steel",
+	"immersiveengineering:armor_steel_helmet",
+	"tfc:metal/helmet/black_steel",
+	"minecraft:iron_helmet"
 ]

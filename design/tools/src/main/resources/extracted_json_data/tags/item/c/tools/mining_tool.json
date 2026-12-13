@@ -1,4 +1,9 @@
 [
+	"minecraft:netherite_pickaxe",
+	"tfc:metal/pickaxe/steel",
+	"tfc:metal/pickaxe/blue_steel",
+	"minecraft:wooden_pickaxe",
+	"tfc:metal/pickaxe/bronze",
 	"tfc:metal/pickaxe/wrought_iron",
 	"tfc:metal/pickaxe/red_steel",
 	"tfc:metal/pickaxe/bismuth_bronze",
@@ -8,10 +13,5 @@
 	"minecraft:stone_pickaxe",
 	"minecraft:iron_pickaxe",
 	"tfc:metal/pickaxe/black_steel",
-	"minecraft:diamond_pickaxe",
-	"minecraft:netherite_pickaxe",
-	"tfc:metal/pickaxe/steel",
-	"tfc:metal/pickaxe/blue_steel",
-	"minecraft:wooden_pickaxe",
-	"tfc:metal/pickaxe/bronze"
+	"minecraft:diamond_pickaxe"
 ]

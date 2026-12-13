@@ -1,4 +1,11 @@
 [
+	"tfc:ore/poor_native_silver/marble",
+	"tfc:ore/poor_native_silver/gabbro",
+	"tfc:ore/poor_native_silver/phyllite",
+	"tfc:ore/poor_native_silver/basalt",
+	"tfc:ore/poor_native_silver/conglomerate",
+	"tfc:ore/poor_native_silver/chert",
+	"tfc:ore/poor_native_silver/andesite",
 	"tfc:ore/poor_native_silver/rhyolite",
 	"tfc:ore/poor_native_silver/granite",
 	"tfc:ore/poor_native_silver/chalk",
@@ -12,12 +19,5 @@
 	"tfc:ore/poor_native_silver/claystone",
 	"tfc:ore/poor_native_silver/dolomite",
 	"tfc:ore/poor_native_silver/quartzite",
-	"tfc:ore/poor_native_silver/dacite",
-	"tfc:ore/poor_native_silver/marble",
-	"tfc:ore/poor_native_silver/gabbro",
-	"tfc:ore/poor_native_silver/phyllite",
-	"tfc:ore/poor_native_silver/basalt",
-	"tfc:ore/poor_native_silver/conglomerate",
-	"tfc:ore/poor_native_silver/chert",
-	"tfc:ore/poor_native_silver/andesite"
+	"tfc:ore/poor_native_silver/dacite"
 ]

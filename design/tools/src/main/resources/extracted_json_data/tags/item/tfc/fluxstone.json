@@ -1,12 +1,4 @@
 [
-	"tfc:plant/barnacles",
-	"tfc:rock/mossy_loose/marble",
-	"tfc:groundcover/clam",
-	"tfc:rock/loose/dolomite",
-	"tfc:groundcover/mollusk",
-	"tfc:food/shellfish",
-	"tfc:groundcover/sea_urchin",
-	"tfc:rock/mossy_loose/dolomite",
 	"tfc:groundcover/mussel",
 	"minecraft:armadillo_scute",
 	"tfc:rock/loose/marble",
@@ -15,5 +7,13 @@
 	"minecraft:turtle_scute",
 	"tfc:rock/mossy_loose/chalk",
 	"tfc:rock/mossy_loose/limestone",
-	"tfc:rock/loose/chalk"
+	"tfc:rock/loose/chalk",
+	"tfc:plant/barnacles",
+	"tfc:rock/mossy_loose/marble",
+	"tfc:groundcover/clam",
+	"tfc:rock/loose/dolomite",
+	"tfc:groundcover/mollusk",
+	"tfc:food/shellfish",
+	"tfc:groundcover/sea_urchin",
+	"tfc:rock/mossy_loose/dolomite"
 ]

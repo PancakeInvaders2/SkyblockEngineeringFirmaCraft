@@ -1,12 +1,4 @@
 [
-	"tfc:ore/small_hematite",
-	"tfc_ie_addon:ore/small_bauxite",
-	"tfc:ore/small_malachite",
-	"tfc:ore/small_magnetite",
-	"tfc:ore/small_sphalerite",
-	"tfc:ore/small_garnierite",
-	"tfc:ore/small_native_gold",
-	"tfc:ore/small_native_copper",
 	"tfc:ore/small_native_silver",
 	"tfc_ie_addon:ore/small_galena",
 	"tfc_ie_addon:ore/small_uraninite",
@@ -14,5 +6,13 @@
 	"tfc:ore/small_limonite",
 	"firmalife:ore/small_chromite",
 	"tfc:ore/small_cassiterite",
-	"tfc:ore/small_tetrahedrite"
+	"tfc:ore/small_tetrahedrite",
+	"tfc:ore/small_hematite",
+	"tfc_ie_addon:ore/small_bauxite",
+	"tfc:ore/small_malachite",
+	"tfc:ore/small_magnetite",
+	"tfc:ore/small_sphalerite",
+	"tfc:ore/small_garnierite",
+	"tfc:ore/small_native_gold",
+	"tfc:ore/small_native_copper"
 ]

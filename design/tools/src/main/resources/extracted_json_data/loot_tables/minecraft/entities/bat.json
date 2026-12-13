@@ -1,4 +1,23 @@
 {
 	"lootType": "ENTITY",
-	"pools": []
+	"pools": [
+		{
+			"name": null,
+			"entries": [
+				{
+					"type": "minecraft:item",
+					"kind": "item",
+					"item": "tfc:small_raw_hide",
+					"weight": 1,
+					"quality": 0
+				},
+				{
+					"type": "minecraft:empty",
+					"kind": "other",
+					"weight": 4,
+					"quality": 0
+				}
+			]
+		}
+	]
 }

@@ -1,4 +1,9 @@
 [
+	"minecraft:stonecutter",
+	"minecraft:blast_furnace",
+	"minecraft:grindstone",
+	"minecraft:loom",
+	"minecraft:fletching_table",
 	"minecraft:smoker",
 	"minecraft:cartography_table",
 	"minecraft:cauldron",
@@ -6,10 +11,5 @@
 	"minecraft:brewing_stand",
 	"minecraft:smithing_table",
 	"minecraft:lectern",
-	"minecraft:composter",
-	"minecraft:stonecutter",
-	"minecraft:blast_furnace",
-	"minecraft:grindstone",
-	"minecraft:loom",
-	"minecraft:fletching_table"
+	"minecraft:composter"
 ]

@@ -1,9 +1,9 @@
 [
-	"firmalife:food/chevre",
-	"firmalife:food/blue_cheese",
 	"firmalife:food/cheddar",
 	"firmalife:food/rajya_metok",
 	"firmalife:food/gouda",
 	"firmalife:food/shosha",
-	"firmalife:food/feta"
+	"firmalife:food/feta",
+	"firmalife:food/chevre",
+	"firmalife:food/blue_cheese"
 ]

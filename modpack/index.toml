@@ -509,14 +509,6 @@ file = "kubejs/server_scripts/dump_fluid_tags.js"
 hash = "058de91ac79c10a35de33edbc848962425a1fcb11aafd2d9230c880f13418329"
 
 [[files]]
-file = "kubejs/server_scripts/dump_loot_tables.js"
-hash = "3e59d4fa53f210ad4a62e6184cdd7f0b37f6bf27a69ee88e38ece9d8adb6b8fc"
-
-[[files]]
-file = "kubejs/server_scripts/dump_recipes.js"
-hash = "e0af85221d87c81da53587d2d3cb725ebc3f4417c31d2d00e57fb2afae0c4f68"
-
-[[files]]
 file = "kubejs/server_scripts/dump_tags.js"
 hash = "62485fbf8a511883a5ca78b01d3e9cfc5291b4c6924dcc2d809f0c397a3917b3"
 
@@ -535,6 +527,14 @@ hash = "d0121a8c5b61f8823702fd719a03d57cb94f4e6d5eb681f2a28ce275313eeb12"
 [[files]]
 file = "kubejs/server_scripts/stone_generation.js"
 hash = "ff75f95997b582bbfd7d03e6c90b7ef976520fa31f8c864eb9a75eb79642f3a5"
+
+[[files]]
+file = "kubejs/server_scripts/zz_dump_loot_tables.js"
+hash = "89206e7208d7f8c7e673370868398fa30a6861d1a0db3196f52a91ea8ed4adef"
+
+[[files]]
+file = "kubejs/server_scripts/zz_dump_recipes.js"
+hash = "c908779bdbcee24b48193d3555704c1cd8f07a37ad138b2b12b0bd9a375760d1"
 
 [[files]]
 file = "kubejs/startup_scripts/fire_resistant.js"

@@ -1,11 +1,11 @@
 [
+	"minecraft:leather_chestplate",
+	"minecraft:leather_leggings",
+	"minecraft:leather_horse_armor",
+	"minecraft:leather_boots",
 	"minecraft:saddle",
 	"minecraft:leather",
 	"minecraft:rabbit_foot",
 	"minecraft:leather_helmet",
-	"minecraft:rabbit_hide",
-	"minecraft:leather_chestplate",
-	"minecraft:leather_leggings",
-	"minecraft:leather_horse_armor",
-	"minecraft:leather_boots"
+	"minecraft:rabbit_hide"
 ]

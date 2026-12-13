@@ -1,13 +1,4 @@
 [
-	"tfc:ore/pyrite/gabbro",
-	"tfc:ore/pyrite/basalt",
-	"tfc:ore/pyrite/chert",
-	"tfc:ore/pyrite/rhyolite",
-	"tfc:ore/pyrite/chalk",
-	"tfc:ore/pyrite/slate",
-	"tfc:ore/pyrite/shale",
-	"tfc:ore/pyrite/limestone",
-	"tfc:ore/pyrite/phyllite",
 	"tfc:ore/pyrite/gneiss",
 	"tfc:ore/pyrite/andesite",
 	"tfc:ore/pyrite/claystone",
@@ -19,5 +10,14 @@
 	"tfc:ore/pyrite/diorite",
 	"tfc:ore/pyrite/dacite",
 	"tfc:ore/pyrite/tuff",
-	"tfc:ore/pyrite/marble"
+	"tfc:ore/pyrite/marble",
+	"tfc:ore/pyrite/gabbro",
+	"tfc:ore/pyrite/basalt",
+	"tfc:ore/pyrite/chert",
+	"tfc:ore/pyrite/rhyolite",
+	"tfc:ore/pyrite/chalk",
+	"tfc:ore/pyrite/slate",
+	"tfc:ore/pyrite/shale",
+	"tfc:ore/pyrite/limestone",
+	"tfc:ore/pyrite/phyllite"
 ]

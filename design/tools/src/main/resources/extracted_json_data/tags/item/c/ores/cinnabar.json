@@ -1,13 +1,4 @@
 [
-	"tfc:ore/cinnabar/phyllite",
-	"tfc:ore/cinnabar/basalt",
-	"tfc:ore/cinnabar/quartzite",
-	"tfc:ore/cinnabar/andesite",
-	"tfc:ore/cinnabar/chalk",
-	"tfc:ore/cinnabar/slate",
-	"tfc:ore/cinnabar/shale",
-	"tfc:ore/cinnabar/conglomerate",
-	"tfc:ore/cinnabar/gneiss",
 	"tfc:ore/cinnabar/schist",
 	"tfc:ore/cinnabar/dolomite",
 	"tfc:ore/cinnabar/granite",
@@ -19,5 +10,14 @@
 	"tfc:ore/cinnabar/marble",
 	"tfc:ore/cinnabar/gabbro",
 	"tfc:ore/cinnabar/chert",
-	"tfc:ore/cinnabar/rhyolite"
+	"tfc:ore/cinnabar/rhyolite",
+	"tfc:ore/cinnabar/phyllite",
+	"tfc:ore/cinnabar/basalt",
+	"tfc:ore/cinnabar/quartzite",
+	"tfc:ore/cinnabar/andesite",
+	"tfc:ore/cinnabar/chalk",
+	"tfc:ore/cinnabar/slate",
+	"tfc:ore/cinnabar/shale",
+	"tfc:ore/cinnabar/conglomerate",
+	"tfc:ore/cinnabar/gneiss"
 ]

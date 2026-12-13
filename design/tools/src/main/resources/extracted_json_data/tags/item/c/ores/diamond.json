@@ -1,13 +1,4 @@
 [
-	"tfc:ore/diamond/tuff",
-	"tfc:ore/diamond/granite",
-	"tfc:ore/diamond/gneiss",
-	"tfc:ore/diamond/rhyolite",
-	"tfc:ore/diamond/diorite",
-	"tfc:ore/diamond/schist",
-	"tfc:ore/diamond/limestone",
-	"tfc:ore/diamond/phyllite",
-	"minecraft:deepslate_diamond_ore",
 	"tfc:ore/diamond/andesite",
 	"tfc:ore/diamond/dacite",
 	"tfc:ore/diamond/claystone",
@@ -21,5 +12,14 @@
 	"tfc:ore/diamond/chalk",
 	"tfc:ore/diamond/slate",
 	"tfc:ore/diamond/shale",
-	"minecraft:diamond_ore"
+	"minecraft:diamond_ore",
+	"tfc:ore/diamond/tuff",
+	"tfc:ore/diamond/granite",
+	"tfc:ore/diamond/gneiss",
+	"tfc:ore/diamond/rhyolite",
+	"tfc:ore/diamond/diorite",
+	"tfc:ore/diamond/schist",
+	"tfc:ore/diamond/limestone",
+	"tfc:ore/diamond/phyllite",
+	"minecraft:deepslate_diamond_ore"
 ]

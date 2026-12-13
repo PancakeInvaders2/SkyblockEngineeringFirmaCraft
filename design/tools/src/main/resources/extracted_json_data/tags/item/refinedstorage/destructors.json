@@ -1,8 +1,4 @@
 [
-	"refinedstorage:orange_destructor",
-	"refinedstorage:red_destructor",
-	"refinedstorage:yellow_destructor",
-	"refinedstorage:magenta_destructor",
 	"refinedstorage:cyan_destructor",
 	"refinedstorage:purple_destructor",
 	"refinedstorage:light_blue_destructor",
@@ -14,5 +10,9 @@
 	"refinedstorage:white_destructor",
 	"refinedstorage:pink_destructor",
 	"refinedstorage:destructor",
-	"refinedstorage:black_destructor"
+	"refinedstorage:black_destructor",
+	"refinedstorage:orange_destructor",
+	"refinedstorage:red_destructor",
+	"refinedstorage:yellow_destructor",
+	"refinedstorage:magenta_destructor"
 ]

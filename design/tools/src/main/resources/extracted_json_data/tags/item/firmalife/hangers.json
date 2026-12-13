@@ -1,13 +1,4 @@
 [
-	"firmalife:wood/hanger/acacia",
-	"firmalife:wood/hanger/willow",
-	"firmalife:wood/hanger/oak",
-	"firmalife:wood/hanger/palm",
-	"firmalife:wood/hanger/rosewood",
-	"firmalife:wood/hanger/mangrove",
-	"firmalife:wood/hanger/blackwood",
-	"firmalife:wood/hanger/birch",
-	"firmalife:wood/hanger/chestnut",
 	"firmalife:wood/hanger/kapok",
 	"firmalife:wood/hanger/white_cedar",
 	"firmalife:wood/hanger/sequoia",
@@ -18,5 +9,14 @@
 	"firmalife:wood/hanger/ash",
 	"firmalife:wood/hanger/aspen",
 	"firmalife:wood/hanger/douglas_fir",
-	"firmalife:wood/hanger/hickory"
+	"firmalife:wood/hanger/hickory",
+	"firmalife:wood/hanger/acacia",
+	"firmalife:wood/hanger/willow",
+	"firmalife:wood/hanger/oak",
+	"firmalife:wood/hanger/palm",
+	"firmalife:wood/hanger/rosewood",
+	"firmalife:wood/hanger/mangrove",
+	"firmalife:wood/hanger/blackwood",
+	"firmalife:wood/hanger/birch",
+	"firmalife:wood/hanger/chestnut"
 ]

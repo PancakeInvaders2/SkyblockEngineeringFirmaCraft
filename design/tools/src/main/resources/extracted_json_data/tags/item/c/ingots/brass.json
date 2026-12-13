@@ -1,4 +1,4 @@
 [
-	"create:brass_ingot",
-	"tfc:metal/ingot/brass"
+	"tfc:metal/ingot/brass",
+	"create:brass_ingot"
 ]

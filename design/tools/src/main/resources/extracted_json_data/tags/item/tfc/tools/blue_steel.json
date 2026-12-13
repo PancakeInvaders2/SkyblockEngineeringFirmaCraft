@@ -1,10 +1,4 @@
 [
-	"tfc:metal/chisel/blue_steel",
-	"tfc:metal/tuyere/blue_steel",
-	"tfcthings:rope_javelin/blue_steel",
-	"tfcthings:hook_javelin/blue_steel",
-	"tfc:metal/propick/blue_steel",
-	"tfc:metal/saw/blue_steel",
 	"tfc:metal/axe/blue_steel",
 	"tfc:metal/knife/blue_steel",
 	"tfc:metal/scythe/blue_steel",
@@ -17,5 +11,11 @@
 	"tfc:metal/shovel/blue_steel",
 	"tfc:metal/hammer/blue_steel",
 	"tfcthings:surveyors_hammer/blue_steel",
-	"tfc:metal/javelin/blue_steel"
+	"tfc:metal/javelin/blue_steel",
+	"tfc:metal/chisel/blue_steel",
+	"tfc:metal/tuyere/blue_steel",
+	"tfcthings:rope_javelin/blue_steel",
+	"tfcthings:hook_javelin/blue_steel",
+	"tfc:metal/propick/blue_steel",
+	"tfc:metal/saw/blue_steel"
 ]

@@ -1,4 +1,12 @@
 [
+	"minecraft:iron_door",
+	"minecraft:iron_chestplate",
+	"minecraft:iron_sword",
+	"minecraft:iron_shovel",
+	"minecraft:iron_horse_armor",
+	"minecraft:shears",
+	"minecraft:iron_hoe",
+	"minecraft:iron_boots",
 	"minecraft:iron_axe",
 	"minecraft:cauldron",
 	"minecraft:hopper",
@@ -8,13 +16,5 @@
 	"minecraft:iron_pickaxe",
 	"minecraft:iron_leggings",
 	"minecraft:bucket",
-	"minecraft:iron_helmet",
-	"minecraft:iron_door",
-	"minecraft:iron_chestplate",
-	"minecraft:iron_sword",
-	"minecraft:iron_shovel",
-	"minecraft:iron_horse_armor",
-	"minecraft:shears",
-	"minecraft:iron_hoe",
-	"minecraft:iron_boots"
+	"minecraft:iron_helmet"
 ]

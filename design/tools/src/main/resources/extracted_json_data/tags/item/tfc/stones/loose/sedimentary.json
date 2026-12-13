@@ -1,7 +1,4 @@
 [
-	"tfc:rock/loose/dolomite",
-	"tfc:rock/mossy_loose/dolomite",
-	"tfc:rock/mossy_loose/tuff",
 	"tfc:rock/loose/conglomerate",
 	"tfc:rock/loose/tuff",
 	"tfc:rock/mossy_loose/conglomerate",
@@ -14,5 +11,8 @@
 	"tfc:rock/mossy_loose/shale",
 	"tfc:rock/loose/chalk",
 	"tfc:rock/mossy_loose/claystone",
-	"tfc:rock/loose/shale"
+	"tfc:rock/loose/shale",
+	"tfc:rock/loose/dolomite",
+	"tfc:rock/mossy_loose/dolomite",
+	"tfc:rock/mossy_loose/tuff"
 ]

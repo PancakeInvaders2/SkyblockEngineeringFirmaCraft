@@ -1,4 +1,11 @@
 [
+	"tfc:alabaster/raw/orange",
+	"tfc:alabaster/raw/green",
+	"tfc:alabaster/raw/light_gray",
+	"tfc:alabaster/raw/yellow",
+	"tfc:alabaster/raw/red",
+	"tfc:alabaster/raw/black",
+	"tfc:alabaster/raw/cyan",
 	"tfc:alabaster/raw/blue",
 	"tfc:alabaster/raw/purple",
 	"tfc:alabaster/raw/brown",
@@ -7,12 +14,5 @@
 	"tfc:alabaster/raw/white",
 	"tfc:alabaster/raw/light_blue",
 	"tfc:alabaster/raw/gray",
-	"tfc:alabaster/raw/magenta",
-	"tfc:alabaster/raw/orange",
-	"tfc:alabaster/raw/green",
-	"tfc:alabaster/raw/light_gray",
-	"tfc:alabaster/raw/yellow",
-	"tfc:alabaster/raw/red",
-	"tfc:alabaster/raw/black",
-	"tfc:alabaster/raw/cyan"
+	"tfc:alabaster/raw/magenta"
 ]

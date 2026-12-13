@@ -1,11 +1,4 @@
 [
-	"tfc:alabaster/bricks/green",
-	"tfc:alabaster/bricks/orange",
-	"tfc:alabaster/bricks/yellow",
-	"tfc:alabaster/bricks/cyan",
-	"tfc:alabaster/bricks/light_blue",
-	"tfc:alabaster/bricks/blue",
-	"tfc:alabaster/bricks/black",
 	"tfc:alabaster/bricks/light_gray",
 	"tfc:alabaster/bricks/lime",
 	"tfc:alabaster/bricks/pink",
@@ -14,5 +7,12 @@
 	"tfc:alabaster/bricks/brown",
 	"tfc:alabaster/bricks/purple",
 	"tfc:alabaster/bricks/white",
-	"tfc:alabaster/bricks/magenta"
+	"tfc:alabaster/bricks/magenta",
+	"tfc:alabaster/bricks/green",
+	"tfc:alabaster/bricks/orange",
+	"tfc:alabaster/bricks/yellow",
+	"tfc:alabaster/bricks/cyan",
+	"tfc:alabaster/bricks/light_blue",
+	"tfc:alabaster/bricks/blue",
+	"tfc:alabaster/bricks/black"
 ]

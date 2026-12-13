@@ -1,4 +1,10 @@
 [
+	"tfc:rock/hardened/gabbro",
+	"tfc:rock/hardened/rhyolite",
+	"tfc:rock/hardened/phyllite",
+	"tfc:rock/hardened/basalt",
+	"tfc:rock/hardened/andesite",
+	"tfc:rock/hardened/dolomite",
 	"tfc:rock/hardened/gneiss",
 	"tfc:rock/hardened/limestone",
 	"tfc:rock/hardened/chert",
@@ -13,11 +19,5 @@
 	"tfc:rock/hardened/granite",
 	"tfc:rock/hardened/claystone",
 	"tfc:rock/hardened/marble",
-	"tfc:rock/hardened/quartzite",
-	"tfc:rock/hardened/gabbro",
-	"tfc:rock/hardened/rhyolite",
-	"tfc:rock/hardened/phyllite",
-	"tfc:rock/hardened/basalt",
-	"tfc:rock/hardened/andesite",
-	"tfc:rock/hardened/dolomite"
+	"tfc:rock/hardened/quartzite"
 ]

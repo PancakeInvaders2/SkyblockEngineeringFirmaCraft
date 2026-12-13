@@ -1,12 +1,12 @@
 [
-	"dynamictrees:oak_branch",
-	"dynamictrees:birch_branch",
-	"dynamictrees:acacia_branch",
-	"dynamictrees:crimson_branch",
 	"dynamictrees:cherry_branch",
 	"dynamictrees:dark_oak_branch",
 	"dynamictrees:spruce_branch",
 	"dynamictrees:warped_branch",
 	"dynamictrees:mangrove_branch",
-	"dynamictrees:jungle_branch"
+	"dynamictrees:jungle_branch",
+	"dynamictrees:oak_branch",
+	"dynamictrees:birch_branch",
+	"dynamictrees:acacia_branch",
+	"dynamictrees:crimson_branch"
 ]

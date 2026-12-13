@@ -1,8 +1,8 @@
 [
+	"firmalife:insulating_beehive_frame",
+	"firmalife:scraped_beehive_frame",
 	"firmalife:honeyed_beehive_frame",
 	"firmalife:sugared_beehive_frame",
 	"firmalife:beehive_frame",
-	"firmalife:filled_beehive_frame",
-	"firmalife:insulating_beehive_frame",
-	"firmalife:scraped_beehive_frame"
+	"firmalife:filled_beehive_frame"
 ]

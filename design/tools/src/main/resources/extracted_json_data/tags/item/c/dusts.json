@@ -1,15 +1,4 @@
 [
-	"minecraft:redstone",
-	"oritech:coal_dust",
-	"oritech:plutonium_dust",
-	"immersive_mechanical:dust_nichrome",
-	"immersiveengineering:dust_aluminum",
-	"oritech:platinum_dust",
-	"immersiveengineering:dust_nickel",
-	"oritech:duratium_dust",
-	"oritech:uranium_dust",
-	"oritech:biosteel_dust",
-	"oritech:adamant_dust",
 	"oritech:iron_dust",
 	"oritech:steel_dust",
 	"immersiveengineering:dust_uranium",
@@ -27,5 +16,16 @@
 	"oritech:electrum_dust",
 	"immersiveengineering:dust_steel",
 	"immersiveengineering:dust_gold",
-	"immersiveengineering:dust_lead"
+	"immersiveengineering:dust_lead",
+	"minecraft:redstone",
+	"oritech:coal_dust",
+	"oritech:plutonium_dust",
+	"immersive_mechanical:dust_nichrome",
+	"immersiveengineering:dust_aluminum",
+	"oritech:platinum_dust",
+	"immersiveengineering:dust_nickel",
+	"oritech:duratium_dust",
+	"oritech:uranium_dust",
+	"oritech:biosteel_dust",
+	"oritech:adamant_dust"
 ]

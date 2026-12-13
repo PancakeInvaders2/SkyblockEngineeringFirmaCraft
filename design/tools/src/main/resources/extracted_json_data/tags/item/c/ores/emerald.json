@@ -1,12 +1,4 @@
 [
-	"tfc:ore/emerald/dolomite",
-	"tfc:ore/emerald/gneiss",
-	"tfc:ore/emerald/chert",
-	"tfc:ore/emerald/schist",
-	"minecraft:deepslate_emerald_ore",
-	"tfc:ore/emerald/dacite",
-	"tfc:ore/emerald/chalk",
-	"tfc:ore/emerald/limestone",
 	"tfc:ore/emerald/slate",
 	"tfc:ore/emerald/shale",
 	"tfc:ore/emerald/tuff",
@@ -21,5 +13,13 @@
 	"tfc:ore/emerald/conglomerate",
 	"tfc:ore/emerald/basalt",
 	"tfc:ore/emerald/andesite",
-	"minecraft:emerald_ore"
+	"minecraft:emerald_ore",
+	"tfc:ore/emerald/dolomite",
+	"tfc:ore/emerald/gneiss",
+	"tfc:ore/emerald/chert",
+	"tfc:ore/emerald/schist",
+	"minecraft:deepslate_emerald_ore",
+	"tfc:ore/emerald/dacite",
+	"tfc:ore/emerald/chalk",
+	"tfc:ore/emerald/limestone"
 ]

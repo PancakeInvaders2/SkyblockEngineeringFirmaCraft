@@ -1,4 +1,14 @@
 [
+	"tfc:ore/normal_garnierite/diorite",
+	"tfc:ore/normal_garnierite/dolomite",
+	"tfc:ore/normal_garnierite/basalt",
+	"tfc:ore/normal_garnierite/limestone",
+	"tfc:ore/normal_garnierite/claystone",
+	"tfc:ore/normal_garnierite/quartzite",
+	"tfc:ore/normal_garnierite/tuff",
+	"tfc:ore/normal_garnierite/gneiss",
+	"tfc:ore/normal_garnierite/conglomerate",
+	"tfc:ore/normal_garnierite/schist",
 	"tfc:ore/normal_garnierite/phyllite",
 	"tfc:ore/normal_garnierite/chert",
 	"tfc:ore/normal_garnierite/dacite",
@@ -9,15 +19,5 @@
 	"tfc:ore/normal_garnierite/shale",
 	"tfc:ore/normal_garnierite/marble",
 	"tfc:ore/normal_garnierite/granite",
-	"tfc:ore/normal_garnierite/gabbro",
-	"tfc:ore/normal_garnierite/diorite",
-	"tfc:ore/normal_garnierite/dolomite",
-	"tfc:ore/normal_garnierite/basalt",
-	"tfc:ore/normal_garnierite/limestone",
-	"tfc:ore/normal_garnierite/claystone",
-	"tfc:ore/normal_garnierite/quartzite",
-	"tfc:ore/normal_garnierite/tuff",
-	"tfc:ore/normal_garnierite/gneiss",
-	"tfc:ore/normal_garnierite/conglomerate",
-	"tfc:ore/normal_garnierite/schist"
+	"tfc:ore/normal_garnierite/gabbro"
 ]

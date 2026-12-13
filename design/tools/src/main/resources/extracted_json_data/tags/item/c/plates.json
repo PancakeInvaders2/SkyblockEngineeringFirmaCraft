@@ -1,4 +1,13 @@
 [
+	"immersiveengineering:plate_hop_graphite",
+	"immersiveengineering:plate_electrum",
+	"create:copper_sheet",
+	"immersiveengineering:plate_copper",
+	"immersiveengineering:plate_silver",
+	"immersiveengineering:plate_constantan",
+	"immersiveengineering:plate_uranium",
+	"create:brass_sheet",
+	"create:golden_sheet",
 	"immersive_mechanical:plate_chrome",
 	"immersive_mechanical:plate_nichrome",
 	"immersiveengineering:plate_aluminum",
@@ -9,14 +18,5 @@
 	"immersiveengineering:plate_gold",
 	"immersiveengineering:plate_lead",
 	"immersiveengineering:plate_steel",
-	"create:cardboard",
-	"immersiveengineering:plate_hop_graphite",
-	"immersiveengineering:plate_electrum",
-	"create:copper_sheet",
-	"immersiveengineering:plate_copper",
-	"immersiveengineering:plate_silver",
-	"immersiveengineering:plate_constantan",
-	"immersiveengineering:plate_uranium",
-	"create:brass_sheet",
-	"create:golden_sheet"
+	"create:cardboard"
 ]

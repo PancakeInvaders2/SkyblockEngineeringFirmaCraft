@@ -1,3 +1,4 @@
+// Keep this file after recipe-modifying scripts alphabetically to dump final recipes.
 ServerEvents.recipes(event => {
     let count = 0
 
@@ -25,5 +26,5 @@ ServerEvents.recipes(event => {
         count++
     })
 
-    console.info(`[RecipeDump] Wrote ${count} recipes`)
+    console.info(`[RecipeDump] Wrote ${count} post-modification recipes`)
 })

@@ -7,7 +7,7 @@
 				{
 					"type": "minecraft:item",
 					"kind": "item",
-					"item": "minecraft:gunpowder",
+					"item": "tfc:ore/sulfur",
 					"weight": 1,
 					"quality": 0
 				}

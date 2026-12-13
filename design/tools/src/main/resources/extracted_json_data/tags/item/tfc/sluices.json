@@ -1,4 +1,10 @@
 [
+	"tfc:wood/sluice/white_cedar",
+	"tfc:wood/sluice/oak",
+	"tfc:wood/sluice/birch",
+	"tfc:wood/sluice/rosewood",
+	"tfc:wood/sluice/mangrove",
+	"tfc:wood/sluice/kapok",
 	"tfc:wood/sluice/chestnut",
 	"tfc:wood/sluice/pine",
 	"tfc:wood/sluice/maple",
@@ -12,11 +18,5 @@
 	"tfc:wood/sluice/acacia",
 	"tfc:wood/sluice/ash",
 	"tfc:wood/sluice/palm",
-	"tfc:wood/sluice/willow",
-	"tfc:wood/sluice/white_cedar",
-	"tfc:wood/sluice/oak",
-	"tfc:wood/sluice/birch",
-	"tfc:wood/sluice/rosewood",
-	"tfc:wood/sluice/mangrove",
-	"tfc:wood/sluice/kapok"
+	"tfc:wood/sluice/willow"
 ]

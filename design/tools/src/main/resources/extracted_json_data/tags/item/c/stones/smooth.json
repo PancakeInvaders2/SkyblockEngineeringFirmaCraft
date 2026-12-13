@@ -1,11 +1,4 @@
 [
-	"tfc:rock/smooth/dolomite",
-	"tfc:rock/smooth/claystone",
-	"tfc:rock/smooth/quartzite",
-	"tfc:rock/smooth/gabbro",
-	"tfc:rock/smooth/chert",
-	"tfc:rock/smooth/basalt",
-	"tfc:rock/smooth/granite",
 	"tfc:rock/smooth/diorite",
 	"tfc:rock/smooth/schist",
 	"tfc:rock/smooth/chalk",
@@ -19,5 +12,12 @@
 	"tfc:rock/smooth/marble",
 	"tfc:rock/smooth/dacite",
 	"tfc:rock/smooth/andesite",
-	"tfc:rock/smooth/tuff"
+	"tfc:rock/smooth/tuff",
+	"tfc:rock/smooth/dolomite",
+	"tfc:rock/smooth/claystone",
+	"tfc:rock/smooth/quartzite",
+	"tfc:rock/smooth/gabbro",
+	"tfc:rock/smooth/chert",
+	"tfc:rock/smooth/basalt",
+	"tfc:rock/smooth/granite"
 ]

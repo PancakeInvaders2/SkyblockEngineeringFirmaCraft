@@ -1,14 +1,4 @@
 [
-	"minecraft:cracked_stone_bricks",
-	"minecraft:smoker",
-	"minecraft:stone_stairs",
-	"minecraft:stone_bricks",
-	"minecraft:dropper",
-	"minecraft:mossy_cobblestone_wall",
-	"minecraft:stone_axe",
-	"minecraft:stone_sword",
-	"minecraft:stone_pickaxe",
-	"minecraft:stone_button",
 	"minecraft:furnace",
 	"minecraft:stone_pressure_plate",
 	"minecraft:stone_brick_wall",
@@ -27,5 +17,15 @@
 	"minecraft:mossy_stone_bricks",
 	"minecraft:cobblestone_wall",
 	"minecraft:mossy_stone_brick_stairs",
-	"minecraft:stone_hoe"
+	"minecraft:stone_hoe",
+	"minecraft:cracked_stone_bricks",
+	"minecraft:smoker",
+	"minecraft:stone_stairs",
+	"minecraft:stone_bricks",
+	"minecraft:dropper",
+	"minecraft:mossy_cobblestone_wall",
+	"minecraft:stone_axe",
+	"minecraft:stone_sword",
+	"minecraft:stone_pickaxe",
+	"minecraft:stone_button"
 ]

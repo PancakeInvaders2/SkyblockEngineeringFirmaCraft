@@ -1,3 +1,4 @@
+// Keep this file after loot_tables.js alphabetically so the dump sees script mutations.
 LootJS.lootTables(event => {
     function dumpEntry(entry) {
         const result = {
@@ -75,5 +76,5 @@ LootJS.lootTables(event => {
         JsonIO.write(filenamePath, tableDump)
     })
 
-    console.info("[LootDump] Finished writing loot tables")
+    console.info("[LootDump] Finished writing post-modification loot tables")
 })

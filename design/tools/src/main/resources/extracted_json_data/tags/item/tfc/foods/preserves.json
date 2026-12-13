@@ -1,4 +1,13 @@
 [
+	"tfc:jar/green_apple_unsealed",
+	"tfc:jar/red_apple_unsealed",
+	"tfc:jar/snowberry_unsealed",
+	"tfc:jar/olive_unsealed",
+	"tfc:jar/raspberry_unsealed",
+	"firmalife:jar/red_grapes_unsealed",
+	"tfc:jar/plum_unsealed",
+	"tfc:jar/blueberry_unsealed",
+	"tfc:jar/gooseberry_unsealed",
 	"tfc:jar/melon_slice_unsealed",
 	"tfc:jar/peach_unsealed",
 	"firmalife:jar/pineapple_unsealed",
@@ -14,14 +23,5 @@
 	"tfc:jar/banana_unsealed",
 	"tfc:jar/bunchberry_unsealed",
 	"tfc:jar/orange_unsealed",
-	"tfc:jar/elderberry_unsealed",
-	"tfc:jar/green_apple_unsealed",
-	"tfc:jar/red_apple_unsealed",
-	"tfc:jar/snowberry_unsealed",
-	"tfc:jar/olive_unsealed",
-	"tfc:jar/raspberry_unsealed",
-	"firmalife:jar/red_grapes_unsealed",
-	"tfc:jar/plum_unsealed",
-	"tfc:jar/blueberry_unsealed",
-	"tfc:jar/gooseberry_unsealed"
+	"tfc:jar/elderberry_unsealed"
 ]

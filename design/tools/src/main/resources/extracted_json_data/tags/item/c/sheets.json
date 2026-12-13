@@ -1,14 +1,4 @@
 [
-	"tfc:metal/sheet/copper",
-	"tfc:metal/sheet/silver",
-	"tfc:metal/sheet/brass",
-	"tfc:metal/sheet/black_steel",
-	"tfc_ie_addon:metal/sheet/lead",
-	"firmalife:metal/sheet/stainless_steel",
-	"tfc:metal/sheet/blue_steel",
-	"tfc_ie_addon:metal/sheet/aluminum",
-	"tfc:metal/sheet/rose_gold",
-	"tfc:metal/sheet/wrought_iron",
 	"tfc:metal/sheet/red_steel",
 	"tfc:metal/sheet/steel",
 	"tfc:metal/sheet/black_bronze",
@@ -24,5 +14,15 @@
 	"tfc:metal/sheet/bronze",
 	"tfc:metal/sheet/bismuth",
 	"tfc:metal/sheet/sterling_silver",
-	"tfc:metal/sheet/gold"
+	"tfc:metal/sheet/gold",
+	"tfc:metal/sheet/copper",
+	"tfc:metal/sheet/silver",
+	"tfc:metal/sheet/brass",
+	"tfc:metal/sheet/black_steel",
+	"tfc_ie_addon:metal/sheet/lead",
+	"firmalife:metal/sheet/stainless_steel",
+	"tfc:metal/sheet/blue_steel",
+	"tfc_ie_addon:metal/sheet/aluminum",
+	"tfc:metal/sheet/rose_gold",
+	"tfc:metal/sheet/wrought_iron"
 ]

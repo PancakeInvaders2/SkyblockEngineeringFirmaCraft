@@ -1,10 +1,4 @@
 [
-	"immersiveengineering:ore_uranium",
-	"minecraft:coal_ore",
-	"minecraft:lapis_ore",
-	"minecraft:iron_ore",
-	"minecraft:redstone_ore",
-	"immersiveengineering:ore_lead",
 	"create:zinc_ore",
 	"immersiveengineering:ore_nickel",
 	"minecraft:gold_ore",
@@ -12,5 +6,11 @@
 	"minecraft:copper_ore",
 	"immersiveengineering:ore_silver",
 	"minecraft:diamond_ore",
-	"minecraft:emerald_ore"
+	"minecraft:emerald_ore",
+	"immersiveengineering:ore_uranium",
+	"minecraft:coal_ore",
+	"minecraft:lapis_ore",
+	"minecraft:iron_ore",
+	"minecraft:redstone_ore",
+	"immersiveengineering:ore_lead"
 ]

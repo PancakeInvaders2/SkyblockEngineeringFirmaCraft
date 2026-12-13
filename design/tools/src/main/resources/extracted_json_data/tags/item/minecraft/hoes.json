@@ -1,4 +1,12 @@
 [
+	"tfc:metal/hoe/wrought_iron",
+	"tfc:metal/hoe/bismuth_bronze",
+	"tfc:metal/hoe/blue_steel",
+	"tfc:metal/hoe/red_steel",
+	"tfc:metal/hoe/black_bronze",
+	"minecraft:iron_hoe",
+	"tfc:metal/hoe/bronze",
+	"minecraft:stone_hoe",
 	"tfc:metal/hoe/copper",
 	"minecraft:golden_hoe",
 	"minecraft:netherite_hoe",
@@ -11,13 +19,5 @@
 	"tfc:metal/hoe/steel",
 	"immersiveengineering:hoe_steel",
 	"tfc:stone/hoe/igneous_extrusive",
-	"tfc:obsidian_hoe",
-	"tfc:metal/hoe/wrought_iron",
-	"tfc:metal/hoe/bismuth_bronze",
-	"tfc:metal/hoe/blue_steel",
-	"tfc:metal/hoe/red_steel",
-	"tfc:metal/hoe/black_bronze",
-	"minecraft:iron_hoe",
-	"tfc:metal/hoe/bronze",
-	"minecraft:stone_hoe"
+	"tfc:obsidian_hoe"
 ]

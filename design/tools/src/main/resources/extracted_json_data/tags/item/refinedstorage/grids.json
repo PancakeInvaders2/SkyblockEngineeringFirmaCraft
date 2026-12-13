@@ -1,10 +1,4 @@
 [
-	"refinedstorage:pink_grid",
-	"refinedstorage:purple_grid",
-	"refinedstorage:gray_grid",
-	"refinedstorage:lime_grid",
-	"refinedstorage:blue_grid",
-	"refinedstorage:black_grid",
 	"refinedstorage:cyan_grid",
 	"refinedstorage:orange_grid",
 	"refinedstorage:yellow_grid",
@@ -14,5 +8,11 @@
 	"refinedstorage:red_grid",
 	"refinedstorage:magenta_grid",
 	"refinedstorage:grid",
-	"refinedstorage:green_grid"
+	"refinedstorage:green_grid",
+	"refinedstorage:pink_grid",
+	"refinedstorage:purple_grid",
+	"refinedstorage:gray_grid",
+	"refinedstorage:lime_grid",
+	"refinedstorage:blue_grid",
+	"refinedstorage:black_grid"
 ]

@@ -1,17 +1,8 @@
 [
-	"immersivepetroleum:diesel",
-	"immersivepetroleum:diesel",
-	"immersivepetroleum:diesel",
-	"immersivepetroleum:kerosene",
-	"immersivepetroleum:kerosene",
-	"immersivepetroleum:kerosene",
 	"oritech:still_fuel",
 	"oritech:still_fuel",
 	"oritech:still_fuel",
 	"oritech:still_biofuel",
 	"oritech:still_biofuel",
-	"oritech:still_biofuel",
-	"oritech:still_diesel",
-	"oritech:still_diesel",
-	"oritech:still_diesel"
+	"oritech:still_biofuel"
 ]

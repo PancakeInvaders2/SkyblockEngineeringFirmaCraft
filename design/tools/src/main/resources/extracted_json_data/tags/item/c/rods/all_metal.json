@@ -1,8 +1,8 @@
 [
+	"immersiveengineering:stick_netherite",
+	"immersiveengineering:stick_iron",
 	"immersiveengineering:stick_steel",
 	"tfc:metal/rod/wrought_iron",
 	"immersiveengineering:stick_aluminum",
-	"tfc:metal/rod/steel",
-	"immersiveengineering:stick_netherite",
-	"immersiveengineering:stick_iron"
+	"tfc:metal/rod/steel"
 ]

@@ -1,13 +1,13 @@
 [
+	"minecraft:potato",
+	"minecraft:carrot",
+	"minecraft:pumpkin",
+	"oritech:wither_crop_block",
+	"minecraft:melon",
 	"minecraft:beetroot",
 	"minecraft:cactus",
 	"minecraft:nether_wart",
 	"minecraft:sugar_cane",
 	"minecraft:cocoa_beans",
-	"minecraft:wheat",
-	"minecraft:potato",
-	"minecraft:carrot",
-	"minecraft:pumpkin",
-	"oritech:wither_crop_block",
-	"minecraft:melon"
+	"minecraft:wheat"
 ]

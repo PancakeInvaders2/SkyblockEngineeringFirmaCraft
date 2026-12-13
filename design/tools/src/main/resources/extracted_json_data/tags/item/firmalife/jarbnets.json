@@ -1,13 +1,4 @@
 [
-	"firmalife:wood/jarbnet/kapok",
-	"firmalife:wood/jarbnet/sycamore",
-	"firmalife:wood/jarbnet/ash",
-	"firmalife:wood/jarbnet/blackwood",
-	"firmalife:wood/jarbnet/maple",
-	"firmalife:wood/jarbnet/sequoia",
-	"firmalife:wood/jarbnet/acacia",
-	"firmalife:wood/jarbnet/willow",
-	"firmalife:wood/jarbnet/douglas_fir",
 	"firmalife:wood/jarbnet/aspen",
 	"firmalife:wood/jarbnet/oak",
 	"firmalife:wood/jarbnet/pine",
@@ -18,5 +9,14 @@
 	"firmalife:wood/jarbnet/birch",
 	"firmalife:wood/jarbnet/chestnut",
 	"firmalife:wood/jarbnet/hickory",
-	"firmalife:wood/jarbnet/spruce"
+	"firmalife:wood/jarbnet/spruce",
+	"firmalife:wood/jarbnet/kapok",
+	"firmalife:wood/jarbnet/sycamore",
+	"firmalife:wood/jarbnet/ash",
+	"firmalife:wood/jarbnet/blackwood",
+	"firmalife:wood/jarbnet/maple",
+	"firmalife:wood/jarbnet/sequoia",
+	"firmalife:wood/jarbnet/acacia",
+	"firmalife:wood/jarbnet/willow",
+	"firmalife:wood/jarbnet/douglas_fir"
 ]

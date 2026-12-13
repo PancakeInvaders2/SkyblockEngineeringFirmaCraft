@@ -12,6 +12,31 @@
 					"quality": 0
 				}
 			]
+		},
+		{
+			"name": null,
+			"entries": [
+				{
+					"type": "minecraft:item",
+					"kind": "item",
+					"item": "tfc:deposit/native_copper/shale",
+					"weight": 4,
+					"quality": 0
+				},
+				{
+					"type": "minecraft:item",
+					"kind": "item",
+					"item": "tfc:powder/salt",
+					"weight": 2,
+					"quality": 0
+				},
+				{
+					"type": "minecraft:empty",
+					"kind": "other",
+					"weight": 2,
+					"quality": 0
+				}
+			]
 		}
 	]
 }

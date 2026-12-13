@@ -1,13 +1,4 @@
 [
-	"tfc:metal/greaves/wrought_iron",
-	"tfc:metal/greaves/bronze",
-	"immersiveengineering:armor_faraday_leggings",
-	"tfc:metal/greaves/copper",
-	"create:cardboard_leggings",
-	"minecraft:iron_leggings",
-	"minecraft:chainmail_leggings",
-	"tfc:metal/greaves/black_bronze",
-	"tfc:metal/greaves/black_steel",
 	"tfc:metal/greaves/steel",
 	"tfc:metal/greaves/bismuth_bronze",
 	"tfc:metal/greaves/blue_steel",
@@ -17,5 +8,14 @@
 	"minecraft:golden_leggings",
 	"minecraft:diamond_leggings",
 	"minecraft:netherite_leggings",
-	"tfc:metal/greaves/red_steel"
+	"tfc:metal/greaves/red_steel",
+	"tfc:metal/greaves/wrought_iron",
+	"tfc:metal/greaves/bronze",
+	"immersiveengineering:armor_faraday_leggings",
+	"tfc:metal/greaves/copper",
+	"create:cardboard_leggings",
+	"minecraft:iron_leggings",
+	"minecraft:chainmail_leggings",
+	"tfc:metal/greaves/black_bronze",
+	"tfc:metal/greaves/black_steel"
 ]

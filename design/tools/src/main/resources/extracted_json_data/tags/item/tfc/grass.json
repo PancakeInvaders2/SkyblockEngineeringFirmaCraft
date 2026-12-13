@@ -1,11 +1,11 @@
 [
+	"tfc:grass/alfisol",
+	"minecraft:grass_block",
+	"tfc:grass/entisol",
+	"tfc:grass/oxisol",
 	"tfc:grass/mollisol",
 	"tfc:grass/fluvisol",
 	"tfc:grass/andisol",
 	"tfc:grass/aridisol",
-	"tfc:grass/podzol",
-	"tfc:grass/alfisol",
-	"minecraft:grass_block",
-	"tfc:grass/entisol",
-	"tfc:grass/oxisol"
+	"tfc:grass/podzol"
 ]

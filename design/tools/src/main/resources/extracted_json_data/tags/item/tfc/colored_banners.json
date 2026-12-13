@@ -1,11 +1,4 @@
 [
-	"minecraft:yellow_banner",
-	"minecraft:orange_banner",
-	"minecraft:gray_banner",
-	"minecraft:light_blue_banner",
-	"minecraft:magenta_banner",
-	"minecraft:brown_banner",
-	"minecraft:blue_banner",
 	"minecraft:purple_banner",
 	"minecraft:cyan_banner",
 	"minecraft:black_banner",
@@ -13,5 +6,12 @@
 	"minecraft:red_banner",
 	"minecraft:lime_banner",
 	"minecraft:light_gray_banner",
-	"minecraft:pink_banner"
+	"minecraft:pink_banner",
+	"minecraft:yellow_banner",
+	"minecraft:orange_banner",
+	"minecraft:gray_banner",
+	"minecraft:light_blue_banner",
+	"minecraft:magenta_banner",
+	"minecraft:brown_banner",
+	"minecraft:blue_banner"
 ]

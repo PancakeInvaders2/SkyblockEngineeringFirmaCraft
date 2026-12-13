@@ -1,14 +1,4 @@
 [
-	"tfc_ie_addon:ore/normal_galena/andesite",
-	"tfc_ie_addon:ore/normal_galena/chert",
-	"tfc_ie_addon:ore/normal_galena/marble",
-	"tfc_ie_addon:ore/normal_galena/dolomite",
-	"tfc_ie_addon:ore/normal_galena/dacite",
-	"tfc_ie_addon:ore/normal_galena/gabbro",
-	"tfc_ie_addon:ore/normal_galena/chalk",
-	"tfc_ie_addon:ore/normal_galena/slate",
-	"tfc_ie_addon:ore/normal_galena/shale",
-	"tfc_ie_addon:ore/normal_galena/conglomerate",
 	"tfc_ie_addon:ore/normal_galena/granite",
 	"tfc_ie_addon:ore/normal_galena/limestone",
 	"tfc_ie_addon:ore/normal_galena/tuff",
@@ -19,5 +9,15 @@
 	"tfc_ie_addon:ore/normal_galena/schist",
 	"tfc_ie_addon:ore/normal_galena/rhyolite",
 	"tfc_ie_addon:ore/normal_galena/quartzite",
-	"tfc_ie_addon:ore/normal_galena/phyllite"
+	"tfc_ie_addon:ore/normal_galena/phyllite",
+	"tfc_ie_addon:ore/normal_galena/andesite",
+	"tfc_ie_addon:ore/normal_galena/chert",
+	"tfc_ie_addon:ore/normal_galena/marble",
+	"tfc_ie_addon:ore/normal_galena/dolomite",
+	"tfc_ie_addon:ore/normal_galena/dacite",
+	"tfc_ie_addon:ore/normal_galena/gabbro",
+	"tfc_ie_addon:ore/normal_galena/chalk",
+	"tfc_ie_addon:ore/normal_galena/slate",
+	"tfc_ie_addon:ore/normal_galena/shale",
+	"tfc_ie_addon:ore/normal_galena/conglomerate"
 ]

@@ -1,15 +1,4 @@
 [
-	"tfc:metal/axe/red_steel",
-	"oritech:promethium_axe",
-	"oritech:chainsaw",
-	"tfc:stone/axe/igneous_extrusive",
-	"tfc:metal/axe/bismuth_bronze",
-	"minecraft:iron_axe",
-	"tfc:stone/axe/metamorphic",
-	"minecraft:stone_axe",
-	"tfc:stone/axe/sedimentary",
-	"minecraft:golden_axe",
-	"tfc:metal/axe/black_steel",
 	"minecraft:netherite_axe",
 	"tfc:metal/axe/wrought_iron",
 	"tfc:metal/axe/blue_steel",
@@ -22,5 +11,16 @@
 	"tfc:stone/axe/igneous_intrusive",
 	"tfc:metal/axe/steel",
 	"oritech:portable_laser",
-	"tfc:metal/axe/copper"
+	"tfc:metal/axe/copper",
+	"tfc:metal/axe/red_steel",
+	"oritech:promethium_axe",
+	"oritech:chainsaw",
+	"tfc:stone/axe/igneous_extrusive",
+	"tfc:metal/axe/bismuth_bronze",
+	"minecraft:iron_axe",
+	"tfc:stone/axe/metamorphic",
+	"minecraft:stone_axe",
+	"tfc:stone/axe/sedimentary",
+	"minecraft:golden_axe",
+	"tfc:metal/axe/black_steel"
 ]

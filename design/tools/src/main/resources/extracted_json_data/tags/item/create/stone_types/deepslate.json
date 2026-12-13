@@ -1,9 +1,4 @@
 [
-	"create:cut_deepslate",
-	"create:polished_cut_deepslate_wall",
-	"create:polished_cut_deepslate_stairs",
-	"create:cut_deepslate_brick_wall",
-	"create:polished_cut_deepslate",
 	"create:cut_deepslate_brick_stairs",
 	"create:small_deepslate_bricks",
 	"create:cut_deepslate_wall",
@@ -13,5 +8,10 @@
 	"create:small_deepslate_brick_stairs",
 	"create:cut_deepslate_stairs",
 	"create:deepslate_pillar",
-	"create:cut_deepslate_bricks"
+	"create:cut_deepslate_bricks",
+	"create:cut_deepslate",
+	"create:polished_cut_deepslate_wall",
+	"create:polished_cut_deepslate_stairs",
+	"create:cut_deepslate_brick_wall",
+	"create:polished_cut_deepslate"
 ]

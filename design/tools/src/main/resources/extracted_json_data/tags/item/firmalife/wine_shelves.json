@@ -1,4 +1,12 @@
 [
+	"firmalife:wood/wine_shelf/chestnut",
+	"firmalife:wood/wine_shelf/aspen",
+	"firmalife:wood/wine_shelf/sycamore",
+	"firmalife:wood/wine_shelf/ash",
+	"firmalife:wood/wine_shelf/palm",
+	"firmalife:wood/wine_shelf/blackwood",
+	"firmalife:wood/wine_shelf/hickory",
+	"firmalife:wood/wine_shelf/spruce",
 	"firmalife:wood/wine_shelf/birch",
 	"firmalife:wood/wine_shelf/oak",
 	"firmalife:wood/wine_shelf/douglas_fir",
@@ -10,13 +18,5 @@
 	"firmalife:wood/wine_shelf/maple",
 	"firmalife:wood/wine_shelf/sequoia",
 	"firmalife:wood/wine_shelf/pine",
-	"firmalife:wood/wine_shelf/white_cedar",
-	"firmalife:wood/wine_shelf/chestnut",
-	"firmalife:wood/wine_shelf/aspen",
-	"firmalife:wood/wine_shelf/sycamore",
-	"firmalife:wood/wine_shelf/ash",
-	"firmalife:wood/wine_shelf/palm",
-	"firmalife:wood/wine_shelf/blackwood",
-	"firmalife:wood/wine_shelf/hickory",
-	"firmalife:wood/wine_shelf/spruce"
+	"firmalife:wood/wine_shelf/white_cedar"
 ]

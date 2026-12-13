@@ -1,13 +1,4 @@
 [
-	"tfc:ore/rich_cassiterite/diorite",
-	"tfc:ore/rich_cassiterite/dolomite",
-	"tfc:ore/rich_cassiterite/gneiss",
-	"tfc:ore/rich_cassiterite/tuff",
-	"tfc:ore/rich_cassiterite/granite",
-	"tfc:ore/rich_cassiterite/schist",
-	"tfc:ore/rich_cassiterite/claystone",
-	"tfc:ore/rich_cassiterite/quartzite",
-	"tfc:ore/rich_cassiterite/dacite",
 	"tfc:ore/rich_cassiterite/chert",
 	"tfc:ore/rich_cassiterite/rhyolite",
 	"tfc:ore/rich_cassiterite/marble",
@@ -19,5 +10,14 @@
 	"tfc:ore/rich_cassiterite/conglomerate",
 	"tfc:ore/rich_cassiterite/shale",
 	"tfc:ore/rich_cassiterite/basalt",
-	"tfc:ore/rich_cassiterite/limestone"
+	"tfc:ore/rich_cassiterite/limestone",
+	"tfc:ore/rich_cassiterite/diorite",
+	"tfc:ore/rich_cassiterite/dolomite",
+	"tfc:ore/rich_cassiterite/gneiss",
+	"tfc:ore/rich_cassiterite/tuff",
+	"tfc:ore/rich_cassiterite/granite",
+	"tfc:ore/rich_cassiterite/schist",
+	"tfc:ore/rich_cassiterite/claystone",
+	"tfc:ore/rich_cassiterite/quartzite",
+	"tfc:ore/rich_cassiterite/dacite"
 ]

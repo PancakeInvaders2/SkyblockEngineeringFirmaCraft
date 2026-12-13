@@ -1,8 +1,8 @@
 [
+	"minecraft:pufferfish",
+	"minecraft:salmon",
 	"minecraft:tropical_fish",
 	"minecraft:cod",
 	"minecraft:cooked_salmon",
-	"minecraft:cooked_cod",
-	"minecraft:pufferfish",
-	"minecraft:salmon"
+	"minecraft:cooked_cod"
 ]

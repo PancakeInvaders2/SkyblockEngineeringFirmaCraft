@@ -1,11 +1,4 @@
 [
-	"create:builders_tea",
-	"minecraft:suspicious_stew",
-	"minecraft:glass_bottle",
-	"minecraft:splash_potion",
-	"minecraft:potion",
-	"minecraft:rabbit_stew",
-	"create:blaze_cake_base",
 	"minecraft:beetroot_soup",
 	"minecraft:lingering_potion",
 	"minecraft:bowl",
@@ -13,5 +6,12 @@
 	"create:creative_blaze_cake",
 	"minecraft:honey_bottle",
 	"create:blaze_cake",
-	"minecraft:cake"
+	"minecraft:cake",
+	"create:builders_tea",
+	"minecraft:suspicious_stew",
+	"minecraft:glass_bottle",
+	"minecraft:splash_potion",
+	"minecraft:potion",
+	"minecraft:rabbit_stew",
+	"create:blaze_cake_base"
 ]

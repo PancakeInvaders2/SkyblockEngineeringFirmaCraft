@@ -1,4 +1,14 @@
 [
+	"tfc:ore/sulfur/dolomite",
+	"tfc:ore/sulfur/chalk",
+	"tfc:ore/sulfur/slate",
+	"tfc:ore/sulfur/shale",
+	"tfc:ore/sulfur/claystone",
+	"tfc:ore/sulfur/quartzite",
+	"tfc:ore/sulfur/granite",
+	"tfc:ore/sulfur/gneiss",
+	"tfc:ore/sulfur/schist",
+	"tfc:ore/sulfur/dacite",
 	"tfc:ore/sulfur/marble",
 	"tfc:ore/sulfur/gabbro",
 	"tfc:ore/sulfur/rhyolite",
@@ -9,15 +19,5 @@
 	"tfc:ore/sulfur/andesite",
 	"tfc:ore/sulfur/limestone",
 	"tfc:ore/sulfur/tuff",
-	"tfc:ore/sulfur/diorite",
-	"tfc:ore/sulfur/dolomite",
-	"tfc:ore/sulfur/chalk",
-	"tfc:ore/sulfur/slate",
-	"tfc:ore/sulfur/shale",
-	"tfc:ore/sulfur/claystone",
-	"tfc:ore/sulfur/quartzite",
-	"tfc:ore/sulfur/granite",
-	"tfc:ore/sulfur/gneiss",
-	"tfc:ore/sulfur/schist",
-	"tfc:ore/sulfur/dacite"
+	"tfc:ore/sulfur/diorite"
 ]

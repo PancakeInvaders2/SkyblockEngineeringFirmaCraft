@@ -1,4 +1,11 @@
 [
+	"tfc:ore/opal/basalt",
+	"tfc:ore/opal/quartzite",
+	"tfc:ore/opal/tuff",
+	"tfc:ore/opal/dolomite",
+	"tfc:ore/opal/conglomerate",
+	"tfc:ore/opal/chert",
+	"tfc:ore/opal/gneiss",
 	"tfc:ore/opal/schist",
 	"tfc:ore/opal/chalk",
 	"tfc:ore/opal/slate",
@@ -12,12 +19,5 @@
 	"tfc:ore/opal/marble",
 	"tfc:ore/opal/claystone",
 	"tfc:ore/opal/rhyolite",
-	"tfc:ore/opal/gabbro",
-	"tfc:ore/opal/basalt",
-	"tfc:ore/opal/quartzite",
-	"tfc:ore/opal/tuff",
-	"tfc:ore/opal/dolomite",
-	"tfc:ore/opal/conglomerate",
-	"tfc:ore/opal/chert",
-	"tfc:ore/opal/gneiss"
+	"tfc:ore/opal/gabbro"
 ]

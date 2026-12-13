@@ -1,5 +1,5 @@
 [
+	"tfcthings:grindstone_wheel/steel",
 	"tfcthings:grindstone_wheel/quartz",
-	"tfcthings:grindstone_wheel/diamond",
-	"tfcthings:grindstone_wheel/steel"
+	"tfcthings:grindstone_wheel/diamond"
 ]

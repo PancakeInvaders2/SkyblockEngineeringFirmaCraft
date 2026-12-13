@@ -1,12 +1,12 @@
 [
-	"firmalife:food/chevre",
-	"firmalife:food/blue_cheese",
-	"firmalife:food/mozzarella",
-	"firmalife:food/ricotta",
 	"firmalife:food/cheddar",
 	"firmalife:food/rajya_metok",
 	"firmalife:food/gouda",
 	"tfc:food/cheese",
 	"firmalife:food/shosha",
-	"firmalife:food/feta"
+	"firmalife:food/feta",
+	"firmalife:food/chevre",
+	"firmalife:food/blue_cheese",
+	"firmalife:food/mozzarella",
+	"firmalife:food/ricotta"
 ]

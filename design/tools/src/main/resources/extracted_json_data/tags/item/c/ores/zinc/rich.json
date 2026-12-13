@@ -1,4 +1,12 @@
 [
+	"tfc:ore/rich_sphalerite/quartzite",
+	"tfc:ore/rich_sphalerite/basalt",
+	"tfc:ore/rich_sphalerite/phyllite",
+	"tfc:ore/rich_sphalerite/andesite",
+	"tfc:ore/rich_sphalerite/rhyolite",
+	"tfc:ore/rich_sphalerite/gneiss",
+	"tfc:ore/rich_sphalerite/tuff",
+	"tfc:ore/rich_sphalerite/conglomerate",
 	"tfc:ore/rich_sphalerite/granite",
 	"tfc:ore/rich_sphalerite/schist",
 	"tfc:ore/rich_sphalerite/chert",
@@ -11,13 +19,5 @@
 	"tfc:ore/rich_sphalerite/limestone",
 	"tfc:ore/rich_sphalerite/marble",
 	"tfc:ore/rich_sphalerite/gabbro",
-	"tfc:ore/rich_sphalerite/claystone",
-	"tfc:ore/rich_sphalerite/quartzite",
-	"tfc:ore/rich_sphalerite/basalt",
-	"tfc:ore/rich_sphalerite/phyllite",
-	"tfc:ore/rich_sphalerite/andesite",
-	"tfc:ore/rich_sphalerite/rhyolite",
-	"tfc:ore/rich_sphalerite/gneiss",
-	"tfc:ore/rich_sphalerite/tuff",
-	"tfc:ore/rich_sphalerite/conglomerate"
+	"tfc:ore/rich_sphalerite/claystone"
 ]

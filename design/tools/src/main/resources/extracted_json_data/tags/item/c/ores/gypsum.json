@@ -1,14 +1,4 @@
 [
-	"tfc:ore/gypsum/conglomerate",
-	"tfc:ore/gypsum/gneiss",
-	"tfc:ore/gypsum/rhyolite",
-	"tfc:ore/gypsum/claystone",
-	"tfc:ore/gypsum/quartzite",
-	"tfc:ore/gypsum/schist",
-	"tfc:ore/gypsum/phyllite",
-	"tfc:ore/gypsum/andesite",
-	"tfc:ore/gypsum/dacite",
-	"tfc:ore/gypsum/tuff",
 	"tfc:ore/gypsum/diorite",
 	"tfc:ore/gypsum/marble",
 	"tfc:ore/gypsum/gabbro",
@@ -19,5 +9,15 @@
 	"tfc:ore/gypsum/basalt",
 	"tfc:ore/gypsum/chalk",
 	"tfc:ore/gypsum/slate",
-	"tfc:ore/gypsum/shale"
+	"tfc:ore/gypsum/shale",
+	"tfc:ore/gypsum/conglomerate",
+	"tfc:ore/gypsum/gneiss",
+	"tfc:ore/gypsum/rhyolite",
+	"tfc:ore/gypsum/claystone",
+	"tfc:ore/gypsum/quartzite",
+	"tfc:ore/gypsum/schist",
+	"tfc:ore/gypsum/phyllite",
+	"tfc:ore/gypsum/andesite",
+	"tfc:ore/gypsum/dacite",
+	"tfc:ore/gypsum/tuff"
 ]

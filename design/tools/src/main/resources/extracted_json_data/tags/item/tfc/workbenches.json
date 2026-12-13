@@ -1,4 +1,13 @@
 [
+	"tfc:wood/workbench/aspen",
+	"tfc:wood/workbench/oak",
+	"tfc:wood/workbench/hickory",
+	"tfc:wood/workbench/rosewood",
+	"tfc:wood/workbench/mangrove",
+	"tfc:wood/workbench/palm",
+	"tfc:wood/workbench/blackwood",
+	"tfc:wood/workbench/birch",
+	"tfc:wood/workbench/white_cedar",
 	"tfc:wood/workbench/spruce",
 	"tfc:wood/workbench/chestnut",
 	"tfc:wood/workbench/kapok",
@@ -9,14 +18,5 @@
 	"tfc:wood/workbench/douglas_fir",
 	"tfc:wood/workbench/ash",
 	"tfc:wood/workbench/willow",
-	"tfc:wood/workbench/pine",
-	"tfc:wood/workbench/aspen",
-	"tfc:wood/workbench/oak",
-	"tfc:wood/workbench/hickory",
-	"tfc:wood/workbench/rosewood",
-	"tfc:wood/workbench/mangrove",
-	"tfc:wood/workbench/palm",
-	"tfc:wood/workbench/blackwood",
-	"tfc:wood/workbench/birch",
-	"tfc:wood/workbench/white_cedar"
+	"tfc:wood/workbench/pine"
 ]

@@ -1,9 +1,4 @@
 [
-	"tfc:metal/propick/bronze",
-	"tfc:metal/tuyere/bronze",
-	"tfc:metal/shears/bronze",
-	"tfc:metal/chisel/bronze",
-	"tfc:metal/fishing_rod/bronze",
 	"tfcthings:surveyors_hammer/bronze",
 	"tfcthings:rope_javelin/bronze",
 	"tfc:metal/shovel/bronze",
@@ -16,5 +11,10 @@
 	"tfc:metal/saw/bronze",
 	"tfc:metal/knife/bronze",
 	"tfc:metal/sword/bronze",
-	"tfc:metal/pickaxe/bronze"
+	"tfc:metal/pickaxe/bronze",
+	"tfc:metal/propick/bronze",
+	"tfc:metal/tuyere/bronze",
+	"tfc:metal/shears/bronze",
+	"tfc:metal/chisel/bronze",
+	"tfc:metal/fishing_rod/bronze"
 ]

@@ -1,11 +1,4 @@
 [
-	"tfc:rock/raw/shale",
-	"tfc:rock/raw/basalt",
-	"tfc:rock/raw/gneiss",
-	"tfc:rock/raw/rhyolite",
-	"tfc:rock/raw/tuff",
-	"tfc:rock/raw/schist",
-	"tfc:rock/raw/phyllite",
 	"tfc:rock/raw/andesite",
 	"tfc:rock/raw/limestone",
 	"tfc:rock/raw/dacite",
@@ -19,5 +12,12 @@
 	"tfc:rock/raw/gabbro",
 	"tfc:rock/raw/diorite",
 	"tfc:rock/raw/chalk",
-	"tfc:rock/raw/slate"
+	"tfc:rock/raw/slate",
+	"tfc:rock/raw/shale",
+	"tfc:rock/raw/basalt",
+	"tfc:rock/raw/gneiss",
+	"tfc:rock/raw/rhyolite",
+	"tfc:rock/raw/tuff",
+	"tfc:rock/raw/schist",
+	"tfc:rock/raw/phyllite"
 ]

@@ -1,4 +1,11 @@
 [
+	"refinedstorage:cyan_exporter",
+	"refinedstorage:green_exporter",
+	"refinedstorage:white_exporter",
+	"refinedstorage:orange_exporter",
+	"refinedstorage:brown_exporter",
+	"refinedstorage:black_exporter",
+	"refinedstorage:red_exporter",
 	"refinedstorage:purple_exporter",
 	"refinedstorage:yellow_exporter",
 	"refinedstorage:exporter",
@@ -7,12 +14,5 @@
 	"refinedstorage:pink_exporter",
 	"refinedstorage:lime_exporter",
 	"refinedstorage:magenta_exporter",
-	"refinedstorage:light_gray_exporter",
-	"refinedstorage:cyan_exporter",
-	"refinedstorage:green_exporter",
-	"refinedstorage:white_exporter",
-	"refinedstorage:orange_exporter",
-	"refinedstorage:brown_exporter",
-	"refinedstorage:black_exporter",
-	"refinedstorage:red_exporter"
+	"refinedstorage:light_gray_exporter"
 ]

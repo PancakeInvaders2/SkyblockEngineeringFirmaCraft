@@ -1,12 +1,4 @@
 [
-	"tfc:candle/white",
-	"tfc:candle/light_blue",
-	"tfc:candle/red",
-	"tfc:candle/green",
-	"tfc:candle/orange",
-	"tfc:candle/light_gray",
-	"tfc:candle/cyan",
-	"tfc:candle/yellow",
 	"tfc:candle/blue",
 	"tfc:candle/black",
 	"tfc:candle/lime",
@@ -14,5 +6,13 @@
 	"tfc:candle/gray",
 	"tfc:candle/magenta",
 	"tfc:candle/purple",
-	"tfc:candle/brown"
+	"tfc:candle/brown",
+	"tfc:candle/white",
+	"tfc:candle/light_blue",
+	"tfc:candle/red",
+	"tfc:candle/green",
+	"tfc:candle/orange",
+	"tfc:candle/light_gray",
+	"tfc:candle/cyan",
+	"tfc:candle/yellow"
 ]

@@ -1,7 +1,4 @@
 [
-	"tfc:food/strawberry",
-	"minecraft:egg",
-	"minecraft:rabbit_foot",
 	"minecraft:flint",
 	"tfc:small_raw_hide",
 	"tfc:food/bluegill",
@@ -10,5 +7,8 @@
 	"tfc:food/gooseberry",
 	"minecraft:feather",
 	"tfc:food/rabbit",
-	"tfc:food/cloudberry"
+	"tfc:food/cloudberry",
+	"tfc:food/strawberry",
+	"minecraft:egg",
+	"minecraft:rabbit_foot"
 ]

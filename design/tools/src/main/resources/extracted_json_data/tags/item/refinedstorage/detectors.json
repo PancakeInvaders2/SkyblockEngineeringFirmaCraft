@@ -1,12 +1,4 @@
 [
-	"refinedstorage:detector",
-	"refinedstorage:gray_detector",
-	"refinedstorage:blue_detector",
-	"refinedstorage:light_gray_detector",
-	"refinedstorage:cyan_detector",
-	"refinedstorage:green_detector",
-	"refinedstorage:white_detector",
-	"refinedstorage:orange_detector",
 	"refinedstorage:black_detector",
 	"refinedstorage:red_detector",
 	"refinedstorage:purple_detector",
@@ -14,5 +6,13 @@
 	"refinedstorage:brown_detector",
 	"refinedstorage:pink_detector",
 	"refinedstorage:lime_detector",
-	"refinedstorage:magenta_detector"
+	"refinedstorage:magenta_detector",
+	"refinedstorage:detector",
+	"refinedstorage:gray_detector",
+	"refinedstorage:blue_detector",
+	"refinedstorage:light_gray_detector",
+	"refinedstorage:cyan_detector",
+	"refinedstorage:green_detector",
+	"refinedstorage:white_detector",
+	"refinedstorage:orange_detector"
 ]

@@ -1,4 +1,14 @@
 [
+	"immersiveengineering:deepslate_ore_silver",
+	"immersiveengineering:ore_nickel",
+	"minecraft:gold_ore",
+	"immersiveengineering:ore_aluminum",
+	"minecraft:nether_quartz_ore",
+	"immersiveengineering:deepslate_ore_uranium",
+	"minecraft:deepslate_coal_ore",
+	"immersiveengineering:ore_silver",
+	"minecraft:diamond_ore",
+	"minecraft:emerald_ore",
 	"immersiveengineering:ore_uranium",
 	"minecraft:coal_ore",
 	"immersiveengineering:deepslate_ore_nickel",
@@ -10,15 +20,5 @@
 	"minecraft:iron_ore",
 	"minecraft:deepslate_diamond_ore",
 	"minecraft:deepslate_emerald_ore",
-	"immersiveengineering:ore_lead",
-	"immersiveengineering:deepslate_ore_silver",
-	"immersiveengineering:ore_nickel",
-	"minecraft:gold_ore",
-	"immersiveengineering:ore_aluminum",
-	"minecraft:nether_quartz_ore",
-	"immersiveengineering:deepslate_ore_uranium",
-	"minecraft:deepslate_coal_ore",
-	"immersiveengineering:ore_silver",
-	"minecraft:diamond_ore",
-	"minecraft:emerald_ore"
+	"immersiveengineering:ore_lead"
 ]

@@ -1,4 +1,13 @@
 [
+	"tfc:rock/mossy_cobble/dolomite",
+	"tfc:rock/mossy_cobble/schist",
+	"minecraft:mossy_cobblestone",
+	"tfc:rock/mossy_cobble/dacite",
+	"tfc:rock/mossy_cobble/claystone",
+	"tfc:rock/mossy_cobble/quartzite",
+	"tfc:rock/mossy_cobble/marble",
+	"tfc:rock/mossy_cobble/gabbro",
+	"tfc:rock/mossy_cobble/rhyolite",
 	"tfc:rock/mossy_cobble/phyllite",
 	"tfc:rock/mossy_cobble/conglomerate",
 	"tfc:rock/mossy_cobble/chert",
@@ -11,14 +20,5 @@
 	"tfc:rock/mossy_cobble/tuff",
 	"tfc:rock/mossy_cobble/limestone",
 	"tfc:rock/mossy_cobble/gneiss",
-	"tfc:rock/mossy_cobble/diorite",
-	"tfc:rock/mossy_cobble/dolomite",
-	"tfc:rock/mossy_cobble/schist",
-	"minecraft:mossy_cobblestone",
-	"tfc:rock/mossy_cobble/dacite",
-	"tfc:rock/mossy_cobble/claystone",
-	"tfc:rock/mossy_cobble/quartzite",
-	"tfc:rock/mossy_cobble/marble",
-	"tfc:rock/mossy_cobble/gabbro",
-	"tfc:rock/mossy_cobble/rhyolite"
+	"tfc:rock/mossy_cobble/diorite"
 ]

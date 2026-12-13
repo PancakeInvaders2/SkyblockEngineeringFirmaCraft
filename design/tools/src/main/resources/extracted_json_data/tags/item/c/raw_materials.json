@@ -1,14 +1,14 @@
 [
-	"minecraft:raw_gold",
-	"immersiveengineering:raw_nickel",
-	"oritech:raw_platinum",
-	"immersiveengineering:raw_lead",
-	"immersiveengineering:raw_silver",
-	"oritech:raw_uranium",
 	"immersiveengineering:raw_aluminum",
 	"create:raw_zinc",
 	"immersiveengineering:raw_uranium",
 	"minecraft:raw_copper",
 	"oritech:raw_nickel",
-	"minecraft:raw_iron"
+	"minecraft:raw_iron",
+	"minecraft:raw_gold",
+	"immersiveengineering:raw_nickel",
+	"oritech:raw_platinum",
+	"immersiveengineering:raw_lead",
+	"immersiveengineering:raw_silver",
+	"oritech:raw_uranium"
 ]

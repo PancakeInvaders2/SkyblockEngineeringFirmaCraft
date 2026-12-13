@@ -1,14 +1,4 @@
 [
-	"minecraft:chainmail_boots",
-	"tfc:metal/boots/copper",
-	"tfc:metal/boots/blue_steel",
-	"tfcthings:durable_snow_shoes",
-	"create:cardboard_boots",
-	"tfcthings:crampons",
-	"tfc:metal/boots/black_steel",
-	"create:netherite_diving_boots",
-	"tfcthings:hiking_boots",
-	"immersiveengineering:armor_steel_boots",
 	"tfcthings:snow_shoes",
 	"oritech:exo_boots",
 	"minecraft:diamond_boots",
@@ -23,5 +13,15 @@
 	"minecraft:leather_boots",
 	"tfc:metal/boots/bismuth_bronze",
 	"immersiveengineering:armor_faraday_boots",
-	"tfc:metal/boots/steel"
+	"tfc:metal/boots/steel",
+	"minecraft:chainmail_boots",
+	"tfc:metal/boots/copper",
+	"tfc:metal/boots/blue_steel",
+	"tfcthings:durable_snow_shoes",
+	"create:cardboard_boots",
+	"tfcthings:crampons",
+	"tfc:metal/boots/black_steel",
+	"create:netherite_diving_boots",
+	"tfcthings:hiking_boots",
+	"immersiveengineering:armor_steel_boots"
 ]

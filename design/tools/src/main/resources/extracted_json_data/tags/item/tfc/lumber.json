@@ -1,12 +1,4 @@
 [
-	"tfc:wood/lumber/birch",
-	"tfc:wood/lumber/oak",
-	"tfc:wood/lumber/pine",
-	"tfc:wood/lumber/kapok",
-	"tfc:wood/lumber/hickory",
-	"tfc:wood/lumber/white_cedar",
-	"tfc:wood/lumber/maple",
-	"tfc:wood/lumber/palm",
 	"tfc:wood/lumber/spruce",
 	"tfc:wood/lumber/aspen",
 	"tfc:wood/lumber/douglas_fir",
@@ -18,5 +10,13 @@
 	"tfc:wood/lumber/mangrove",
 	"tfc:wood/lumber/acacia",
 	"tfc:wood/lumber/sycamore",
-	"tfc:wood/lumber/willow"
+	"tfc:wood/lumber/willow",
+	"tfc:wood/lumber/birch",
+	"tfc:wood/lumber/oak",
+	"tfc:wood/lumber/pine",
+	"tfc:wood/lumber/kapok",
+	"tfc:wood/lumber/hickory",
+	"tfc:wood/lumber/white_cedar",
+	"tfc:wood/lumber/maple",
+	"tfc:wood/lumber/palm"
 ]

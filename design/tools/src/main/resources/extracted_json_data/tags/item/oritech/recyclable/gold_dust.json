@@ -1,14 +1,14 @@
 [
-	"minecraft:golden_hoe",
-	"minecraft:golden_pickaxe",
-	"minecraft:bell",
-	"minecraft:golden_sword",
-	"minecraft:golden_axe",
 	"minecraft:clock",
 	"minecraft:golden_helmet",
 	"minecraft:golden_boots",
 	"minecraft:golden_shovel",
 	"minecraft:golden_leggings",
 	"minecraft:golden_chestplate",
-	"minecraft:golden_horse_armor"
+	"minecraft:golden_horse_armor",
+	"minecraft:golden_hoe",
+	"minecraft:golden_pickaxe",
+	"minecraft:bell",
+	"minecraft:golden_sword",
+	"minecraft:golden_axe"
 ]

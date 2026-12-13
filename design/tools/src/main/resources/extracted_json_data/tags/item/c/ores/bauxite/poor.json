@@ -1,4 +1,12 @@
 [
+	"tfc_ie_addon:ore/poor_bauxite/dolomite",
+	"tfc_ie_addon:ore/poor_bauxite/tuff",
+	"tfc_ie_addon:ore/poor_bauxite/quartzite",
+	"tfc_ie_addon:ore/poor_bauxite/gneiss",
+	"tfc_ie_addon:ore/poor_bauxite/schist",
+	"tfc_ie_addon:ore/poor_bauxite/chert",
+	"tfc_ie_addon:ore/poor_bauxite/dacite",
+	"tfc_ie_addon:ore/poor_bauxite/rhyolite",
 	"tfc_ie_addon:ore/poor_bauxite/conglomerate",
 	"tfc_ie_addon:ore/poor_bauxite/granite",
 	"tfc_ie_addon:ore/poor_bauxite/chalk",
@@ -11,13 +19,5 @@
 	"tfc_ie_addon:ore/poor_bauxite/gabbro",
 	"tfc_ie_addon:ore/poor_bauxite/limestone",
 	"tfc_ie_addon:ore/poor_bauxite/claystone",
-	"tfc_ie_addon:ore/poor_bauxite/basalt",
-	"tfc_ie_addon:ore/poor_bauxite/dolomite",
-	"tfc_ie_addon:ore/poor_bauxite/tuff",
-	"tfc_ie_addon:ore/poor_bauxite/quartzite",
-	"tfc_ie_addon:ore/poor_bauxite/gneiss",
-	"tfc_ie_addon:ore/poor_bauxite/schist",
-	"tfc_ie_addon:ore/poor_bauxite/chert",
-	"tfc_ie_addon:ore/poor_bauxite/dacite",
-	"tfc_ie_addon:ore/poor_bauxite/rhyolite"
+	"tfc_ie_addon:ore/poor_bauxite/basalt"
 ]

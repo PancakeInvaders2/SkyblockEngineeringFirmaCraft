@@ -1,4 +1,4 @@
 [
-	"minecraft:copper_block",
-	"tfc:metal/block/copper"
+	"tfc:metal/block/copper",
+	"minecraft:copper_block"
 ]

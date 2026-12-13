@@ -1,4 +1,13 @@
 [
+	"tfc:rock/cobble/chert",
+	"tfc:rock/cobble/gabbro",
+	"tfc:rock/cobble/basalt",
+	"tfc:rock/cobble/chalk",
+	"tfc:rock/cobble/slate",
+	"tfc:rock/cobble/shale",
+	"tfc:rock/cobble/tuff",
+	"tfc:rock/cobble/conglomerate",
+	"tfc:rock/cobble/phyllite",
 	"tfc:rock/cobble/andesite",
 	"tfc:rock/cobble/gneiss",
 	"tfc:rock/cobble/limestone",
@@ -11,14 +20,5 @@
 	"tfc:rock/cobble/dolomite",
 	"tfc:rock/cobble/marble",
 	"tfc:rock/cobble/claystone",
-	"tfc:rock/cobble/quartzite",
-	"tfc:rock/cobble/chert",
-	"tfc:rock/cobble/gabbro",
-	"tfc:rock/cobble/basalt",
-	"tfc:rock/cobble/chalk",
-	"tfc:rock/cobble/slate",
-	"tfc:rock/cobble/shale",
-	"tfc:rock/cobble/tuff",
-	"tfc:rock/cobble/conglomerate",
-	"tfc:rock/cobble/phyllite"
+	"tfc:rock/cobble/quartzite"
 ]

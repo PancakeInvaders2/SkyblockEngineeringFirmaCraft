@@ -1,12 +1,4 @@
 [
-	"tfc:ore/poor_sphalerite/shale",
-	"tfc:ore/poor_sphalerite/limestone",
-	"tfc:ore/poor_sphalerite/diorite",
-	"tfc:ore/poor_sphalerite/claystone",
-	"tfc:ore/poor_sphalerite/basalt",
-	"tfc:ore/poor_sphalerite/granite",
-	"tfc:ore/poor_sphalerite/quartzite",
-	"tfc:ore/poor_sphalerite/gneiss",
 	"tfc:ore/poor_sphalerite/schist",
 	"tfc:ore/poor_sphalerite/tuff",
 	"tfc:ore/poor_sphalerite/rhyolite",
@@ -19,5 +11,13 @@
 	"tfc:ore/poor_sphalerite/marble",
 	"tfc:ore/poor_sphalerite/chalk",
 	"tfc:ore/poor_sphalerite/gabbro",
-	"tfc:ore/poor_sphalerite/slate"
+	"tfc:ore/poor_sphalerite/slate",
+	"tfc:ore/poor_sphalerite/shale",
+	"tfc:ore/poor_sphalerite/limestone",
+	"tfc:ore/poor_sphalerite/diorite",
+	"tfc:ore/poor_sphalerite/claystone",
+	"tfc:ore/poor_sphalerite/basalt",
+	"tfc:ore/poor_sphalerite/granite",
+	"tfc:ore/poor_sphalerite/quartzite",
+	"tfc:ore/poor_sphalerite/gneiss"
 ]

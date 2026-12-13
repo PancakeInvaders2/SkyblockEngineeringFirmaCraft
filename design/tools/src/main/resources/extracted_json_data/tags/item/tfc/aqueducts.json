@@ -1,14 +1,4 @@
 [
-	"tfc:rock/aqueduct/basalt",
-	"tfc:rock/aqueduct/limestone",
-	"tfc:rock/aqueduct/granite",
-	"tfc:rock/aqueduct/diorite",
-	"tfc:rock/aqueduct/claystone",
-	"tfc:rock/aqueduct/quartzite",
-	"tfc:rock/aqueduct/gneiss",
-	"tfc:rock/aqueduct/schist",
-	"tfc:rock/aqueduct/tuff",
-	"tfc:rock/aqueduct/conglomerate",
 	"tfc:rock/aqueduct/chert",
 	"tfc:rock/aqueduct/dacite",
 	"tfc:rock/aqueduct/rhyolite",
@@ -19,5 +9,15 @@
 	"tfc:rock/aqueduct/marble",
 	"tfc:rock/aqueduct/andesite",
 	"tfc:rock/aqueduct/gabbro",
-	"tfc:rock/aqueduct/dolomite"
+	"tfc:rock/aqueduct/dolomite",
+	"tfc:rock/aqueduct/basalt",
+	"tfc:rock/aqueduct/limestone",
+	"tfc:rock/aqueduct/granite",
+	"tfc:rock/aqueduct/diorite",
+	"tfc:rock/aqueduct/claystone",
+	"tfc:rock/aqueduct/quartzite",
+	"tfc:rock/aqueduct/gneiss",
+	"tfc:rock/aqueduct/schist",
+	"tfc:rock/aqueduct/tuff",
+	"tfc:rock/aqueduct/conglomerate"
 ]

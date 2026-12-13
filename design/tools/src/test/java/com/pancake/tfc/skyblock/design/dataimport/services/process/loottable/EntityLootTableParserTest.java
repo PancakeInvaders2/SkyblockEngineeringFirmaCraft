@@ -10,6 +10,8 @@ import java.util.Map;
 import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 class EntityLootTableParserTest {
 
@@ -40,5 +42,23 @@ class EntityLootTableParserTest {
                 Set.of("minecraft:bone", "minecraft:rotten_flesh"),
                 process.outputs()
         );
+    }
+
+    @Test
+    void creeperOutputMatchesTheKubeJsModifiedLootTable() throws Exception {
+        try (var input = getClass().getResourceAsStream(
+                "/extracted_json_data/loot_tables/minecraft/entities/creeper.json"
+        )) {
+            assertNotNull(input);
+            JsonNode lootTable = objectMapper.readTree(input);
+            ParsedProcess process = parser.parse(
+                    "minecraft:entities/creeper",
+                    lootTable,
+                    new GameData(Map.of(), Map.of(), Map.of(), Map.of())
+            );
+
+            assertEquals(Set.of("tfc:ore/sulfur"), process.outputs());
+            assertFalse(process.outputs().contains("minecraft:gunpowder"));
+        }
     }
 }

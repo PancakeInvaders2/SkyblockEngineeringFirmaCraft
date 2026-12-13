@@ -1,8 +1,4 @@
 [
-	"refinedstorage:white_relay",
-	"refinedstorage:blue_relay",
-	"refinedstorage:cyan_relay",
-	"refinedstorage:light_gray_relay",
 	"refinedstorage:purple_relay",
 	"refinedstorage:black_relay",
 	"refinedstorage:relay",
@@ -14,5 +10,9 @@
 	"refinedstorage:orange_relay",
 	"refinedstorage:magenta_relay",
 	"refinedstorage:lime_relay",
-	"refinedstorage:pink_relay"
+	"refinedstorage:pink_relay",
+	"refinedstorage:white_relay",
+	"refinedstorage:blue_relay",
+	"refinedstorage:cyan_relay",
+	"refinedstorage:light_gray_relay"
 ]

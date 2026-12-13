@@ -1,4 +1,14 @@
 [
+	"tfc:ore/sylvite/phyllite",
+	"tfc:ore/sylvite/andesite",
+	"tfc:ore/sylvite/marble",
+	"tfc:ore/sylvite/granite",
+	"tfc:ore/sylvite/limestone",
+	"tfc:ore/sylvite/dolomite",
+	"tfc:ore/sylvite/dacite",
+	"tfc:ore/sylvite/gabbro",
+	"tfc:ore/sylvite/diorite",
+	"tfc:ore/sylvite/claystone",
 	"tfc:ore/sylvite/chert",
 	"tfc:ore/sylvite/quartzite",
 	"tfc:ore/sylvite/basalt",
@@ -9,15 +19,5 @@
 	"tfc:ore/sylvite/conglomerate",
 	"tfc:ore/sylvite/schist",
 	"tfc:ore/sylvite/tuff",
-	"tfc:ore/sylvite/rhyolite",
-	"tfc:ore/sylvite/phyllite",
-	"tfc:ore/sylvite/andesite",
-	"tfc:ore/sylvite/marble",
-	"tfc:ore/sylvite/granite",
-	"tfc:ore/sylvite/limestone",
-	"tfc:ore/sylvite/dolomite",
-	"tfc:ore/sylvite/dacite",
-	"tfc:ore/sylvite/gabbro",
-	"tfc:ore/sylvite/diorite",
-	"tfc:ore/sylvite/claystone"
+	"tfc:ore/sylvite/rhyolite"
 ]

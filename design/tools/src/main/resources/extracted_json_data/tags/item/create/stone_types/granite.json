@@ -1,10 +1,4 @@
 [
-	"create:small_granite_brick_stairs",
-	"create:layered_granite",
-	"create:small_granite_bricks",
-	"create:cut_granite",
-	"create:cut_granite_wall",
-	"create:polished_cut_granite",
 	"create:cut_granite_brick_stairs",
 	"create:polished_cut_granite_stairs",
 	"create:cut_granite_brick_wall",
@@ -13,5 +7,11 @@
 	"create:granite_pillar",
 	"create:cut_granite_stairs",
 	"create:cut_granite_bricks",
-	"minecraft:granite"
+	"minecraft:granite",
+	"create:small_granite_brick_stairs",
+	"create:layered_granite",
+	"create:small_granite_bricks",
+	"create:cut_granite",
+	"create:cut_granite_wall",
+	"create:polished_cut_granite"
 ]

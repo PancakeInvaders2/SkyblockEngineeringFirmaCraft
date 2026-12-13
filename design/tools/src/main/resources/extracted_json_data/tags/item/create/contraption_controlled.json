@@ -1,4 +1,15 @@
 [
+	"create:train_door",
+	"minecraft:dispenser",
+	"create:redstone_contact",
+	"create:andesite_door",
+	"create:portable_storage_interface",
+	"create:deployer",
+	"create:brass_funnel",
+	"create:mechanical_roller",
+	"minecraft:soul_campfire",
+	"minecraft:campfire",
+	"create:haunted_bell",
 	"minecraft:dropper",
 	"create:brass_door",
 	"create:andesite_funnel",
@@ -10,16 +21,5 @@
 	"create:portable_fluid_interface",
 	"create:copper_door",
 	"create:mechanical_drill",
-	"create:mechanical_saw",
-	"create:train_door",
-	"minecraft:dispenser",
-	"create:redstone_contact",
-	"create:andesite_door",
-	"create:portable_storage_interface",
-	"create:deployer",
-	"create:brass_funnel",
-	"create:mechanical_roller",
-	"minecraft:soul_campfire",
-	"minecraft:campfire",
-	"create:haunted_bell"
+	"create:mechanical_saw"
 ]

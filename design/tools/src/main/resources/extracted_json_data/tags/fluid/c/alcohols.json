@@ -1,12 +1,16 @@
 [
 	"tfc:flowing_beer",
 	"tfc:flowing_beer",
+	"tfc:flowing_cider",
+	"tfc:flowing_cider",
 	"tfc:flowing_rum",
 	"tfc:flowing_rum",
 	"tfc:flowing_sake",
 	"tfc:flowing_sake",
-	"tfc:flowing_vodka",
-	"tfc:flowing_vodka",
+	"tfc:flowing_whiskey",
+	"tfc:flowing_whiskey",
 	"tfc:flowing_corn_whiskey",
-	"tfc:flowing_corn_whiskey"
+	"tfc:flowing_corn_whiskey",
+	"tfc:flowing_rye_whiskey",
+	"tfc:flowing_rye_whiskey"
 ]

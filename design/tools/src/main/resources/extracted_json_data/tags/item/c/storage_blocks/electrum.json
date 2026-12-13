@@ -1,5 +1,5 @@
 [
-	"tfc_ie_addon:metal/block/electrum",
 	"oritech:electrum_block",
-	"immersiveengineering:storage_electrum"
+	"immersiveengineering:storage_electrum",
+	"tfc_ie_addon:metal/block/electrum"
 ]

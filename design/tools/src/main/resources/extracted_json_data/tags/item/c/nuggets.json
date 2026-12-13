@@ -1,14 +1,4 @@
 [
-	"immersiveengineering:nugget_netherite",
-	"oritech:nickel_nugget",
-	"minecraft:gold_nugget",
-	"minecraft:iron_nugget",
-	"immersiveengineering:nugget_uranium",
-	"immersiveengineering:nugget_electrum",
-	"immersiveengineering:nugget_copper",
-	"immersiveengineering:nugget_silver",
-	"create:copper_nugget",
-	"create:brass_nugget",
 	"immersive_mechanical:nugget_nichrome",
 	"immersiveengineering:nugget_constantan",
 	"immersiveengineering:nugget_lead",
@@ -19,5 +9,15 @@
 	"oritech:platinum_nugget",
 	"immersiveengineering:nugget_nickel",
 	"create:zinc_nugget",
-	"oritech:copper_nugget"
+	"oritech:copper_nugget",
+	"immersiveengineering:nugget_netherite",
+	"oritech:nickel_nugget",
+	"minecraft:gold_nugget",
+	"minecraft:iron_nugget",
+	"immersiveengineering:nugget_uranium",
+	"immersiveengineering:nugget_electrum",
+	"immersiveengineering:nugget_copper",
+	"immersiveengineering:nugget_silver",
+	"create:copper_nugget",
+	"create:brass_nugget"
 ]

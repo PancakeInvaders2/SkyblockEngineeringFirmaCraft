@@ -1,8 +1,4 @@
 [
-	"tfc:metal/pickaxe/black_bronze",
-	"tfc:metal/mace/black_bronze",
-	"tfc:metal/chisel/black_bronze",
-	"tfc:metal/knife/black_bronze",
 	"tfc:metal/saw/black_bronze",
 	"tfc:metal/tuyere/black_bronze",
 	"tfc:metal/scythe/black_bronze",
@@ -16,5 +12,9 @@
 	"tfc:metal/hammer/black_bronze",
 	"tfc:metal/shears/black_bronze",
 	"tfc:metal/shovel/black_bronze",
-	"tfcthings:surveyors_hammer/black_bronze"
+	"tfcthings:surveyors_hammer/black_bronze",
+	"tfc:metal/pickaxe/black_bronze",
+	"tfc:metal/mace/black_bronze",
+	"tfc:metal/chisel/black_bronze",
+	"tfc:metal/knife/black_bronze"
 ]

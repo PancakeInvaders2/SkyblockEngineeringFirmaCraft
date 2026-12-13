@@ -1,12 +1,4 @@
 [
-	"tfc:wood/loom/sycamore",
-	"tfc:wood/loom/kapok",
-	"tfc:wood/loom/white_cedar",
-	"tfc:wood/loom/hickory",
-	"tfc:wood/loom/oak",
-	"tfc:wood/loom/maple",
-	"tfc:wood/loom/pine",
-	"tfc:wood/loom/sequoia",
 	"tfc:wood/loom/douglas_fir",
 	"tfc:wood/loom/aspen",
 	"tfc:wood/loom/spruce",
@@ -18,5 +10,13 @@
 	"tfc:wood/loom/blackwood",
 	"tfc:wood/loom/acacia",
 	"tfc:wood/loom/birch",
-	"tfc:wood/loom/willow"
+	"tfc:wood/loom/willow",
+	"tfc:wood/loom/sycamore",
+	"tfc:wood/loom/kapok",
+	"tfc:wood/loom/white_cedar",
+	"tfc:wood/loom/hickory",
+	"tfc:wood/loom/oak",
+	"tfc:wood/loom/maple",
+	"tfc:wood/loom/pine",
+	"tfc:wood/loom/sequoia"
 ]

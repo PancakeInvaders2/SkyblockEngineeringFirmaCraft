@@ -1,4 +1,12 @@
 [
+	"dynamictrees:apple_oak_seed",
+	"dynamictrees:mega_crimson_seed",
+	"dynamictrees:mega_spruce_seed",
+	"dynamictrees:acacia_seed",
+	"dynamictrees:warped_seed",
+	"dynamictrees:mega_warped_seed",
+	"dynamictrees:oak_seed",
+	"dynamictrees:dark_oak_seed",
 	"dynamictrees:cherry_seed",
 	"dynamictrees:jungle_seed",
 	"dynamictrees:spruce_seed",
@@ -7,13 +15,5 @@
 	"dynamictrees:azalea_seed",
 	"dynamictrees:crimson_seed",
 	"dynamictrees:cocoa_seed",
-	"dynamictrees:birch_seed",
-	"dynamictrees:apple_oak_seed",
-	"dynamictrees:mega_crimson_seed",
-	"dynamictrees:mega_spruce_seed",
-	"dynamictrees:acacia_seed",
-	"dynamictrees:warped_seed",
-	"dynamictrees:mega_warped_seed",
-	"dynamictrees:oak_seed",
-	"dynamictrees:dark_oak_seed"
+	"dynamictrees:birch_seed"
 ]

@@ -1,13 +1,4 @@
 [
-	"tfc:wood/axle/kapok",
-	"tfc:wood/axle/oak",
-	"tfc:wood/axle/hickory",
-	"tfc:wood/axle/pine",
-	"tfc:wood/axle/maple",
-	"tfc:wood/axle/spruce",
-	"tfc:wood/axle/douglas_fir",
-	"tfc:wood/axle/aspen",
-	"tfc:wood/axle/palm",
 	"tfc:wood/axle/acacia",
 	"tfc:wood/axle/willow",
 	"tfc:wood/axle/sequoia",
@@ -18,5 +9,14 @@
 	"tfc:wood/axle/chestnut",
 	"tfc:wood/axle/birch",
 	"tfc:wood/axle/white_cedar",
-	"tfc:wood/axle/sycamore"
+	"tfc:wood/axle/sycamore",
+	"tfc:wood/axle/kapok",
+	"tfc:wood/axle/oak",
+	"tfc:wood/axle/hickory",
+	"tfc:wood/axle/pine",
+	"tfc:wood/axle/maple",
+	"tfc:wood/axle/spruce",
+	"tfc:wood/axle/douglas_fir",
+	"tfc:wood/axle/aspen",
+	"tfc:wood/axle/palm"
 ]

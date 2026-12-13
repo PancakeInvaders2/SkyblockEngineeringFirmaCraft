@@ -1,7 +1,4 @@
 [
-	"tfc:alabaster/polished/gray",
-	"tfc:alabaster/polished/black",
-	"tfc:alabaster/polished/orange",
 	"tfc:alabaster/polished/yellow",
 	"tfc:alabaster/polished/brown",
 	"tfc:alabaster/polished/magenta",
@@ -14,5 +11,8 @@
 	"tfc:alabaster/polished/light_gray",
 	"tfc:alabaster/polished/lime",
 	"tfc:alabaster/polished/pink",
-	"tfc:alabaster/polished/purple"
+	"tfc:alabaster/polished/purple",
+	"tfc:alabaster/polished/gray",
+	"tfc:alabaster/polished/black",
+	"tfc:alabaster/polished/orange"
 ]

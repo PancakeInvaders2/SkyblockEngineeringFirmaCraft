@@ -1,12 +1,4 @@
 [
-	"tfc:powder/sulfur",
-	"tfc:powder/cassiterite",
-	"tfc_ie_addon:powder/uraninite",
-	"tfc:powder/sapphire",
-	"tfc:powder/ruby",
-	"tfc:powder/amethyst",
-	"tfc_ie_addon:powder/galena",
-	"tfc:powder/garnierite",
 	"tfc:powder/limonite",
 	"tfc:powder/hematite",
 	"tfc:powder/magnetite",
@@ -18,5 +10,13 @@
 	"tfc:powder/soda_ash",
 	"tfc:powder/graphite",
 	"tfc:powder/tetrahedrite",
-	"tfc:powder/lapis_lazuli"
+	"tfc:powder/lapis_lazuli",
+	"tfc:powder/sulfur",
+	"tfc:powder/cassiterite",
+	"tfc_ie_addon:powder/uraninite",
+	"tfc:powder/sapphire",
+	"tfc:powder/ruby",
+	"tfc:powder/amethyst",
+	"tfc_ie_addon:powder/galena",
+	"tfc:powder/garnierite"
 ]

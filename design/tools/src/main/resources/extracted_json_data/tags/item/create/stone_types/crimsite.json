@@ -1,11 +1,4 @@
 [
-	"create:crimsite",
-	"create:small_crimsite_brick_stairs",
-	"create:cut_crimsite_brick_wall",
-	"create:cut_crimsite",
-	"create:crimsite_pillar",
-	"create:small_crimsite_bricks",
-	"create:small_crimsite_brick_wall",
 	"create:polished_cut_crimsite",
 	"create:polished_cut_crimsite_stairs",
 	"create:cut_crimsite_stairs",
@@ -13,5 +6,12 @@
 	"create:cut_crimsite_brick_stairs",
 	"create:layered_crimsite",
 	"create:polished_cut_crimsite_wall",
-	"create:cut_crimsite_wall"
+	"create:cut_crimsite_wall",
+	"create:crimsite",
+	"create:small_crimsite_brick_stairs",
+	"create:cut_crimsite_brick_wall",
+	"create:cut_crimsite",
+	"create:crimsite_pillar",
+	"create:small_crimsite_bricks",
+	"create:small_crimsite_brick_wall"
 ]
