@@ -199,6 +199,8 @@ public class DataImportApplication
                 "Data parsed and persisted in {} ms",
                 durationNanos / 1_000_000.0
         );
+
+        System.exit(0);
     }
 
 

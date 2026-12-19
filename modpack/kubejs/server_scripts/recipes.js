@@ -258,7 +258,7 @@ ServerEvents.recipes(event => {
             item: 'kubejs:washed_legume_ash'
         },
         result_fluid: {
-            amount: 5,
+            amount: 10,
             id: 'tfc:metal/cast_iron'
         },
         temperature: 1535
