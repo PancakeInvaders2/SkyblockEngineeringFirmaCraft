@@ -19,10 +19,13 @@ probabilities, or runtime conditions.
 `DataImportApplication` parses recipes and loot tables into `ParsedProcess` values,
 collects their resources, creates persisted processes, links apparatus processes to
 technologies, then replaces the imported database data. `DataImporter` runs this
-replacement in a transaction: it deletes existing scenario-resource links,
-technologies, processes, and resources before saving the new data and assigning the
-`vanilla_tfc` scenario's starting resources. This clears scenario starting-resource
-links and progression exclusions for all scenarios before reassigning `vanilla_tfc`.
+replacement in a transaction. On subsequent imports it snapshots each scenario's
+starting resources (including infinite flags) and progression exclusions, rebuilds
+the graph, then restores those links only for resources present in the new import.
+Links to removed resources are discarded; scenario choices for retained resources
+survive. The initial import still assigns the default `vanilla_tfc` starting
+resources. Newly imported resources are not automatically added to existing
+scenarios.
 
 ### Keeping imported data aligned with KubeJS
 
@@ -54,9 +57,8 @@ python3 modpack/tools/sync-design-data.py --apply
 
 The sync mirrors the four generated trees: loot tables, recipes, item tags, and
 fluid tags. It does not import data into PostgreSQL. Running
-`DataImportApplication` afterward replaces imported graph data and clears all
-scenario starting-resource links and exclusions before reseeding `vanilla_tfc`;
-back up or plan to restore scenario configuration before importing.
+`DataImportApplication` afterward replaces the imported graph while preserving
+scenario starting resources and exclusions for resource IDs that remain present.
 
 `ReachabilityTesterApplication` runs reachability from the command line.
 `ScenarioBuilderApplication` serves a local web UI for selecting existing
@@ -186,10 +188,11 @@ The explicit main-class option is required because the Maven module contains
 multiple applications. Check the `java.version` in `pom.xml` rather than
 assuming the Minecraft mod-development Java version also applies to these tools.
 
-**Database caution:** importing replaces resource/process/technology data and clears
-all scenario starting-resource links and progression exclusions in the configured
-database, then reassigns only `vanilla_tfc`. Verify the connection target before
-running it.
+**Database caution:** importing replaces resource/process/technology data. On
+subsequent imports, scenario starting-resource links and progression exclusions
+are restored for resource IDs that remain in the imported data; links to removed
+resources are dropped. The first import seeds the `vanilla_tfc` starting resources.
+Verify the connection target before running it.
 
 The Java evaluator compares resource IDs and honors the AND-between-groups,
 OR-within-a-group semantics for both process inputs and technology requirements.
