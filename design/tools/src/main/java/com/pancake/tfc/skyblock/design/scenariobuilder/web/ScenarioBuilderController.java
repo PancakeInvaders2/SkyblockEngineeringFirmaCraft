@@ -1,202 +1,159 @@
 package com.pancake.tfc.skyblock.design.scenariobuilder.web;
 
+import com.pancake.tfc.skyblock.design.persistence.entities.Resource;
+import com.pancake.tfc.skyblock.design.persistence.entities.Scenario;
 import com.pancake.tfc.skyblock.design.scenariobuilder.application.ScenarioBuilderService;
 import com.pancake.tfc.skyblock.design.scenariobuilder.application.ScenarioConflictException;
 import com.pancake.tfc.skyblock.design.scenariobuilder.application.ScenarioNotFoundException;
-import com.pancake.tfc.skyblock.design.scenariobuilder.view.ScenarioBuilderView;
+import com.pancake.tfc.skyblock.design.scenariobuilder.application.ScenarioSnapshot;
+import com.pancake.tfc.skyblock.design.scenariobuilder.graph.ScenarioGraph;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.MediaType;
-import org.springframework.stereotype.Controller;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.ResponseBody;
-import org.springframework.web.bind.annotation.ResponseStatus;
+import org.springframework.web.bind.annotation.RestController;
 
-@Controller
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/scenarios")
 public class ScenarioBuilderController {
 
     private final ScenarioBuilderService service;
-    private final ScenarioBuilderView view;
 
-    public ScenarioBuilderController(ScenarioBuilderService service, ScenarioBuilderView view) {
+    public ScenarioBuilderController(ScenarioBuilderService service) {
         this.service = service;
-        this.view = view;
     }
 
-    @GetMapping(value = "/", produces = MediaType.TEXT_HTML_VALUE)
-    @ResponseBody
-    public String home() {
-        return view.home(service.scenarios());
+    @GetMapping
+    public List<ScenarioSummary> scenarios() {
+        return service.scenarios().stream()
+                .map(scenario -> new ScenarioSummary(scenario.getId(), scenario.getName()))
+                .toList();
     }
 
-    @GetMapping(value = "/scenarios/{scenarioId}", produces = MediaType.TEXT_HTML_VALUE)
-    @ResponseBody
-    public String scenario(@PathVariable String scenarioId) {
-        return view.scenario(service.snapshot(scenarioId));
+    @GetMapping("/{scenarioId}")
+    public ScenarioSnapshot scenario(@PathVariable String scenarioId) {
+        return service.snapshot(scenarioId);
     }
 
-    @GetMapping(
-            value = "/scenarios/{scenarioId}/resource-search",
-            produces = MediaType.TEXT_HTML_VALUE
-    )
-    @ResponseBody
-    public String searchResources(
+    @GetMapping("/{scenarioId}/resource-search")
+    public List<String> searchResources(
             @PathVariable String scenarioId,
             @RequestParam(required = false) String q
     ) {
-        return view.resourceSearchResults(
-                scenarioId,
-                q,
-                service.searchResources(scenarioId, q)
-        );
+        return resourceIds(service.searchResources(scenarioId, q));
     }
 
-    @GetMapping(
-            value = "/scenarios/{scenarioId}/starting-resource-search",
-            produces = MediaType.TEXT_HTML_VALUE
-    )
-    @ResponseBody
-    public String searchStartingResources(
+    @GetMapping("/{scenarioId}/starting-resource-search")
+    public List<ScenarioSnapshot.StartingResource> searchStartingResources(
             @PathVariable String scenarioId,
             @RequestParam(required = false) String q
     ) {
-        return view.startingResourceSearchResults(
-                scenarioId,
-                q,
-                service.searchStartingResources(scenarioId, q)
-        );
+        return service.searchStartingResources(scenarioId, q);
     }
 
-    @GetMapping(
-            value = "/scenarios/{scenarioId}/exclusion-search",
-            produces = MediaType.TEXT_HTML_VALUE
-    )
-    @ResponseBody
-    public String searchExclusionCandidates(
+    @GetMapping("/{scenarioId}/exclusion-search")
+    public List<String> searchExclusionCandidates(
             @PathVariable String scenarioId,
             @RequestParam(required = false) String q
     ) {
-        return view.exclusionSearchResults(
-                scenarioId,
-                q,
-                service.searchExclusionCandidates(scenarioId, q)
-        );
+        return resourceIds(service.searchExclusionCandidates(scenarioId, q));
     }
 
-    @GetMapping(
-            value = "/scenarios/{scenarioId}/excluded-resource-search",
-            produces = MediaType.TEXT_HTML_VALUE
-    )
-    @ResponseBody
-    public String searchExcludedResources(
+    @GetMapping("/{scenarioId}/excluded-resource-search")
+    public List<String> searchExcludedResources(
             @PathVariable String scenarioId,
             @RequestParam(required = false) String q
     ) {
-        return view.excludedResourceSearchResults(
-                scenarioId,
-                q,
-                service.searchExcludedResources(scenarioId, q)
-        );
+        return service.searchExcludedResources(scenarioId, q);
     }
 
-    @GetMapping(
-            value = "/scenarios/{scenarioId}/graph",
-            produces = MediaType.TEXT_HTML_VALUE
-    )
-    @ResponseBody
-    public String graph(
+    @GetMapping("/{scenarioId}/graph")
+    public ScenarioGraph scenarioGraph(
             @PathVariable String scenarioId,
             @RequestParam(required = false) String focusId
     ) {
         String requestedFocus = focusId == null || focusId.isBlank() ? null : focusId;
-        return view.graph(service.snapshot(scenarioId, requestedFocus));
+        return service.snapshot(scenarioId, requestedFocus).graph();
     }
 
-    @PostMapping(value = "/scenarios/{scenarioId}/resources", produces = MediaType.TEXT_HTML_VALUE)
-    @ResponseBody
-    public String addResource(
+    @PostMapping("/{scenarioId}/resources")
+    public ScenarioSnapshot addResource(
             @PathVariable String scenarioId,
-            @RequestParam String resourceId,
-            @RequestParam(defaultValue = "false") boolean infinite
+            @RequestBody ResourceRequest request
     ) {
-        service.addStartingResource(scenarioId, resourceId, infinite);
-        return scenarioPanel(scenarioId);
+        service.addStartingResource(scenarioId, request.resourceId(), request.infinite());
+        return service.snapshot(scenarioId);
     }
 
-    @PostMapping(
-            value = "/scenarios/{scenarioId}/resources/infinite",
-            produces = MediaType.TEXT_HTML_VALUE
-    )
-    @ResponseBody
-    public String setInfinite(
+    @PostMapping("/{scenarioId}/resources/infinite")
+    public ScenarioSnapshot setInfinite(
             @PathVariable String scenarioId,
-            @RequestParam String resourceId,
-            @RequestParam(defaultValue = "false") boolean infinite
+            @RequestBody ResourceRequest request
     ) {
-        service.setInfinite(scenarioId, resourceId, infinite);
-        return scenarioPanel(scenarioId);
+        service.setInfinite(scenarioId, request.resourceId(), request.infinite());
+        return service.snapshot(scenarioId);
     }
 
-    @DeleteMapping(
-            value = "/scenarios/{scenarioId}/resources",
-            produces = MediaType.TEXT_HTML_VALUE
-    )
-    @ResponseBody
-    public String removeResource(
+    @DeleteMapping("/{scenarioId}/resources")
+    public ScenarioSnapshot removeResource(
             @PathVariable String scenarioId,
             @RequestParam String resourceId
     ) {
         service.removeStartingResource(scenarioId, resourceId);
-        return scenarioPanel(scenarioId);
+        return service.snapshot(scenarioId);
     }
 
-    @PostMapping(value = "/scenarios/{scenarioId}/exclusions", produces = MediaType.TEXT_HTML_VALUE)
-    @ResponseBody
-    public String excludeResource(
+    @PostMapping("/{scenarioId}/exclusions")
+    public ScenarioSnapshot excludeResource(
             @PathVariable String scenarioId,
-            @RequestParam String resourceId,
-            @RequestParam(required = false) String q
+            @RequestBody ResourceIdRequest request
     ) {
-        service.excludeResource(scenarioId, resourceId);
-        return view.scenarioPanel(
-                service.snapshot(scenarioId),
-                q,
-                service.searchExclusionCandidates(scenarioId, q)
-        ).render();
+        service.excludeResource(scenarioId, request.resourceId());
+        return service.snapshot(scenarioId);
     }
 
-    @DeleteMapping(
-            value = "/scenarios/{scenarioId}/exclusions",
-            produces = MediaType.TEXT_HTML_VALUE
-    )
-    @ResponseBody
-    public String includeResource(
+    @DeleteMapping("/{scenarioId}/exclusions")
+    public ScenarioSnapshot includeResource(
             @PathVariable String scenarioId,
             @RequestParam String resourceId
     ) {
         service.includeResource(scenarioId, resourceId);
-        return scenarioPanel(scenarioId);
+        return service.snapshot(scenarioId);
     }
 
     @ExceptionHandler(ScenarioNotFoundException.class)
-    @ResponseStatus(HttpStatus.NOT_FOUND)
-    @ResponseBody
-    public String notFound(ScenarioNotFoundException exception) {
-        return exception.getMessage();
+    public ResponseEntity<ApiError> notFound(ScenarioNotFoundException exception) {
+        return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                .body(new ApiError(exception.getMessage()));
     }
 
     @ExceptionHandler(ScenarioConflictException.class)
-    @ResponseStatus(HttpStatus.CONFLICT)
-    @ResponseBody
-    public String conflict(ScenarioConflictException exception) {
-        return exception.getMessage();
+    public ResponseEntity<ApiError> conflict(ScenarioConflictException exception) {
+        return ResponseEntity.status(HttpStatus.CONFLICT)
+                .body(new ApiError(exception.getMessage()));
     }
 
-    private String scenarioPanel(String scenarioId) {
-        return view.scenarioPanel(service.snapshot(scenarioId)).render();
+    private List<String> resourceIds(List<Resource> resources) {
+        return resources.stream().map(Resource::getId).toList();
+    }
+
+    public record ScenarioSummary(String id, String name) {
+    }
+
+    public record ResourceRequest(String resourceId, boolean infinite) {
+    }
+
+    public record ResourceIdRequest(String resourceId) {
+    }
+
+    public record ApiError(String message) {
     }
 }

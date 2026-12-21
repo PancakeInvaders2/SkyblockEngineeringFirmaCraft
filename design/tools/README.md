@@ -1,8 +1,8 @@
 # Java design tools
 
 The Java tools import the extracted mod data into the design database, calculate
-resource reachability, and provide a local web interface for editing scenario
-starting resources. The importer models whether resources and capabilities can
+resource reachability, and provide a local Vue web app for editing scenario
+starting resources through a Spring JSON API. The importer models whether resources and capabilities can
 be obtained; it is not a full simulation of recipe quantities, item state, loot
 probabilities, or runtime conditions.
 
@@ -61,9 +61,11 @@ fluid tags. It does not import data into PostgreSQL. Running
 scenario starting resources and exclusions for resource IDs that remain present.
 
 `ReachabilityTesterApplication` runs reachability from the command line.
-`ScenarioBuilderApplication` serves a local web UI for selecting existing
-scenarios, adding/removing their starting resources, and marking those resources
-finite or infinite. Its graph colors reachable resources and technologies green
+`ScenarioBuilderApplication` serves a local Vue UI for selecting existing
+scenarios, adding/removing their starting resources, marking those resources
+finite or infinite, and managing progression exclusions. Its `/api/scenarios`
+endpoints return JSON for scenario snapshots, searches, graph data, and edits.
+The graph colors reachable resources and technologies green
 and blocked nodes gray, with nearby process and requirement-group context.
 
 Run the web UI from `design/tools`:
@@ -108,9 +110,10 @@ restart the web application after running the importer to load refreshed data.
   resource.
 - The UI binds to localhost and edits the configured database. It is intended as
   a local design tool, not a multi-user or public-facing application.
-- Scenario-builder code is organized by responsibility: `web` handles HTTP
-  routes, `view` contains j2html rendering, `application` owns scenario use
-  cases and page data, and `graph` projects the model into graph elements.
+- Scenario-builder code is organized by responsibility: `web` handles JSON API
+  routes and serves the Vue app shell, `application` owns scenario use cases and
+  page data, and `graph` projects the model into graph elements. The frontend is
+  served from `src/main/resources/static` and loads Vue and Cytoscape from WebJars.
 
 Apply the scenario-exclusion schema change through the usual Liquibase workflow
 before starting the updated application.

@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Scenario builder</title>
+    <link rel="stylesheet" href="/styles/scenario-builder.css">
+    <script defer src="/webjars/vue/3.5.17/dist/vue.global.prod.js"></script>
+    <script defer src="/webjars/cytoscape/3.30.4/dist/cytoscape.min.js"></script>
+    <script defer src="/scripts/scenario-builder.js"></script>
+</head>
+<body>
+<div id="app">
+    <main class="container">
+        <h1>Scenario builder</h1>
+        <p>Choose a scenario to edit its starting resources and inspect reachability.</p>
+        <p v-if="loading" class="muted">Loading scenario data…</p>
+        <div v-if="error" class="inconsistencies" role="alert">{{ error }}</div>
+
+        <section v-if="!scenarioId">
+            <p v-if="scenarios.length === 0 && !loading">No scenarios are present in the database.</p>
+            <ul v-else class="scenario-list">
+                <li v-for="scenario in scenarios" :key="scenario.id">
+                    <a :href="`/scenarios/${encodeURIComponent(scenario.id)}`"
+                       @click.prevent="selectScenario(scenario.id)">{{ scenario.name }}</a>
+                    <span class="muted"> ({{ scenario.id }})</span>
+                </li>
+            </ul>
+        </section>
+
+        <section v-if="snapshot" class="scenario-panel">
+            <a href="/" @click.prevent="showScenarios">All scenarios</a>
+            <h1>{{ snapshot.name }}</h1>
+            <p class="muted">Scenario ID: {{ snapshot.id }}</p>
+
+            <section v-if="snapshot.inconsistencies.length" class="inconsistencies">
+                <h2>Scenario inconsistencies</h2>
+                <p>Excluded resources cannot also be starting resources. Resolve these settings;
+                    excluded resources are omitted from progression.</p>
+                <p v-for="message in snapshot.inconsistencies" :key="message">{{ message }}</p>
+            </section>
+
+            <div class="summary">
+                <span>{{ snapshot.startingResourceCount }} starting resources</span>
+                <span>{{ snapshot.reachableCount }} reachable</span>
+                <span>{{ snapshot.infinitelyReachableCount }} infinitely reachable</span>
+                <span>{{ snapshot.unreachableCount }} unreachable</span>
+                <span>{{ snapshot.excludedResourceCount }} excluded</span>
+            </div>
+
+            <div class="workspace">
+                <section class="controls">
+                    <h2>Starting resources</h2>
+                    <p>Add or remove resources; the graph updates with every change.</p>
+                    <input type="search" class="search-input"
+                           v-model="resourceQuery" @input="searchResources"
+                           placeholder="Search resource IDs" autocomplete="off">
+                    <div class="search-results">
+                        <p v-if="!resourceQuery.trim()" class="muted">
+                            Type part of a resource ID to search.
+                        </p>
+                        <p v-else-if="resourceResults.length === 0" class="muted">
+                            No available resources match that search.
+                        </p>
+                        <div v-for="resourceId in resourceResults" :key="resourceId"
+                             class="search-result">
+                            <span>{{ resourceId }}</span>
+                            <label><input type="checkbox"
+                                          v-model="infiniteSelections[resourceId]"> Infinite</label>
+                            <button type="button" @click="addResource(resourceId)">Add</button>
+                        </div>
+                    </div>
+
+                    <input type="search" class="search-input"
+                           v-model="startingResourceQuery" @input="searchStartingResources"
+                           placeholder="Search starting resources" autocomplete="off">
+                    <p v-if="!startingResourceQuery.trim()
+                              && snapshot.startingResourceCount > snapshot.startingResources.length"
+                       class="muted">
+                        Showing {{ snapshot.startingResources.length }} of
+                        {{ snapshot.startingResourceCount }}; search to manage other starting resources.
+                    </p>
+                    <div class="search-results">
+                        <p v-if="displayedStartingResources.length === 0" class="muted">
+                            No starting resources match.
+                        </p>
+                        <ul v-else class="starting-resources">
+                            <li v-for="resource in displayedStartingResources"
+                                :key="resource.resourceId" class="starting-resource">
+                                <span>{{ resource.resourceId }}</span>
+                                <label class="infinite-control">
+                                    <input type="checkbox" :checked="resource.infinite"
+                                           @change="setInfinite(resource.resourceId, $event.target.checked)">
+                                    Infinite
+                                </label>
+                                <button type="button" class="remove-button"
+                                        @click="removeResource(resource.resourceId)">Remove</button>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <section class="excluded-controls">
+                        <h2>Excluded from progression</h2>
+                        <p>Excluded resources are omitted from the graph and reachability lists.</p>
+                        <input type="search" class="search-input"
+                               v-model="exclusionQuery" @input="searchExclusionCandidates"
+                               placeholder="Search resources to exclude" autocomplete="off">
+                        <div class="search-results">
+                            <p v-if="!exclusionQuery.trim()" class="muted">
+                                Type part of a resource ID to search.
+                            </p>
+                            <p v-else-if="exclusionCandidates.length === 0" class="muted">
+                                No resources match that search.
+                            </p>
+                            <div v-for="resourceId in exclusionCandidates" :key="resourceId"
+                                 class="search-result">
+                                <span>{{ resourceId }}</span>
+                                <button type="button" @click="excludeResource(resourceId)">Exclude</button>
+                            </div>
+                        </div>
+                        <input type="search" class="search-input"
+                               v-model="excludedResourceQuery" @input="searchExcludedResources"
+                               placeholder="Search excluded resources" autocomplete="off">
+                        <p v-if="!excludedResourceQuery.trim()
+                                  && snapshot.excludedResourceCount > snapshot.excludedResources.length"
+                           class="muted">
+                            Showing {{ snapshot.excludedResources.length }} of
+                            {{ snapshot.excludedResourceCount }}; search to manage other exclusions.
+                        </p>
+                        <div class="search-results">
+                            <p v-if="displayedExcludedResources.length === 0" class="muted">
+                                No resources are excluded.
+                            </p>
+                            <ul v-else class="excluded-resources">
+                                <li v-for="resourceId in displayedExcludedResources"
+                                    :key="resourceId" class="excluded-resource">
+                                    <span>{{ resourceId }}</span>
+                                    <button type="button" @click="includeResource(resourceId)">Include</button>
+                                </li>
+                            </ul>
+                        </div>
+                    </section>
+                </section>
+
+                <section class="graph-panel">
+                    <h2>Reachability graph</h2>
+                    <p>Green nodes are reachable or available; gray nodes are blocked. Blue outlines
+                        mark resources infinitely reachable from infinite starts. Input and requirement
+                        groups allow alternatives within a group, but all groups are required. Click a
+                        resource to re-center; Reset focus returns to the scenario's default resource.
+                        The graph limits context to 40 adjacent processes.</p>
+                    <div id="scenario-graph-container">
+                        <div id="scenario-graph"></div>
+                        <div id="graph-selection" class="muted">{{ graphSelection }}</div>
+                        <button type="button" class="reset-focus" @click="resetGraphFocus">
+                            Reset focus
+                        </button>
+                    </div>
+                </section>
+            </div>
+
+            <div class="resource-lists">
+                <details>
+                    <summary>Reachable resources ({{ snapshot.reachableCount }})</summary>
+                    <ul>
+                        <li v-for="resourceId in snapshot.reachableResources" :key="resourceId">
+                            {{ resourceId }}
+                        </li>
+                    </ul>
+                    <p v-if="snapshot.reachableCount > snapshot.reachableResources.length" class="muted">
+                        Showing {{ snapshot.reachableResources.length }} of {{ snapshot.reachableCount }};
+                        use resource search to inspect more.
+                    </p>
+                </details>
+                <details>
+                    <summary>Unreachable resources ({{ snapshot.unreachableCount }})</summary>
+                    <ul>
+                        <li v-for="resourceId in snapshot.unreachableResources" :key="resourceId">
+                            {{ resourceId }}
+                        </li>
+                    </ul>
+                    <p v-if="snapshot.unreachableCount > snapshot.unreachableResources.length" class="muted">
+                        Showing {{ snapshot.unreachableResources.length }} of {{ snapshot.unreachableCount }};
+                        use resource search to inspect more.
+                    </p>
+                </details>
+            </div>
+        </section>
+    </main>
+</div>
+</body>
+</html>

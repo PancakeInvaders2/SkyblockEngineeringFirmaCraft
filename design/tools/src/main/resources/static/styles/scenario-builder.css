@@ -73,9 +73,7 @@ body {
     margin-top: 0;
 }
 
-#resource-query,
-#exclusion-query,
-.excluded-controls input[type="search"] {
+.search-input {
     box-sizing: border-box;
     width: 100%;
     padding: 0.55rem;
