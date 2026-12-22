@@ -75,7 +75,25 @@ mvn spring-boot:run \
   -Dspring-boot.run.main-class=com.pancake.tfc.skyblock.design.scenariobuilder.ScenarioBuilderApplication
 ```
 
-Open <http://localhost:8080>. The server binds to `127.0.0.1`; it edits the
+Maven builds the Vue frontend with Vite before packaging it into Spring Boot.
+For frontend development with Vite's fast refresh, start the Spring application
+as above, then in another terminal run:
+
+```bash
+cd design/tools/frontend
+npm ci
+npm run dev
+```
+
+Open the Vite URL it prints (normally <http://localhost:5173>). Its `/api`
+requests proxy to the Spring server on port 8080.
+
+The frontend lives in `frontend/src`: `views` are routed pages, `components`
+are reusable UI pieces, and `api/scenarios.js` contains the JSON requests.
+Each `.vue` file is a Vue single-file component with its template, JavaScript,
+and optional styles together. `router.js` maps browser URLs to page components.
+Open <http://localhost:8080> for the production-built frontend. The Spring
+server binds to `127.0.0.1`; it edits the
 configured database's `scenario_resource` rows directly. The reachability
 calculation honors OR alternatives within each process-input or
 technology-requirement group and requires every group to have a reachable
