@@ -150,6 +150,9 @@
 			<plugin>
 				<groupId>org.springframework.boot</groupId>
 				<artifactId>spring-boot-maven-plugin</artifactId>
+				<configuration>
+					<mainClass>com.pancake.tfc.skyblock.design.scenariobuilder.ScenarioBuilderApplication</mainClass>
+				</configuration>
 			</plugin>
 		</plugins>
 	</build>

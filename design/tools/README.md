@@ -205,9 +205,11 @@ mvn spring-boot:run \
   -Dspring-boot.run.main-class=com.pancake.tfc.skyblock.design.reachability.ReachabilityTesterApplication
 ```
 
-The explicit main-class option is required because the Maven module contains
-multiple applications. Check the `java.version` in `pom.xml` rather than
-assuming the Minecraft mod-development Java version also applies to these tools.
+The packaged executable JAR starts `ScenarioBuilderApplication`. The explicit
+main-class option on the importer and reachability commands is still required
+because the Maven module contains multiple applications. Check the `java.version`
+in `pom.xml` rather than assuming the Minecraft mod-development Java version also
+applies to these tools.
 
 **Database caution:** importing replaces resource/process/technology data. On
 subsequent imports, scenario starting-resource links and progression exclusions
